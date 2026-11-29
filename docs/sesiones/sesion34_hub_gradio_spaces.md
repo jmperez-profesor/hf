@@ -62,7 +62,7 @@ Como se puede observar, podemos elegir entre diferentes plantillas: HTML5 estát
 ![Creando un Space](../assets/images/34/03hf-create-space-select-sdk-gradio.png)
 
 
-> 💡 **ZeroGPU** es la alternativa gratuita con GPU: en vez de una GPU dedicada (de pago), te deja usar una **GPU compartida de forma dinámica**, asignada solo mientras tu código la necesita. Exige escribir la inferencia como *functions* con `@spaces.GPU` (librería `spaces`) y está pensada para **demos con inferencia puntual**, no para entrenamientos largos.
+> 💡 **ZeroGPU** es la alternativa gratuita con GPU: en vez de una GPU dedicada (de pago), te deja usar una **GPU compartida de forma dinámica**, asignada solo mientras tu código la necesita. Hay que importar `spaces` al principio; el decorador `@spaces.GPU` solo hace falta en las funciones que **usan GPU** (si todo corre en CPU, no lo necesitas). Está pensada para **demos con inferencia puntual**, no para entrenamientos largos.
 
 > 💡 **Store Bucket (Cubo de almacenamiento)** Podemos usar un *Bucket* (cubo de almacenamiento) para datos persistentes. Podemos montar cubos adicionales desde la configuración de nuestro Space.
 
@@ -84,23 +84,12 @@ Añadimos el siguiente fragmento que emplea *Gradio*:
 
 ```python
 import gradio as gr
-import spaces
-import torch
 
-zero = torch.Tensor([0]).cuda()
-print(zero.device) # <-- 'cpu' 🤔
-
-@spaces.GPU
 def saluda(nombre):
-    print(zero.device) # <-- 'cuda:0' 🤗
     return "Hola " + nombre + "!"
 
-demo = gr.Interface(
-    fn=saluda,          #
-    inputs="text",      #input text
-    outputs="text")     #input text
-
-demo.launch(share=True) 
+demo = gr.Interface(fn=saluda, inputs="text", outputs="text")
+demo.launch()
 ```
 Posteriormente realizamos un *commit* desde la interfaz web:
 
