@@ -74,7 +74,7 @@ ds = load_from_disk("mi_dataset")
 
 Para **publicarlo en el Hub** (token de escritura):
 
-```python
+```python 
 from huggingface_hub import login
 login()                                # pega tu token
 ds.push_to_hub("tu-usuario/mi-dataset")
@@ -84,18 +84,18 @@ ds.push_to_hub("tu-usuario/mi-dataset")
 
 Además, *Hugging Face* ofrece un entorno para la utilización y publicación de *datasets*, organizados por categorías, tamaños, lenguajes y licencias de uso:
 
-![Datasets en Hugging Face](../assets/images/34/aitor_01hf-datasets.png)
+![Datasets en Hugging Face](../assets/images/36/aitor_01hf-datasets.png)
 
 Por ejemplo, uno de los *datasets* más utilizados al estudiar redes neuronales es el [MNIST](https://huggingface.co/datasets/mnist) que contiene 70.000 imágenes de 28x28 en blanco y negro con los dígitos transcritos. Como podemos observar, el entorno ofrece previsualización de todas las columnas, así como la posibilidad de utilizar el *dataset* con unas pocas líneas de código:
 
-![MNIST Hugging Face](../assets/images/34/aitor_01hf-datasets-mnist.png)
+![MNIST Hugging Face](../assets/images/36/aitor_01hf-datasets-mnist.png)
 
-Si queremos usar el *dataset*, podemos pulsar sobre el botón *Use in Datasets library* o codificar el siguiente fragmento:
+Si queremos usar el [**dataset**](https://huggingface.co/datasets/ylecun/mnist), podemos pulsar sobre el botón *Use in Datasets library* o codificar el siguiente fragmento:
 
-```python
+```python title="datasets-mnist.py" linenums="1" hl_lines="2"
 from datasets import load_dataset
 
-mnist_dataset = load_dataset("mnist")
+mnist_dataset = load_dataset("ylecun/mnist")
 print(mnist_dataset)
 # DatasetDict({
 #     train: Dataset({
@@ -108,30 +108,111 @@ print(mnist_dataset)
 #     })
 # })
 ```
+Antes de nada debemos instalar la librería *datasets* en nuestro entorno virtual: 
+
+```bash
+pip install datasets
+```
 
 Y si queremos acceder a una imagen:
 
-![Imagen de MNIST](../assets/images/34/aitor_5.png)
+![Imagen de MNIST](../assets/images/36/aitor_5.png)
 
 ```python
 imagen = mnist_dataset["train"]["image"][0]
 etiqueta = mnist_dataset["train"]["label"][0]
 print(etiqueta) # 5
+print(imagen)
 ```
 
 Además, al abstraer los datos dentro de la librería *datasets*, se crea la estructura de datos necesaria para entrenar los modelos más fácilmente mediante la clase [`Trainer`](https://huggingface.co/docs/transformers/main/en/trainer) que facilita realizar el mismo proceso de *fine-tuning* a diferentes modelos (esto lo estudiaremos más adelante en la sesión sobre *fine-tuning*).
 
 ### Creando nuestro dataset
 
-Aunque ya hemos visto cómo utilizar la librería *datasets* para cargar, filtrar y persistir *datasets*, vamos a ver cómo crear un *dataset* en *HuggingFace* para almacenar los datos. Para ello, el primer paso es crearlo desde el interfaz gráfico, y a continuación, podemos acceder a la pestaña de *Files* y subiremos, por ejemplo, los datos de [`cp_train.csv`](../assets/resources/cp_train.csv), [`cp_test.csv`](../assets/resources/cp_test.csv) y [`cp_val.csv`](../assets/resources/cp_val.csv):
+Aunque ya hemos visto cómo utilizar la librería *datasets* para cargar, filtrar y persistir *datasets*, vamos a ver cómo crear un *dataset* en *HuggingFace* para almacenar los datos. Para ello, el primer paso es crearlo desde el interfaz gráfico: 
 
-![Files del Dataset](../assets/images/34/aitor_01hf-datasets-files.png)
+![Imagen de MNIST](../assets/images/36/01_hf_new_dataset.png)
 
-Una vez añadidos los archivos, automáticamente se mostrará la información (ya que los nombres de archivos contienen token reconocidos, como `test`, `train`, `val`...). Más información en [https://huggingface.co/docs/datasets/repository_structure](https://huggingface.co/docs/datasets/repository_structure):
+Formulario para crear un nuevo Dataset: 
 
-![Previsualización del Dataset](../assets/images/34/aitor_01hf-datasets-card.png)
+![Imagen de MNIST](../assets/images/36/02_hf_new_dataset.png)
 
-Y si editamos el archivo `README.md`, podemos añadir información extra como el tamaño del dataset, la licencia o fuera de los metadatos, toda la información que queramos como, por ejemplo, la descripción de los campos:
+```text
+Nombre: iabd
+Licencia: cc-by-nc-4.0
+Visibilidad: Private
+```
+
+A continuación, podemos acceder a la pestaña de "**Files and versions**" y subiremos, por ejemplo, los datos de [`cp_train.csv`](../assets/resources/cp_train.csv), [`cp_test.csv`](../assets/resources/cp_test.csv) y [`cp_val.csv`](../assets/resources/cp_val.csv):
+
+![Files del Dataset](../assets/images/36/03_hf_new_dataset.png)
+
+Hacemos clic en "**+ Contribute**" y posteriormente en "**Upload files**":
+
+![Files del Dataset](../assets/images/36/04_hf_new_dataset.png)
+
+En este formulario debemos subir los 3 ficheros del dataset: [`cp_train.csv`](../assets/resources/cp_train.csv), [`cp_test.csv`](../assets/resources/cp_test.csv) y [`cp_val.csv`](../assets/resources/cp_val.csv). 
+
+![Files del Dataset](../assets/images/36/05_hf_new_dataset.png)
+
+Arrastramos los 3 ficheros a la zona "arrastrable" del formulario de subida: 
+
+![Files del Dataset](../assets/images/36/06_hf_new_dataset.png)
+
+Una vez subidos los ficheros, añadimos un comentario al commit y pulsamos en "**Commit changes to `main`**":
+
+![Files del Dataset](../assets/images/36/07_hf_new_dataset.png)
+
+Posteriormente podremos comprobar que los ficheros se han subido correctamente:
+
+![Files del Dataset subidos](../assets/images/36/08_hf_dataset_files_uploaded.png)
+
+Una vez añadidos los archivos, hacemos clic en "**Dataset card**" y automáticamente se mostrará la información (ya que los nombres de archivos contienen token reconocidos, como `test`, `train`, `val`...). Más información en [https://huggingface.co/docs/datasets/repository_structure](https://huggingface.co/docs/datasets/repository_structure):
+
+![Previsualización del Dataset](../assets/images/36/09_hf_dataset_card.png)
+
+#### Data Studio
+
+[**Data Studio**](https://huggingface.co/docs/hub/data-studio) es la herramienta interactiva integrada en el **Hub de Hugging Face** que permite explorar, filtrar, consultar mediante SQL y editar conjuntos de datos directamente desde el navegador sin necesidad de descargarlos localmente. 
+
+![Previsualización del Dataset](../assets/images/36/10_hf_dataset_studio.png)
+
+**Funciones principales**
+
+- **Edición directa de celdas**. Si tenemos permisos de escritura en un repositorio y los datos están en un único archivo .csv, .tsv o .parquet, podemos modificar valores directamente en la tabla y guardar los cambios mediante un commit sin volver a subir el archivo. [Más información](https://huggingface.co/docs/hub/es/datasets-cell-editing)
+
+![Previsualización del Dataset](../assets/images/36/12_hf_dataset_studio.png)
+
+- **Consola SQL en el navegador**. Ejecuta consultas SQL sobre los datos utilizando DuckDB (WebAssembly) para analizar distribuciones, filtrar valores o extraer subconjuntos específicos sin escribir código local.
+
+![Previsualización del Dataset](../assets/images/36/11_hf_dataset_studio.png)
+
+- **Visor de trazas de agentes (Agent Traces)**. Permite inspeccionar archivos *.jsonl* generados por herramientas como **Claude Code** o **Codex** para revisar sesiones, turnos y llamadas a herramientas paso a paso.
+
+![Dataset Studio visor de traza agéntica](../assets/images/36/10_hf_dataset_studio.png)
+
+- **Exploración de gran escala**. Soporta conjuntos de datos masivos; para archivos en formato Parquet muestra la totalidad de los registros, habilitando funciones avanzadas de ordenación y búsqueda rápida sobre los primeros 5 GB.
+
+>>> info **Apache Parquet** Es un formato de almacenamiento binario y columnar (los datos se guardan por columnas en lugar de por filas).
+    - **Ventajas**: Ocupa muy poco espacio en disco gracias a su alta compresión y permite leer datos a gran velocidad. Si solo necesitas consultar una columna de un archivo con cien columnas, Parquet lee únicamente esa columna ignorando el resto.
+    - **Desventajas**: No es legible por humanos (si lo abres con un bloc de notas verás caracteres incomprensibles) y requiere herramientas como Python (Pandas/PyArrow), DuckDB o el propio Data Studio para visualizarlo.
+    - **Uso ideal**: Datasets masivos, análisis de datos rápido y almacenamiento económico en la nube (es el estándar por defecto en Hugging Face).
+
+>>> info **jsonl** Es un formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
+    - Ventajas: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
+    - Desventajas: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
+    - Uso ideal: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
+
+
+#### Editar el fichero `README.md`
+
+Es conveniente editar el archivo `README.md` para añadir información extra como el tamaño del dataset, la licencia o fuera de los metadatos, toda la información que queramos. Para ello, accedemos a "**Files and versions**" y hacemos clic en el fichero **`README.md`**:
+
+![Listado de archivos del Dataset](../assets/images/36/13_hf_dataset_editar_readme.png)
+
+Podemos añadir la siguiente información extra como el tamaño del dataset, la licencia o fuera de los metadatos, toda la información que queramos como, por ejemplo, la descripción de los campos:
+
+![Editar el fichero README.md del dataset](../assets/images/36/15_hf_dataset_editar_readme.png)
 
 `README.md`
 
@@ -150,12 +231,20 @@ Campos:
 * CP (`float64`): Capacidad calorífica (J/mol K)
 ```
 
+**Pestaña "*Files and versions*" con el fichero `README.md` modificado**: 
+
+![Pestaña "*Files and versions*" con el fichero `README.md` modificado**](../assets/images/36/16_hf_dataset_readme_modificado.png)
+
+**Pestaña "*Dataset Card*" con el fichero `README.md` modificado**: 
+
+![Editar el fichero README.md del dataset](../assets/images/36/17_hf_dataset_card_readme_modificado.png)
+
 Para terminar, si queremos usar nuestro *dataset*, de la misma forma que antes, usaremos el método `load_dataset`, indicando el usuario y el nombre del dataset:
 
-```python
+```python title="mi_datasets.py" linenums="1" hl_lines="3"
 from datasets import load_dataset
 
-iabd_dataset = load_dataset("aitor-medrano/iabd")
+iabd_dataset = load_dataset("jospertor10/iabd")
 print(iabd_dataset)
 ```
 
@@ -181,11 +270,6 @@ DatasetDict({
     })
 })
 ```
-
-## Práctica (notebook)
-
-Prepara un **dataset de reseñas en español** tokenizado y particionado, que se usará en la sesión 39 (fine-tuning).
-
 ## Actividad 1 · Crea y publica un dataset del Titanic
 
 Crea un dataset en Hugging Face a partir de los datos de entrenamiento ([`titanic_train.csv`](../assets/resources/titanic_train.csv)) y de prueba ([`titanic_test.csv`](../assets/resources/titanic_test.csv)) del [Titanic](https://www.kaggle.com/c/titanic/data):
@@ -203,9 +287,9 @@ print(titanic["train"].features)   # columnas y tipos
 
 **Entregable:** la URL de tu dataset + la salida de los `print` (splits y características).
 
-> ⏱️ Si te sobra tiempo (o para casa), sube también el `FuelConsumptionCo2` del curso de ML con su *dataset card* completa.
-
 *(Actividad de Aitor Medrano: RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p.)*
+
+> ⏱️ OPTATIVO: Si te sobra tiempo (o para casa), crea un *dataset* sobre el [`FuelConsumptionCo2`](https://huggingface.co/datasets/electricsheepeurope/europe-owid-co2-emissions-by-fuel-line) en tu perfil de Hugging Face junto con toda su información en el *Dataset card*.
 
 ## Ejercicios de autoevaluación
 
