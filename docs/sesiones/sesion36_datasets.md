@@ -273,8 +273,6 @@ Podemos añadir la siguiente información extra como el tamaño del dataset, la 
 
 ![Editar el fichero README.md del dataset](../assets/images/36/15_hf_dataset_editar_readme.png)
 
-`README.md`
-
 ```yaml title="README.md" 
 ---
 size_categories:
@@ -300,7 +298,7 @@ Campos:
 
 Para terminar, si queremos usar nuestro *dataset*, de la misma forma que antes, usaremos el método `load_dataset`, indicando el usuario y el nombre del dataset:
 
-```python title="mi_datasets.py" linenums="1" hl_lines="3"
+```python title="mi_dataset.py" linenums="1" hl_lines="3"
 from datasets import load_dataset
 
 iabd_dataset = load_dataset("jospertor10/iabd")
