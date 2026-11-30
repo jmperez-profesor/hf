@@ -197,16 +197,19 @@ Una vez añadidos los archivos, hacemos clic en "**Dataset card**" y automática
 
 - **Exploración de gran escala**. Soporta conjuntos de datos masivos; para archivos en formato Parquet muestra la totalidad de los registros, habilitando funciones avanzadas de ordenación y búsqueda rápida sobre los primeros 5 GB.
 
->>> info **Apache Parquet** Es un formato de almacenamiento binario y columnar (los datos se guardan por columnas en lugar de por filas).
+!!! info "Apache Parquet"
+    Formato de almacenamiento binario y columnar (los datos se guardan por columnas en lugar de por filas).
+
     - **Ventajas**: Ocupa muy poco espacio en disco gracias a su alta compresión y permite leer datos a gran velocidad. Si solo necesitas consultar una columna de un archivo con cien columnas, Parquet lee únicamente esa columna ignorando el resto.
     - **Desventajas**: No es legible por humanos (si lo abres con un bloc de notas verás caracteres incomprensibles) y requiere herramientas como Python (Pandas/PyArrow), DuckDB o el propio Data Studio para visualizarlo.
     - **Uso ideal**: Datasets masivos, análisis de datos rápido y almacenamiento económico en la nube (es el estándar por defecto en Hugging Face).
 
->>> info **jsonl** Es un formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
-    - Ventajas: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
-    - Desventajas: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
-    - Uso ideal: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
+!!! info "jsonl"
+    Formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
 
+    - **Ventajas**: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
+    - **Desventajas**: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
+    - **Uso ideal**: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
 
 #### Editar el fichero `README.md`
 
