@@ -348,7 +348,7 @@ print(titanic["train"].features)   # columnas y tipos
 
 *(Actividad de Aitor Medrano: RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p.)*
 
-> ⏱️ OPTATIVO: Si te sobra tiempo (o para casa), crea un *dataset* con el CSV `FuelConsumptionCo2` (el del curso de ML) en tu perfil de Hugging Face junto con toda su información en el *Dataset card*.
+> ⏱️ OPTATIVO: Si te sobra tiempo (o para casa), crea un *dataset* con el CSV [`FuelConsumptionCo2`](https://github.com/kvinlazy/Dataset/blob/master/FuelConsumptionCo2.csv) en tu perfil de Hugging Face junto con toda su información en el *Dataset card*.
 
 ## Ejercicios de autoevaluación
 
@@ -367,6 +367,16 @@ print(titanic["train"].features)   # columnas y tipos
 ??? tip "Solución"
     El formato columnar de `datasets`: eficiente en memoria/disco y con caché; junto con streaming permite datos grandes.
 
+**4.** ¿Qué diferencia hay entre el formato **Parquet** y el **jsonl**?
+
+??? tip "Solución"
+    Parquet es binario y columnar (comprimido y rápido, pero no legible por humanos); jsonl es texto plano por filas, legible y fácil de editar, aunque ocupa más y es más lento en archivos grandes.
+
+**5.** ¿Para qué sirve `push_to_hub` y qué necesitas para usarlo?
+
+??? tip "Solución"
+    Sube un dataset a tu repositorio del Hub. Necesitas iniciar sesión con un token de escritura (`login()`).
+
 ## 🎬 Vídeos de la sesión
 
 - [Hugging Face: tu puerta de entrada a la IA — Parte 1](https://www.youtube.com/watch?v=49vPqhGO0GY) — DevHack, ~22 min — datasets en Colab: `load_dataset()`, splits, `features`, `map` por batches.
@@ -378,5 +388,5 @@ print(titanic["train"].features)   # columnas y tipos
 
 ## Fuentes y atribución
 
-- Documentación oficial de `datasets`: https://huggingface.co/docs/datasets
-- Apartados de crear/persistir/publicar datasets adaptados de **Aitor Medrano** (CC BY-NC-SA 4.0): https://aitor-medrano.github.io/iabd/hf/datasets.html
+- Documentación oficial de [`datasets`](https://huggingface.co/docs/datasets)
+- Apartados de crear/persistir/publicar datasets adaptados de **Aitor Medrano** (CC BY-NC-SA 4.0) sobre [`datasets`](https://aitor-medrano.github.io/iabd/hf/datasets.html) en HF
