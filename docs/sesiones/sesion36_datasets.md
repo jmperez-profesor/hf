@@ -86,14 +86,27 @@ Además, *Hugging Face* ofrece un entorno para la utilización y publicación de
 
 Por ejemplo, uno de los *datasets* más utilizados al estudiar redes neuronales es el [MNIST](https://docs.ultralytics.com/es/datasets/classify/mnist) que contiene 70.000 imágenes de 28x28 en blanco y negro con los dígitos transcritos. 
 
-!!! info "MNIST (Modified National Institute of Standards and Technology)"
+!!! info MNIST (Modified National Institute of Standards and Technology)
     Es un conjunto de datos de referencia estándar en visión por computadora y *machine learning* para clasificar dígitos manuscritos del 0 al 9. Se considera el equivalente al "Hola Mundo" para entrenar y probar modelos de clasificación de imágenes.
 
 Como podemos observar, el entorno ofrece previsualización de todas las columnas, así como la posibilidad de utilizar el *dataset* con unas pocas líneas de código:
 
 ![MNIST Hugging Face](../assets/images/36/aitor_01hf-datasets-mnist.png)
 
-Si queremos usar el [**dataset**](https://huggingface.co/datasets/ylecun/mnist), podemos pulsar sobre el botón *Use in Datasets library* o codificar el siguiente fragmento:
+Anteriormente, si queríamos usar el [**dataset**](https://huggingface.co/datasets/ylecun/mnist), podíamos pulsar sobre el botón *Use in Datasets library* y veríamos un código parecido a esto:
+
+```python 
+from datasets import load_dataset
+
+mnist_dataset = load_dataset("ylecun/mnist")
+print(mnist_dataset)
+```
+
+El problema es que el visor de datos completo no está disponible. Solo se muestra una vista previa de las filas.
+
+![MNIST Hugging Face](../assets/images/36/aitor_01hf-datasets-mnist-error.png)
+
+También podemos codificar el siguiente fragmento de código Python:
 
 ```python title="datasets-mnist.py" linenums="1" hl_lines="3"
 from datasets import load_dataset
@@ -130,6 +143,41 @@ imagen.show() # Muestra la imagen del dígito 5
 ```
 
 Además, al abstraer los datos dentro de la librería *datasets*, se crea la estructura de datos necesaria para entrenar los modelos más fácilmente mediante la clase [`Trainer`](https://huggingface.co/docs/transformers/main/en/trainer) que facilita realizar el mismo proceso de *fine-tuning* a diferentes modelos (esto lo estudiaremos más adelante en la sesión sobre *fine-tuning*).
+
+#### FashionMNIST: conjunto de datos de imágenes de artículos de Zalando
+
+![Imagen de MNIST](../assets/images/36/00_hf_datasets_zalando.png)
+
+[**Fashion-MNIST**](https://huggingface.co/datasets/zalando-datasets/fashion_mnist) es un conjunto de datos de imágenes de artículos de Zalando, que consta de un conjunto de entrenamiento de 60000 ejemplos y un conjunto de prueba de 10000 ejemplos. Cada ejemplo es una imagen en escala de grises de 28x28 píxeles, asociada a una etiqueta de entre 10 clases. El objetivo de Fashion-MNIST es reemplazar directamente el conjunto de datos MNIST original para la evaluación comparativa de algoritmos de aprendizaje automático. Comparte el mismo tamaño de imagen y estructura en las divisiones de entrenamiento y prueba.
+
+Fashion-MNIST se originó en 2017 como un sustituto directo y más desafiante del clásico dataset MNIST (dígitos escritos a mano), porque este último se había vuelto demasiado fácil para los algoritmos modernos.
+
+**¿Por qué se originó?**
+
+Los investigadores de Zalando Research (Han Xiao, Kashif Rasul y Roland Vollgraf) crearon este conjunto de datos por tres motivos principales:
+
+- **MNIST era demasiado fácil**. Los modelos básicos de aprendizaje automático ya superaban el 97 % de precisión y las redes convolucionales alcanzaban el 99,7 %, por lo que dejó de servir para diferenciar qué algoritmos eran realmente mejores.
+- **Exceso de uso**. La comunidad científica dependía tanto de MNIST como prueba inicial ("si no funciona en MNIST, no funcionará en nada") que líderes del sector como Ian Goodfellow y François Chollet pidieron abandonarlo.
+- **Falta de realismo**. Reconocer dígitos manuscritos no refleja los problemas visuales complejos del mundo real, mientras que las prendas de vestir tienen texturas y siluetas mucho más sutiles entre sí.
+
+Para facilitar la transición, Zalando mantuvo exactamente el mismo formato que MNIST: 70.000 imágenes en escala de grises de 28×28 píxeles divididas en 10 clases.
+
+**¿Para qué puede ser útil?**
+
+- **Evaluación comparativa (Benchmarking)**. Permite probar y comparar rápidamente nuevas arquitecturas de redes neuronales (como CNNs o Vision Transformers) sin necesitar grandes recursos de cómputo, ya que el dataset ocupa apenas ~36 MB.
+- **Educación y prototipado**. Funciona como el nuevo "Hola Mundo" de la visión por computador para enseñar clasificación multiclase, ajuste de hiperparámetros y técnicas de Transfer Learning.
+- **Explicabilidad de la IA (XAI)**. Se emplea para investigar qué partes exactas de una imagen mira un modelo para distinguir prendas parecidas (por ejemplo, diferenciar una camisa de una camiseta o un abrigo de un jersey).
+
+**Caso de uso concreto: Robótica asistencial y manipulación de prendas**
+
+Aunque Fashion-MNIST es un dataset de laboratorio y no se usa directamente en producción sin preprocesar las fotos reales, sirve como base para entrenar sistemas de visión en entornos reales.
+
+Un ejemplo documentado en la literatura científica (publicado en [*Sensors / PMC*](https://pmc.ncbi.nlm.nih.gov/articles/PMC9739239/) es el desarrollo de robots de asistencia doméstica y social encargados de ayudar a personas mayores o con movilidad reducida a vestirse y organizar su ropa:
+
+- **El problema**. Un robot necesita identificar qué tipo de prenda tiene delante (un pantalón, un jersey, una camiseta) antes de decidir por dónde agarrarla y cómo doblarla o colocarla.
+- **El papel de Fashion-MNIST**. Los investigadores diseñaron y validaron una arquitectura de red neuronal convolucional profunda (denominada MCNN15) utilizando Fashion-MNIST para alcanzar una precisión del 94,04 % en el reconocimiento de siluetas.
+- **Aplicación real**. Una vez validada la capacidad de la arquitectura para distinguir formas textiles complejas en Fashion-MNIST, transfirieron y adaptaron ese mismo modelo para reconocer prendas reales captadas por las cámaras del robot en entornos domésticos.
+
 
 ### Creando nuestro dataset
 
@@ -197,19 +245,21 @@ Una vez añadidos los archivos, hacemos clic en "**Dataset card**" y automática
 
 - **Exploración de gran escala**. Soporta conjuntos de datos masivos; para archivos en formato Parquet muestra la totalidad de los registros, habilitando funciones avanzadas de ordenación y búsqueda rápida sobre los primeros 5 GB.
 
-!!! info "Apache Parquet"
+!!! info Apache Parquet
     Formato de almacenamiento binario y columnar (los datos se guardan por columnas en lugar de por filas).
-
     - **Ventajas**: Ocupa muy poco espacio en disco gracias a su alta compresión y permite leer datos a gran velocidad. Si solo necesitas consultar una columna de un archivo con cien columnas, Parquet lee únicamente esa columna ignorando el resto.
     - **Desventajas**: No es legible por humanos (si lo abres con un bloc de notas verás caracteres incomprensibles) y requiere herramientas como Python (Pandas/PyArrow), DuckDB o el propio Data Studio para visualizarlo.
     - **Uso ideal**: Datasets masivos, análisis de datos rápido y almacenamiento económico en la nube (es el estándar por defecto en Hugging Face).
 
-!!! info "jsonl"
-    Formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
+![Imagen de Apache Parquet](../assets/images/36/11_hf_dataset_studio_apache_parquet.png)
 
+!!! info jsonl
+    Formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
     - **Ventajas**: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
     - **Desventajas**: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
     - **Uso ideal**: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
+
+![Imagen de Apache Parquet](../assets/images/36/11_hf_dataset_studio_jsonl.png)    
 
 #### Editar el fichero `README.md`
 
@@ -223,7 +273,7 @@ Podemos añadir la siguiente información extra como el tamaño del dataset, la 
 
 `README.md`
 
-```yaml
+```yaml title="README.md" 
 ---
 size_categories:
 - 1K<n<10K
