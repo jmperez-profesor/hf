@@ -102,6 +102,9 @@ nav:
       - "S36 · La librería Datasets":
           - "Guía de clase": sesiones/sesion36_datasets.md
           - "Notebook": sesiones/sesion36_datasets.ipynb
+      - "S39 · Datasets: limpieza, persistencia y publicación":
+          - "Guía de clase": sesiones/sesion39_datasets2.md
+          - "Notebook": sesiones/sesion39_datasets2.ipynb
       - "S42 · Fine-tuning, profundización y multimodal":
           - "Guía de clase": sesiones/sesion42_vision_audio_multimodal.md
           - "Notebook": sesiones/sesion42_vision_audio_multimodal.ipynb
