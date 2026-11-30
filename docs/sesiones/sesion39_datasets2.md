@@ -67,6 +67,8 @@ dividido = ds["train"].train_test_split(test_size=0.1)
 # DatasetDict({ train: 90%, test: 10% })
 ```
 
+> 💡 **`test_size`** puede ser un `float` (proporción 0–1) o un `int` (número absoluto de ejemplos). Si lo omites, se usa `0.25`.
+
 ### Cargar en streaming
 
 Si el dataset no cabe en RAM, usa `streaming=True` para obtener un [`IterableDataset`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset):
@@ -89,6 +91,8 @@ De forma similar a pandas/Spark, manipulamos el contenido del `Dataset`.
 # barajar y coger una muestra
 barajado = ds["train"].shuffle(seed=42)
 ```
+
+> 💡 **¿Por qué `seed` fija?** La semilla hace el barajado **reproducible**: misma `seed` → mismo orden en cada ejecución. Imprescindible para comparar experimentos y depurar sin que cambie el orden.
 
 ### Filas: `select` y `filter`
 
@@ -164,6 +168,8 @@ ds = Dataset.from_pandas(df)
 
 Al cargar, `datasets` cachea en disco (formato Apache Arrow). Para **guardar** el resultado de nuestras transformaciones:
 
+> 💡 **Arrow vs Parquet**: **Arrow** es un formato **en memoria** (columnar, acceso sin copia, rápido); **Parquet** es un formato **en disco** (comprimido, pensado para almacenar). `datasets` usa Arrow en memoria y te deja persistir a Parquet/CSV/JSON en disco.
+
 ```python
 ds.save_to_disk("mi_dataset")          # Arrow (rápido, comprimido)
 ds.to_parquet("mi_dataset.parquet")    # Parquet
@@ -233,16 +239,46 @@ ds = load_dataset("audiofolder", data_dir="ruta/a/la/carpeta")
 
 ---
 
-## Práctica (notebook)
+## Actividad guiada · Publica un dataset de SQuAD-es
 
-Sobre el dataset de reseñas (o SQuAD-es), completa el flujo completo:
-carga → `shuffle` + `select`/`filter` → `map` con `batched=True` → `to_pandas` → persistir en Parquet → `push_to_hub`.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Completa los **5 niveles** sobre el dataset de **SQuAD-es** (preguntas y respuestas en español), solo con Python. Cada nivel desbloquea el siguiente.
 
-## Reto
+| Nivel | Tarea |
+|---|---|
+| 🟢 1 | Descarga y explora SQuAD-es (datos remotos de train + validación) |
+| 🟢 2 | Divide *train* en train/test con `train_test_split` |
+| 🟡 3 | Añade la columna `num_paragraphs` (cantidad de párrafos) |
+| 🟡 4 | Filtra los registros con **más de 10 párrafos** y persiste en **Parquet** |
+| 🔴 5 | Publica en el Hub con su *dataset card* |
 
-Carga en **streaming** un dataset grande (p. ej. `bigcode/the-stack-v2`) y procesa los primeros `take(100)` con `map`; o crea un dataset de **audio** desde una carpeta propia y publícalo.
+```python
+# Plantilla de la actividad guiada
+from datasets import load_dataset
 
-> 🔗 Relacionado: el [**proyecto integrador de visión**](../recursos/proyecto_vision.md) usa estos mismos pasos (`datasets` → `Trainer`) con imágenes.
+url = "https://raw.githubusercontent.com/ccasimiro88/TranslateAlignRetrieve/master/SQuAD-es-v2.0/"
+ficheros = {"train": url + "train-v2.0-es.json", "val": url + "dev-v2.0-es.json"}
+
+# Nivel 1: cargar (field="data" para el JSON anidado)
+squad = load_dataset("json", data_files=ficheros, field="data")
+
+# Nivel 2: dividir train en train/test
+split = squad["train"].train_test_split(test_size=0.1)
+
+# Nivel 3: columna con la cantidad de párrafos
+split["train"] = split["train"].map(lambda x: {"num_paragraphs": len(x["paragraphs"])})
+
+# Nivel 4: filtrar >10 párrafos, quitar la columna y persistir en Parquet
+filtrado = split["train"].filter(lambda x: x["num_paragraphs"] > 10)
+filtrado = filtrado.select_columns(["title", "paragraphs"])   # select_columns (no remove_columns)
+filtrado.to_parquet("squad-es.parquet")
+
+# Nivel 5: publicar (necesita token de escritura)
+# from huggingface_hub import login
+# login()
+# filtrado.push_to_hub("tu-usuario/squad-es")
+```
+
+> 🔗 Relacionado: el [**proyecto integrador de visión**](../recursos/proyecto_vision.md) usa estos mismos pasos con imágenes.
 
 ## Ejercicios de autoevaluación
 
