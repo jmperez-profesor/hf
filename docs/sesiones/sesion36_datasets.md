@@ -86,7 +86,7 @@ Además, *Hugging Face* ofrece un entorno para la utilización y publicación de
 
 Por ejemplo, uno de los *datasets* más utilizados al estudiar redes neuronales es el [MNIST](https://docs.ultralytics.com/es/datasets/classify/mnist) que contiene 70.000 imágenes de 28x28 en blanco y negro con los dígitos transcritos. 
 
-!!! info MNIST (Modified National Institute of Standards and Technology)
+!!! info "MNIST (Modified National Institute of Standards and Technology)"
     Es un conjunto de datos de referencia estándar en visión por computadora y *machine learning* para clasificar dígitos manuscritos del 0 al 9. Se considera el equivalente al "Hola Mundo" para entrenar y probar modelos de clasificación de imágenes.
 
 Como podemos observar, el entorno ofrece previsualización de todas las columnas, así como la posibilidad de utilizar el *dataset* con unas pocas líneas de código:
@@ -245,21 +245,23 @@ Una vez añadidos los archivos, hacemos clic en "**Dataset card**" y automática
 
 - **Exploración de gran escala**. Soporta conjuntos de datos masivos; para archivos en formato Parquet muestra la totalidad de los registros, habilitando funciones avanzadas de ordenación y búsqueda rápida sobre los primeros 5 GB.
 
-!!! info Apache Parquet
+!!! info "Apache Parquet"
     Formato de almacenamiento binario y columnar (los datos se guardan por columnas en lugar de por filas).
+
     - **Ventajas**: Ocupa muy poco espacio en disco gracias a su alta compresión y permite leer datos a gran velocidad. Si solo necesitas consultar una columna de un archivo con cien columnas, Parquet lee únicamente esa columna ignorando el resto.
     - **Desventajas**: No es legible por humanos (si lo abres con un bloc de notas verás caracteres incomprensibles) y requiere herramientas como Python (Pandas/PyArrow), DuckDB o el propio Data Studio para visualizarlo.
     - **Uso ideal**: Datasets masivos, análisis de datos rápido y almacenamiento económico en la nube (es el estándar por defecto en Hugging Face).
 
 ![Imagen de Apache Parquet](../assets/images/36/11_hf_dataset_studio_apache_parquet.png)
 
-!!! info jsonl
+!!! info "jsonl"
     Formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
+
     - **Ventajas**: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
     - **Desventajas**: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
     - **Uso ideal**: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
 
-![Imagen de Apache Parquet](../assets/images/36/11_hf_dataset_studio_jsonl.png)    
+![Imagen de jsonl](../assets/images/36/11_hf_dataset_studio_jsonl.png)    
 
 #### Editar el fichero `README.md`
 
