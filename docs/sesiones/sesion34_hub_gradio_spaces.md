@@ -405,7 +405,7 @@ git lfs install
 Si nuestros ficheros van a superar los 5GB, también deberemos habilitarlos en *Hugging Face*:
 
 ```bash
-huggingface-cli lfs-enable-largefiles .
+hf lfs-enable-largefiles .
 ```
 
 Para seguir con este ejemplo, vamos a descargarnos los archivos del modelo [`omarques/autotrain-dogs-and-cats-1527055142`](https://huggingface.co/omarques/autotrain-dogs-and-cats-1527055142) (`config.json`, `preprocessor_config.json` y el modelo `pytorch_model.bin`) y pegarlos dentro de nuestra carpeta `iabd_model`. Tras ello, los subimos mediante Git al repositorio:
