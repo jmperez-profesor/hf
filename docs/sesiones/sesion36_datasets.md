@@ -144,7 +144,7 @@ imagen.show() # Muestra la imagen del dígito 5
 
 Además, al abstraer los datos dentro de la librería *datasets*, se crea la estructura de datos necesaria para entrenar los modelos más fácilmente mediante la clase [`Trainer`](https://huggingface.co/docs/transformers/main/en/trainer) que facilita realizar el mismo proceso de *fine-tuning* a diferentes modelos (esto lo estudiaremos más adelante en la sesión sobre *fine-tuning*).
 
-#### FashionMNIST: conjunto de datos de imágenes de artículos de Zalando
+### FashionMNIST: conjunto de datos de imágenes de artículos de Zalando
 
 ![Fashion-MNIST (Zalando)](../assets/images/36/00_hf_datasets_zalando.png)
 
