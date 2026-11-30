@@ -8,8 +8,6 @@ duracion: 120 min
 # Sesión 36 · La librería Datasets (30/11/2026)
 
 > **Objetivo:** cargar, transformar y publicar datos listos para entrenar.
->
-> Formato: ~30 min de explicación · ~75 min de notebook guiado · ~15 min de reto.
 
 ## Qué vas a aprender
 
@@ -82,17 +80,22 @@ ds.push_to_hub("tu-usuario/mi-dataset")
 
 ## Datasets en el Hub
 
-Además, *Hugging Face* ofrece un entorno para la utilización y publicación de *datasets*, organizados por categorías, tamaños, lenguajes y licencias de uso:
+Además, *Hugging Face* ofrece un entorno para la utilización y publicación de [*datasets*](https://huggingface.co/datasets), organizados por categorías, tamaños, lenguajes y licencias de uso:
 
-![Datasets en Hugging Face](../assets/images/36/aitor_01hf-datasets.png)
+![Datasets en Hugging Face](../assets/images/36/00_hf-datasets.png)
 
-Por ejemplo, uno de los *datasets* más utilizados al estudiar redes neuronales es el [MNIST](https://huggingface.co/datasets/mnist) que contiene 70.000 imágenes de 28x28 en blanco y negro con los dígitos transcritos. Como podemos observar, el entorno ofrece previsualización de todas las columnas, así como la posibilidad de utilizar el *dataset* con unas pocas líneas de código:
+Por ejemplo, uno de los *datasets* más utilizados al estudiar redes neuronales es el [MNIST](https://docs.ultralytics.com/es/datasets/classify/mnist) que contiene 70.000 imágenes de 28x28 en blanco y negro con los dígitos transcritos. 
+
+!!! info "MNIST (Modified National Institute of Standards and Technology)"
+    Es un conjunto de datos de referencia estándar en visión por computadora y *machine learning* para clasificar dígitos manuscritos del 0 al 9. Se considera el equivalente al "Hola Mundo" para entrenar y probar modelos de clasificación de imágenes.
+
+Como podemos observar, el entorno ofrece previsualización de todas las columnas, así como la posibilidad de utilizar el *dataset* con unas pocas líneas de código:
 
 ![MNIST Hugging Face](../assets/images/36/aitor_01hf-datasets-mnist.png)
 
 Si queremos usar el [**dataset**](https://huggingface.co/datasets/ylecun/mnist), podemos pulsar sobre el botón *Use in Datasets library* o codificar el siguiente fragmento:
 
-```python title="datasets-mnist.py" linenums="1" hl_lines="2"
+```python title="datasets-mnist.py" linenums="1" hl_lines="3"
 from datasets import load_dataset
 
 mnist_dataset = load_dataset("ylecun/mnist")
@@ -122,7 +125,8 @@ Y si queremos acceder a una imagen:
 imagen = mnist_dataset["train"]["image"][0]
 etiqueta = mnist_dataset["train"]["label"][0]
 print(etiqueta) # 5
-print(imagen)
+print(imagen) #<PIL.PngImagePlugin.PngImageFile image mode=L size=28x28 at 0x7F8C4B2D1A90>
+imagen.show() # Muestra la imagen del dígito 5
 ```
 
 Además, al abstraer los datos dentro de la librería *datasets*, se crea la estructura de datos necesaria para entrenar los modelos más fácilmente mediante la clase [`Trainer`](https://huggingface.co/docs/transformers/main/en/trainer) que facilita realizar el mismo proceso de *fine-tuning* a diferentes modelos (esto lo estudiaremos más adelante en la sesión sobre *fine-tuning*).
