@@ -389,4 +389,4 @@ print(titanic["train"].features)   # columnas y tipos
 ## Fuentes y atribución
 
 - Documentación oficial de [`datasets`](https://huggingface.co/docs/datasets)
-- Apartados de crear/persistir/publicar datasets adaptados de **Aitor Medrano** (CC BY-NC-SA 4.0) sobre [`datasets`](https://aitor-medrano.github.io/iabd/hf/datasets.html) en HF
+- Apartados para crear/persistir/publicar datasets adaptados de **Aitor Medrano** (CC BY-NC-SA 4.0) sobre [`datasets`](https://aitor-medrano.github.io/iabd/hf/datasets.html) en HF.
