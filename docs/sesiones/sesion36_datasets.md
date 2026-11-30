@@ -146,7 +146,7 @@ Además, al abstraer los datos dentro de la librería *datasets*, se crea la est
 
 #### FashionMNIST: conjunto de datos de imágenes de artículos de Zalando
 
-![Imagen de MNIST](../assets/images/36/00_hf_datasets_zalando.png)
+![Fashion-MNIST (Zalando)](../assets/images/36/00_hf_datasets_zalando.png)
 
 [**Fashion-MNIST**](https://huggingface.co/datasets/zalando-datasets/fashion_mnist) es un conjunto de datos de imágenes de artículos de Zalando, que consta de un conjunto de entrenamiento de 60000 ejemplos y un conjunto de prueba de 10000 ejemplos. Cada ejemplo es una imagen en escala de grises de 28x28 píxeles, asociada a una etiqueta de entre 10 clases. El objetivo de Fashion-MNIST es reemplazar directamente el conjunto de datos MNIST original para la evaluación comparativa de algoritmos de aprendizaje automático. Comparte el mismo tamaño de imagen y estructura en las divisiones de entrenamiento y prueba.
 
@@ -172,7 +172,7 @@ Para facilitar la transición, Zalando mantuvo exactamente el mismo formato que 
 
 Aunque Fashion-MNIST es un dataset de laboratorio y no se usa directamente en producción sin preprocesar las fotos reales, sirve como base para entrenar sistemas de visión en entornos reales.
 
-Un ejemplo documentado en la literatura científica (publicado en [*Sensors / PMC*](https://pmc.ncbi.nlm.nih.gov/articles/PMC9739239/) es el desarrollo de robots de asistencia doméstica y social encargados de ayudar a personas mayores o con movilidad reducida a vestirse y organizar su ropa:
+Un ejemplo documentado en la literatura científica (publicado en [*Sensors / PMC*](https://pmc.ncbi.nlm.nih.gov/articles/PMC9739239/)) es el desarrollo de robots de asistencia doméstica y social encargados de ayudar a personas mayores o con movilidad reducida a vestirse y organizar su ropa:
 
 - **El problema**. Un robot necesita identificar qué tipo de prenda tiene delante (un pantalón, un jersey, una camiseta) antes de decidir por dónde agarrarla y cómo doblarla o colocarla.
 - **El papel de Fashion-MNIST**. Los investigadores diseñaron y validaron una arquitectura de red neuronal convolucional profunda (denominada MCNN15) utilizando Fashion-MNIST para alcanzar una precisión del 94,04 % en el reconocimiento de siluetas.
@@ -183,11 +183,11 @@ Un ejemplo documentado en la literatura científica (publicado en [*Sensors / PM
 
 Aunque ya hemos visto cómo utilizar la librería *datasets* para cargar, filtrar y persistir *datasets*, vamos a ver cómo crear un *dataset* en *HuggingFace* para almacenar los datos. Para ello, el primer paso es crearlo desde el interfaz gráfico: 
 
-![Imagen de MNIST](../assets/images/36/01_hf_new_dataset.png)
+![Crear nuevo dataset](../assets/images/36/01_hf_new_dataset.png)
 
 Formulario para crear un nuevo Dataset: 
 
-![Imagen de MNIST](../assets/images/36/02_hf_new_dataset.png)
+![Formulario nuevo dataset](../assets/images/36/02_hf_new_dataset.png)
 
 ```text
 Nombre: iabd
@@ -256,7 +256,7 @@ Una vez añadidos los archivos, hacemos clic en "**Dataset card**" y automática
 
 !!! info "jsonl"
     Formato de texto plano basado en filas, donde cada línea del archivo es un objeto JSON independiente y válido.
-
+    
     - **Ventajas**: Es fácil de leer por humanos y muy sencillo de generar o modificar línea por línea (puedes añadir nuevos registros al final del archivo sin tener que reescribirlo todo). Además, soporta estructuras complejas y anidadas (listas dentro de objetos).
     - **Desventajas**: Ocupa mucho más espacio que Parquet y es más lento de procesar cuando el archivo pesa varios gigabytes.
     - **Uso ideal**: Registros de actividad (logs), conversaciones para entrenar modelos de lenguaje (LLMs) y trazas de agentes de IA.
@@ -292,7 +292,7 @@ Campos:
 
 **Pestaña "*Files and versions*" con el fichero `README.md` modificado**: 
 
-![Pestaña "*Files and versions*" con el fichero `README.md` modificado**](../assets/images/36/16_hf_dataset_readme_modificado.png)
+![Pestaña "Files and versions" con el fichero README.md modificado](../assets/images/36/16_hf_dataset_readme_modificado.png)
 
 **Pestaña "*Dataset Card*" con el fichero `README.md` modificado**: 
 
