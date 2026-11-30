@@ -47,14 +47,16 @@ print(dataset)   # DatasetDict con splits train/test
 def tokenizar(ejemplo):
     return tokenizer(ejemplo["text"], truncation=True, padding="max_length")
 
-tokenizado = dataset.map(tokenizar, batched=True)         # aplicar a todo
-filtrado = dataset.filter(lambda e: len(e["text"]) > 50)  # filtrar
-split = dataset["train"].train_test_split(test_size=0.2)  # particionar
+tokenizado = dataset.map(tokenizar, batched=True)          # aplicar a todo
+filtrado = dataset.filter(lambda e: len(e["text"]) > 50)   # filtrar
+subconjunto = dataset["train"].select(range(1000))         # quedarse con N filas
+split = dataset["train"].train_test_split(test_size=0.2)   # particionar
+split = split.class_encode_column("label")                 # label: str → int
 ```
 
 - **Arrow:** formato columnar eficiente; los datos se cachean en disco.
 - **Streaming:** para datasets que no caben en memoria (`load_dataset(..., streaming=True)`), devuelve un `IterableDataset` (se recorre con `next(iter(...))` y se procesa al vuelo).
-- **`set_format("torch")`** pasa a tensores; **`DataCollatorWithPadding`** hace padding dinámico por lote.
+- **`.to_pandas()`** lo convierte a un DataFrame de pandas; **`set_format("torch")`** pasa a tensores; **`DataCollatorWithPadding`** hace padding dinámico por lote.
 
 ## 3 · Crear, persistir y publicar
 
@@ -192,7 +194,7 @@ Formulario para crear un nuevo Dataset:
 ```text
 Nombre: iabd
 Licencia: cc-by-nc-4.0
-Visibilidad: Private
+Visibilidad: Public
 ```
 
 A continuación, podemos acceder a la pestaña de "**Files and versions**" y subiremos, por ejemplo, los datos de [`cp_train.csv`](../assets/resources/cp_train.csv), [`cp_test.csv`](../assets/resources/cp_test.csv) y [`cp_val.csv`](../assets/resources/cp_val.csv):
@@ -301,7 +303,7 @@ Para terminar, si queremos usar nuestro *dataset*, de la misma forma que antes, 
 ```python title="mi_dataset.py" linenums="1" hl_lines="3"
 from datasets import load_dataset
 
-iabd_dataset = load_dataset("jospertor10/iabd")
+iabd_dataset = load_dataset("jospertor10/iabd")  # cambia "jospertor10" por tu usuario
 print(iabd_dataset)
 ```
 
@@ -346,7 +348,7 @@ print(titanic["train"].features)   # columnas y tipos
 
 *(Actividad de Aitor Medrano: RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p.)*
 
-> ⏱️ OPTATIVO: Si te sobra tiempo (o para casa), crea un *dataset* sobre el [`FuelConsumptionCo2`](https://huggingface.co/datasets/electricsheepeurope/europe-owid-co2-emissions-by-fuel-line) en tu perfil de Hugging Face junto con toda su información en el *Dataset card*.
+> ⏱️ OPTATIVO: Si te sobra tiempo (o para casa), crea un *dataset* con el CSV `FuelConsumptionCo2` (el del curso de ML) en tu perfil de Hugging Face junto con toda su información en el *Dataset card*.
 
 ## Ejercicios de autoevaluación
 
