@@ -135,6 +135,63 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 
 ---
 
+## Actividad 2 · Streaming de ImageNet
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0.5p). Carga en *streaming* el dataset [imagenet-1k](https://huggingface.co/datasets/ILSVRC/imagenet-1k) y muestra la **etiqueta** de los primeros 5 elementos.
+
+```python
+from datasets import load_dataset
+
+# ⚠️ imagenet-1k es un gated dataset: acepta sus términos antes de cargarlo
+imagenet = load_dataset("ILSVRC/imagenet-1k", split="train", streaming=True)
+for ejemplo in imagenet.take(5):
+    print(ejemplo["label"])
+```
+
+> ℹ️ Con `streaming=True` no descargas el dataset completo: recorres los ejemplos al vuelo, uno a uno.
+
+---
+
+## Actividad 3 · Une vuelos y aeropuertos
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Tenemos un dataset de [vuelos retrasados](../assets/resources/dataset_flights.csv) y otro de [aeropuertos](../assets/resources/dataset_airports.csv). Se pide: **unir** ambos (para que los vuelos incluyan el nombre y la región del aeropuerto), persistir **sin repetidos** en Arrow y **publicar**.
+
+```python
+import pandas as pd
+from datasets import Dataset
+
+vuelos = pd.read_csv("../assets/resources/dataset_flights.csv", sep=";")
+aeropuertos = pd.read_csv("../assets/resources/dataset_airports.csv", sep=";")
+
+# unir: nombre y región del aeropuerto de salida
+vuelos = vuelos.merge(
+    aeropuertos[["code", "name", "region"]],
+    left_on="dep_airport_code", right_on="code",
+).rename(columns={"name": "dep_name", "region": "dep_region"}).drop(columns="code")
+
+# unir: aeropuerto de llegada
+vuelos = vuelos.merge(
+    aeropuertos[["code", "name", "region"]],
+    left_on="arr_airport_code", right_on="code",
+).rename(columns={"name": "arr_name", "region": "arr_region"}).drop(columns="code")
+
+# sin repetidos y a Dataset
+vuelos = vuelos.drop_duplicates()
+ds = Dataset.from_pandas(vuelos)
+
+# persistir en Arrow
+ds.save_to_disk("vuelos_aeropuertos")
+
+# publicar (token de escritura)
+# from huggingface_hub import login
+# login()
+# ds.push_to_hub("tu-usuario/vuelos-aeropuertos")
+```
+
+**Entregable:** la URL del dataset publicado + el código de la unión.
+
+---
+
 ## Ampliación
 
 ### Streaming · datasets que no caben en RAM
