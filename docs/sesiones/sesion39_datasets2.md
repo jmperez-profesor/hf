@@ -40,6 +40,21 @@ duracion: 120 min
 | 🟡 4 | Filtra (>10 párrafos) y persiste en Parquet |
 | 🔴 5 | Publica en el Hub |
 
+???+ example "¿Qué es SQuAD-es-v2.0?"
+    **SQuAD-es-v2.0** es la traducción automática al español del conjunto de datos **SQuAD 2.0** (*Stanford Question Answering Dataset*), diseñada para tareas de comprensión lectora y respuesta a preguntas (*extractive question answering*) en español.
+
+    **Características principales**
+
+    - **Preguntas no respondibles**: al igual que SQuAD 2.0, incluye preguntas cuya respuesta no aparece en el contexto, obligando a los modelos a abstenerse o detectar cuándo no hay respuesta.
+    - **Generación mediante traducción y alineación**: se construye aplicando traducción automática y alineación de respuestas (Translate-Align-Retrieve / TAR) para conservar la posición de la respuesta dentro del pasaje traducido.
+    - **Variantes de tamaño**: existen versiones más amplias (más cobertura pero más ruido de traducción) y versiones filtradas reducidas (`-small`), con menos errores de alineación o traducción.
+
+    **Recursos y uso habitual**
+
+    - **Paper de referencia**: *Automatic Spanish Translation of the SQuAD Dataset for Multilingual Question Answering* (arXiv).
+    - **Dataset en Hugging Face**: disponible en [`ccasimiro/squad_es`](https://huggingface.co/datasets/ccasimiro/squad_es).
+    - **Modelos ajustados**: se usa habitualmente para hacer *fine-tuning* de modelos en español (BERT/BETO o multilingües), por ejemplo [`mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es`](https://huggingface.co/mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es).
+
 ### Nivel 1 · Descarga y explora SQuAD-es
 
 SQuAD (*Stanford Question Answering Dataset*) son artículos de Wikipedia con preguntas y respuestas. Usamos su versión en español, disponible en JSON en GitHub. La función [`load_dataset`](https://huggingface.co/docs/datasets/main/en/package_reference/loading_methods) carga archivos indicando el **formato** y los **datos**:
