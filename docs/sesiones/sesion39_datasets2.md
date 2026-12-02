@@ -579,9 +579,11 @@ Para el siguiente ejemplo, comparamos el tiempo de ejecución de `map` normal fr
 from datasets import load_dataset
 import time
 
-# URLs de los datos (constantes)
-URL_TRAIN = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/assets/resources/train-v2.0-es.json.gz"
-URL_VAL = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/assets/resources/dev-v2.0-es.json.gz"
+# URL base de los datos (constante)
+URL_BASE = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/assets/resources/"
+
+URL_TRAIN = URL_BASE + "train-v2.0-es.json.gz"
+URL_VAL = URL_BASE + "dev-v2.0-es.json.gz"
 
 # Cargamos los mismos JSON de la actividad
 squad_dataset = load_dataset(
