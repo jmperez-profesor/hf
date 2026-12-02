@@ -47,15 +47,25 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, la actividad 1 completa: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
+    1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
+    2. Con lo datos de entrenamiento, divídelos en entrenamiento y pruebas.
+    3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
+    4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
+    5. Elimina la columna con la cantidad de párrafos.
+    6. Persiste todo el dataset en formato Parquet.
+    7. Finalmente, publica en *Hugging Face*, editando la tarjeta y poniendo un documento de ejemplo en la documentación.
+
 
 | Parte | Tarea |
 |---|---|
 | 🟢 1 | Descarga y explora SQuAD-es |
 | 🟢 2 | Divide *train* en train/test |
 | 🟡 3 | Añade la columna `num_paragraphs` |
-| 🟡 4 | Filtra (>10 párrafos) y persiste en Parquet |
-| 🔴 5 | Publica en el Hub |
+| 🟡 4 | Filtra (>10 párrafos) |
+| 🟡 5 | Elimina columna cantidad de párrafos |
+| 🔴 6 | Persiste en Parquet |
+| 🔴 7 | Publica en el Hub |
 
 ???+ example "¿Qué es SQuAD-es-v2.0?"
     **SQuAD-es-v2.0** es la traducción automática al español del conjunto de datos **SQuAD 2.0** (*Stanford Question Answering Dataset*), diseñada para tareas de comprensión lectora y respuesta a preguntas (*extractive question answering*) en español.
@@ -86,6 +96,7 @@ from datasets import load_dataset
 
 
 # Parte 4: Filtrar y persistir
+
 
 # Parte 5: Publicar en Hugging Face
 
@@ -451,18 +462,20 @@ De forma similar a *Pandas* o *Spark*, podemos manipular el contenido de los obj
 
 #### Limpiando
 
-El primer paso debería ser barajar los datos para *desordenarlos* y coger una muestra. Para ello, emplearemos [`Dataset.shuffle()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.shuffle):
+El primer paso debería ser barajar los datos para *desordenarlos* y coger una muestra. Para ello, emplearemos [`Dataset.shuffle()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.shuffle):
 
-``` python {linenums="1" hl_lines="4"}
-squad_train = squad_dataset_trainval["train"]
-print(squad_train[0]["title"]) # Beyoncé Knowles
+> 📌 A partir de aquí, `squad` es el dataset cargado en la Parte 1 del ejercicio, y `train = squad["train"]`.
 
-squad_train_shuffled = squad_train.shuffle(seed=333)
-print(squad_train_shuffled[0]["title"]) # Carnaval
+``` python {linenums="1" hl_lines="1"}
+train = squad["train"]
+print(train[0]["title"]) # Beyoncé Knowles
+
+train_shuffled = train.shuffle(seed=333)
+print(train_shuffled[0]["title"]) # Carnaval
 ```
 ##### ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
 ```python
-squad_train_shuffled = squad_train.shuffle(seed=333)
+train_shuffled = train.shuffle(seed=333)
 ```
 Se usa una semilla fija (seed) en el método shuffle() para garantizar reproducibilidad.
 
@@ -485,14 +498,14 @@ Se usa una semilla fija (seed) en el método shuffle() para garantizar reproduci
 Para recuperar filas, usaremos el método `Dataset.select()` pasándole un iterador con las posiciones a seleccionar:
 
 ``` python {linenums="1"}
-tres_filas = squad_train_shuffled.select([5,10,15])
-seis_filas = squad_train_shuffled.select(range(6))
+tres_filas = train_shuffled.select([5,10,15])
+seis_filas = train_shuffled.select(range(6))
 ```
 
 Si queremos seleccionar las filas por algún criterio específico, debemos emplear `Dataset.filter()` y funciones *lambda*:
 
 ``` python {linenums="1"}
-empieza_por_b_filas = squad_train_shuffled.filter(lambda x: x["title"].startswith("B"))
+empieza_por_b_filas = train_shuffled.filter(lambda x: x["title"].startswith("B"))
 for i in range(empieza_por_b_filas.num_rows):
     print(empieza_por_b_filas[i]["title"])
 # Beidou _ Navigation _ Satellite _ System (en inglés)
@@ -504,18 +517,18 @@ for i in range(empieza_por_b_filas.num_rows):
 Al trabajar con columnas, podemos añadir una nueva mediante `Dataset.add_column()`, cambiarles el nombre con `Dataset.rename_columns()` o quedarnos solo con algunas con `Dataset.select_columns()`:
 
 ``` python {linenums="1" hl_lines="2 7-8 14"}
-nueva_columna = ["nueva"] * squad_train_shuffled.num_rows
-squad_train_shuffled = squad_train_shuffled.add_column(name="inicial",column=nueva_columna)
+nueva_columna = ["nueva"] * train_shuffled.num_rows
+train_shuffled = train_shuffled.add_column(name="inicial",column=nueva_columna)
 # Dataset({
 #     features: ['title', 'paragraphs', 'inicial'],
 #     num_rows: 442
 # })
-squad_train_shuffled = squad_train_shuffled.rename_columns({"inicial": "modificada"})
+train_shuffled = train_shuffled.rename_columns({"inicial": "modificada"})
 # Dataset({
 #     features: ['title', 'paragraphs', 'modificada'],
 #     num_rows: 442
 # })
-squad_train_shuffled = squad_train_shuffled.select_columns(["title", "paragraphs"])
+train_shuffled = train_shuffled.select_columns(["title", "paragraphs"])
 # Dataset({
 #     features: ['title', 'paragraphs'],
 #     num_rows: 442
@@ -528,19 +541,14 @@ Y la joya de la corona es la función [`Dataset.map()`](https://huggingface.co/d
 Por ejemplo, si queremos modificar todos los títulos y pasarlos a minúscula haremos:
 
 ```python title="squad-map.py"
-from datasets import load_dataset
-
-ficheros_datos = {"train": "train-v2.0-es.json", "test": "dev-v2.0-es.json"}
-squad_dataset = load_dataset("json", data_files=ficheros_datos, field="data")
-squad_dataset = squad_dataset["train"]
-
+# Reutilizamos `train` (cargado antes). No hace falta volver a cargar el dataset.
 def titulo_minus(registro):
-    return {"title":registro["title"].lower()}
+    return {"title": registro["title"].lower()}
 
-squad_minus = squad_dataset.map(titulo_minus)
+train_minus = train.map(titulo_minus)
 
 # Mostramos 5 elementos
-print(squad_minus.shuffle(seed=987)["title"][:5])
+print(train_minus.shuffle(seed=987)["title"][:5])
 # ['marshall', 'ascensor', 'kanye', 'bbc televisión', 'florida']
 ```
 
@@ -548,22 +556,22 @@ Mediante la función `map` también podemos crear nuevas columnas a partir de lo
 
 ```python {linenums="1"}
 # Añadimos nueva columna
-squad_col_num_parrafos = squad_dataset.map(lambda x: {"num_paragraphs":len(x["paragraphs"])})
+num_parrafos = train.map(lambda x: {"num_paragraphs": len(x["paragraphs"])})
 # Borramos la antigua
-squad_col_num_parrafos = squad_col_num_parrafos.select_columns(["title", "num_paragraphs"])
-print(squad_col_num_parrafos.shuffle(seed=987)[:5])
+num_parrafos = num_parrafos.select_columns(["title", "num_paragraphs"])
+print(num_parrafos.shuffle(seed=987)[:5])
 # {'title': ['Marshall', 'Ascensor', 'Kanye', 'BBC Televisión', 'Florida'], 'num_paragraphs': [51, 52, 79, 31, 35]}
 ```
 
 ¿Y si queremos ordenar los párrafos por la cantidad de párrafos? Para ello, podemos utilizar `Dataset.sort()`:
 
 ```python {linenums="1"}
-squad_num_parrafos_ordenados = squad_col_num_parrafos.sort("num_paragraphs")
+num_parrafos_ordenados = num_parrafos.sort("num_paragraphs")
 
-print(squad_num_parrafos_ordenados[:3]) # tres primeros
+print(num_parrafos_ordenados[:3]) # tres primeros
 # {'title': ['Tono _ (música)', 'Uva', 'Letra _ case'], 'num_paragraphs': [10, 10, 12]}
 
-print(squad_num_parrafos_ordenados[-3:]) # tres últimos
+print(num_parrafos_ordenados[-3:]) # tres últimos
 # {'title': ['American Idol (en inglés).', 'Nueva York', 'Budismo'], 'num_paragraphs': [127, 148, 149]}
 ```
 
@@ -585,8 +593,8 @@ URL_BASE = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/asse
 URL_TRAIN = URL_BASE + "train-v2.0-es.json.gz"
 URL_VAL = URL_BASE + "dev-v2.0-es.json.gz"
 
-# Cargamos los mismos JSON de la actividad
-squad_dataset = load_dataset(
+# Cargamos los mismos JSON de la actividad (equivale a train = squad["train"])
+train = load_dataset(
     "json",
     data_files={"train": URL_TRAIN, "val": URL_VAL},
     field="data",
@@ -597,7 +605,7 @@ def titulo_minus(registro):
     return {"title": registro["title"].lower()}
 
 inicio = time.time()
-squad_minus = squad_dataset.map(titulo_minus)          # normal
+train_minus = train.map(titulo_minus)          # normal
 # Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
 fin = time.time()
 print(f"map normal: {fin - inicio:.3f} s")
@@ -606,7 +614,7 @@ def titulo_minus_batch(batch):
     return {"title": [t.lower() for t in batch["title"]]}
 
 inicio = time.time()
-squad_minus = squad_dataset.map(titulo_minus_batch, batched=True)   # con batches (más rápido)
+train_minus = train.map(titulo_minus_batch, batched=True)   # con batches (más rápido)
 # Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
 fin = time.time()
 print(f"map con batches: {fin - inicio:.3f} s")
@@ -616,16 +624,20 @@ print(f"map con batches: {fin - inicio:.3f} s")
 
 Para facilitar la conversión entre diferentes formados, podemos usar el método [`Dataset.set_format()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.set_format) para modificar el formato de salida (por ejemplo, a `pandas`, `numpy`, `torch`, `tensorflow`, `jax`, ...), sin modificar el formato original del dataset (el cual es *Apache Arrow* - `arrow`).
 
-Así, si por ejemplo queremos pasar los datos a *Pandas* para trabajar con ellos, transformarlos o visualizarlos, podemos hacer:
+Como ejemplo independiente, cargamos **SQuAD-es en su versión aplanada** (columnas `id`, `title`, `context`, `question`, `answers`), distinta del JSON anidado de la actividad, y lo pasamos a *Pandas*:
 
 ``` python {linenums="1"}
-print(squad_dataset[0])
-squad_dataset.set_format("pandas")
-df = squad_dataset[:]
+from datasets import load_dataset
+
+squad_flat = load_dataset("ccasimiro/squad_es", split="train")
+
+print(squad_flat[0])
+squad_flat.set_format("pandas")
+df = squad_flat[:]
 print(df.shape) # (130313, 5)
 
 # Otra forma
-df2 = squad_dataset.to_pandas()
+df2 = squad_flat.to_pandas()
 print(df2.info())
 # <class 'pandas.core.frame.DataFrame'>
 # RangeIndex: 130313 entries, 0 to 130312
@@ -654,7 +666,7 @@ Y para volver a tener un objeto `Dataset`, podemos utilizar el método [`Dataset
 
 ``` python {linenums="1"}
 squad_transformed = Dataset.from_pandas(df)
-squad_original = squad_dataset.reset_format()
+squad_original = squad_flat.reset_format()
 ```
 #### Solución a la parte 3
 
