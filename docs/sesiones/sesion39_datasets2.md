@@ -224,7 +224,14 @@ squad = load_dataset("json", data_files=ficheros_datos, field="data")
 print(squad)
 ```
 
-> 💡 **Archivos comprimidos**: `datasets` descomprime automáticamente `.gz`/`.zip`/`.tar`. Comprimimos los JSON para que pesen menos en el repo (de ~45 MB a ~9 MB).
+> 💡 **Ejemplo extra · comprimido en remoto**: si el archivo comprimido (`.gz`/`.zip`/`.tar`) está alojado en **GitHub** o en tu plataforma (Aules, Drive…), `datasets` lo descarga y descomprime automáticamente. Por ejemplo, los mismos JSON comprimidos de este curso (de ~45 MB a ~9 MB):
+
+```python
+url = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/assets/resources/"
+ficheros = {"train": url + "train-v2.0-es.json.gz", "val": url + "dev-v2.0-es.json.gz"}
+squad_comp = load_dataset("json", data_files=ficheros, field="data")
+print(squad_comp)
+```
 
 ### Parte 2 · Divide train en train/test
 
