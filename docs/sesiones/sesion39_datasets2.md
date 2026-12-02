@@ -573,37 +573,38 @@ El método [`Dataset.map()`](https://huggingface.co/docs/datasets/v2.18.0/en/pac
 
 Por ello, debemos modificar la función que realiza el `map` para que trabaje con un diccionario de listas.
 
-Para el siguiente ejemplo, vamos a coger el *dataset* de *SQuAD_es* desde *Hugging Face* que contiene más datos, y vamos a comparar el tiempo de ejecución, recodificando la función para trabajar con un diccionario que contiene una lista por cada campo:
+Para el siguiente ejemplo, comparamos el tiempo de ejecución de `map` normal frente a `map` con *batches*, sobre los mismos JSON de la actividad:
 
-```python title="squad-map-batch.py" linenums="1" hl_lines="8 11 16-17 20"
+```python title="squad-map-batch.py" linenums="1"
 from datasets import load_dataset
 import time
 
-# Cargamos el dataset desde HF
-squad_dataset = load_dataset("squad_es", "v2.0.0", split="train")  # (1) Cargamos los datos desde el dataset de Hugging Face
+# Cargamos los mismos JSON de la actividad
+squad_dataset = load_dataset(
+    "json",
+    data_files={"train": "../assets/resources/train-v2.0-es.json.gz", "val": "../assets/resources/dev-v2.0-es.json.gz"},
+    field="data",
+    split="train",
+)
 
 def titulo_minus(registro):
-    return {"title":registro["title"].lower()}
+    return {"title": registro["title"].lower()}
 
 inicio = time.time()
-squad_minus = squad_dataset.map(titulo_minus) # (2) El mapper normal realiza casi 40.000 registros por segundo
-# Map: 100%|██████| 11858/11858 [00:00<00:00, 37926.07 examples/s]   
+squad_minus = squad_dataset.map(titulo_minus)          # normal
+# Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
 fin = time.time()
-print(fin - inicio) # 3.008699893951416
+print(f"map normal: {fin - inicio:.3f} s")
 
 def titulo_minus_batch(batch):
-    return {"title":[titulo.lower() for titulo in batch["title"]]}
+    return {"title": [t.lower() for t in batch["title"]]}
 
 inicio = time.time()
-squad_minus = squad_dataset.map(titulo_minus_batch, batched=True) # (3) Al hacerlo con batches realiza más de 500.000 por segundo
-# Map: 100%|██████| 11858/11858 [00:00<00:00, 535210.67 examples/s]
+squad_minus = squad_dataset.map(titulo_minus_batch, batched=True)   # con batches (más rápido)
+# Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
 fin = time.time()
-print(fin - inicio) # 0.19133710861206055
+print(f"map con batches: {fin - inicio:.3f} s")
 ```
-
-1. Cargamos los datos desde el dataset de *Hugging Face*
-2. El mapper normal realiza casi 40.000 registros por segundo
-3. Al hacerlo con batches realiza más de 500.000 por segundo
 
 #### Uso de Pandas
 
