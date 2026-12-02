@@ -57,13 +57,16 @@ duracion: 120 min
 
 ### Nivel 1 · Descarga y explora SQuAD-es
 
-SQuAD (*Stanford Question Answering Dataset*) son artículos de Wikipedia con preguntas y respuestas. Usamos su versión en español, disponible en JSON en GitHub. La función [`load_dataset`](https://huggingface.co/docs/datasets/main/en/package_reference/loading_methods) carga archivos indicando el **formato** y los **datos**:
+SQuAD (*Stanford Question Answering Dataset*) son artículos de Wikipedia con preguntas y respuestas. Usamos su versión en español, que tienes **comprimida en el repositorio** (`assets/resources/`). La función [`load_dataset`](https://huggingface.co/docs/datasets/main/en/package_reference/loading_methods) carga archivos indicando el **formato** y los **datos**:
 
 ```python
 from datasets import load_dataset
 
-url = "https://raw.githubusercontent.com/ccasimiro88/TranslateAlignRetrieve/master/SQuAD-es-v2.0/"
-ficheros = {"train": url + "train-v2.0-es.json", "val": url + "dev-v2.0-es.json"}
+# Los datos están comprimidos en el repositorio (assets/resources/)
+ficheros = {
+    "train": "../assets/resources/train-v2.0-es.json.gz",
+    "val": "../assets/resources/dev-v2.0-es.json.gz",
+}
 
 # field="data" desenvuelve el array anidado del JSON
 squad = load_dataset("json", data_files=ficheros, field="data")
@@ -87,13 +90,15 @@ print(squad["train"][0]["paragraphs"][0])  # {'context': ..., 'qas': [...]}
 ```
 
 > 💡 **¿Por qué `field="data"`?** El JSON guarda todo bajo una clave `"data"`; ese parámetro le dice a `datasets` que desenvuelva ese nivel y trate sus elementos como filas.
+>
+> 💡 **Archivos comprimidos**: `datasets` descomprime automáticamente `.gz`/`.zip`/`.tar`. Comprimimos los JSON para que pesen menos en el repo (de ~45 MB a ~9 MB).
 
 ### Nivel 2 · Divide train en train/test
 
 El dataset ya trae `train` y `val`. Para obtener también un `test`, dividimos `train` con [`train_test_split`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.train_test_split):
 
 ```python
-split = squad["train"].train_test_split(test_size=0.1)
+split = squad["train"].train_test_split(test_size=0.1, seed=42)
 print(split)
 # DatasetDict({ train: 397, test: 45 })
 ```
@@ -164,6 +169,8 @@ for ejemplo in imagenet.take(5):
 ```
 
 > ℹ️ Con `streaming=True` no descargas el dataset completo: recorres los ejemplos al vuelo, uno a uno.
+>
+> 🔄 **¿ImageNet te pide aceptar términos?** Usa [`cifar10`](https://huggingface.co/datasets/cifar10) como alternativa pública (misma idea, sin gating): `load_dataset("cifar10", streaming=True)`.
 
 ---
 
