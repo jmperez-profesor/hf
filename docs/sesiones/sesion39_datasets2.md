@@ -480,7 +480,7 @@ print(train[0]["title"]) # Beyoncé Knowles
 train_shuffled = train.shuffle(seed=333)
 print(train_shuffled[0]["title"]) # Carnaval
 ```
-???+ ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
+???+ example ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
     ```python
     train_shuffled = train.shuffle(seed=333)
     ```
