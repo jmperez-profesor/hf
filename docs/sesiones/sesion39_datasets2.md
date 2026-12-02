@@ -184,18 +184,9 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0.5p). Carga en *streaming* el dataset [imagenet-1k](https://huggingface.co/datasets/ILSVRC/imagenet-1k) y muestra la **etiqueta** de los primeros 5 elementos.
 
-```python
-from datasets import load_dataset
+> 💡 **Pistas**: usa `streaming=True` para no descargar el dataset completo (lo recorres al vuelo). `imagenet-1k` es un *gated dataset* (acepta sus términos); si no puedes acceder, usa `cifar10` como alternativa pública.
 
-# ⚠️ imagenet-1k es un gated dataset: acepta sus términos antes de cargarlo
-imagenet = load_dataset("ILSVRC/imagenet-1k", split="train", streaming=True)
-for ejemplo in imagenet.take(5):
-    print(ejemplo["label"])
-```
-
-> ℹ️ Con `streaming=True` no descargas el dataset completo: recorres los ejemplos al vuelo, uno a uno.
->
-> 🔄 **¿ImageNet te pide aceptar términos?** Usa [`cifar10`](https://huggingface.co/datasets/cifar10) como alternativa pública (misma idea, sin gating): `load_dataset("cifar10", streaming=True)`.
+**Entregable:** en el mismo PDF, una **captura** con el código de *streaming* y la salida mostrando **las 5 etiquetas**.
 
 ---
 
