@@ -252,6 +252,19 @@ Para este apartado, vamos a utilizar parte de un dataset con código encontrado 
 !!! info "Gated dataset"
     El *dataset* de *BigCode* está configurado para pedir las credenciales de los usuarios que los utilizan. Esto se conoce como un [Gated dataset](https://huggingface.co/docs/hub/datasets-gated). Es por ello que tenemos que hacer login en *Hugging Face* antes de poder descargarlo.
 
+???+ example "¿Qué es BigCode (The Stack v2)?"
+    **The Stack v2** (`bigcode/the-stack-v2`) es un dataset masivo de **código fuente** recopilado de GitHub, creado por el proyecto [BigCode](https://www.bigcode-project.org/) (colaboración de Hugging Face y ServiceNow, con Software Heritage).
+
+    **Qué contiene**
+
+    - Archivos de **código fuente** en más de 600 lenguajes (Python, Java, JavaScript, Dockerfile…), con su contenido y metadatos.
+    - Por cada archivo guarda campos como `path` (ruta), `language`, `detected_licenses` (licencias detectadas), `license_type`, `repo_name`, `star_events_count` (estrellas del repo), fechas, etc.
+
+    **Para qué se usa**
+
+    - Es la base con la que se entrenan los **modelos de código** (como StarCoder), que generan o completan código.
+    - En esta sesión usamos solo el subconjunto **Dockerfile** (~1 GB) para que sea manejable y para practicar *streaming*.
+
 En nuestro caso, nos vamos a centrar en archivos `DockerFile` para que el dataset sea asumible (alrededor de 1Gb). Así pues, cargamos los datos:
 
 ``` python 
