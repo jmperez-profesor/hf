@@ -168,7 +168,15 @@ filtrado.push_to_hub("tu-usuario/squad-es")                 # público
 
 Completa la **dataset card** (README) con metadatos: `size_categories`, `license`, `task_categories` y la descripción de los campos.
 
-**Entregable:** la URL de tu dataset en el Hub + capturas del proceso.
+**Entregable:** un **PDF** con capturas del proceso (una por cada nivel) y la **URL** del dataset publicado en el Hub.
+
+| Nivel | Qué debe verse en las capturas | Puntos |
+|---|---|---|
+| 🟢 1 | El `DatasetDict` cargado (`print(squad)`) | 0,5 |
+| 🟢 2 | La división train/test (`print(split)`) | 0,25 |
+| 🟡 3 | La columna `num_paragraphs` añadida | 0,5 |
+| 🟡 4 | El filtrado (>10) y el `.parquet` generado | 0,5 |
+| 🔴 5 | La URL + la *dataset card* publicada | 0,75 |
 
 ---
 
