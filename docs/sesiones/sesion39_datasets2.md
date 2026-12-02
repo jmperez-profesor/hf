@@ -721,6 +721,10 @@ filtrado.to_parquet("squad-es.parquet")
 
 ### Parte 7 · Publica en el Hub
 
+![Dataset squad-es de Aitor Medrano](../assets/images/39/04-hf-dataset-squad-es-aitor.png)
+
+Ejemplo de [Dataset](https://huggingface.co/datasets/aitor-medrano/midatasetpushed) de Aitor Medrano publicado en el hub de Hugging Face.
+
 Autentícate con un **token de escritura** y publica con [`push_to_hub`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub):
 
 ```python
@@ -774,6 +778,10 @@ for document in cursor:
     del document["_id"]  # Quitamos el ObjectId
     documentos.append(document)
 
+print(f"Recuperados {len(documentos)} documentos de MongoDB")
+
+print(documentos[0])  # Mostramos el primer documento
+
 mongo_dataset = Dataset.from_list(documentos)
 print(mongo_dataset)
 # Dataset({
@@ -784,7 +792,7 @@ print(mongo_dataset)
 
 O si queremos almacenar los datos de forma temporal, por ejemplo, podemos hacer uso de *Pandas*:
 
-``` python {linenums="1"}
+```Python 
 df = pd.DataFrame.from_records(documentos)
 df.to_json("grades-docs.jsonl", orient="records", lines=True)
 jsonl_dataset = load_dataset("json", data_files="grades-docs.jsonl", split="train")
