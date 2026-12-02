@@ -751,7 +751,7 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 
 Si en vez de cargar un *dataset*, tenemos que crear uno, el primer paso será obtener los datos.
 
-Ya sea mediante peticiones a URL externas con la librería `request`, accediendo a bases de datos relacionales, por ejemplo, mediante *SQLAlchemy* o a *MongoDB* mediante `PyMongo`, lo más normal es crear una estructura de datos mediante una lista o un diccionario y luego crear el *dataset* a partir del mismo.
+Ya sea mediante peticiones a URL externas con la librería `requests`, accediendo a bases de datos relacionales, por ejemplo, mediante *SQLAlchemy* o a *MongoDB* mediante `PyMongo`, lo más normal es crear una estructura de datos mediante una lista o un diccionario y luego crear el *dataset* a partir del mismo.
 
 Así pues, si en vez de cargar un *dataset* queremos crear uno desde cero, podemos hacer uso de `Dataset.from_dict()` o `Dataset.from_list()` dependiendo de donde tengamos los datos. Por ejemplo, vamos a conectarnos a *MongoDB* y creamos una lista con todos los datos. A partir de la lista, generamos un *Dataset*:
 
@@ -771,8 +771,8 @@ documentos = []
 # Recuperamos todas las calificaciones
 cursor = grades_coll.find({})
 for document in cursor:
-  del document["_id"]  # Quitamos el ObjectId
-  documentos.append(document)
+    del document["_id"]  # Quitamos el ObjectId
+    documentos.append(document)
 
 mongo_dataset = Dataset.from_list(documentos)
 print(mongo_dataset)
