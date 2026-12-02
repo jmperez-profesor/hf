@@ -229,7 +229,7 @@ Si estamos trabajando con *Pandas* y queremos cargar un archivo que está en un 
 
 Por ejemplo, para cargar un dataset CSV con Pandas podríamos hacer:
 
-``` python title="cargando_en_pandas.py" linenums="1" hl_lines="8"
+``` python title="cargando_en_pandas.py" linenums="1" hl_lines="9"
 from huggingface_hub import hf_hub_download
 import pandas as pd
 
@@ -359,7 +359,7 @@ print(next(iter(streaming_dataset)))
 
 Los elementos de un *dataset* en *streaming*  se pueden procesar al vuelo mediante la función `map` o `filter`. Por ejemplo, para pasar a mayúsculas el campo `license_type` haríamos:
 
-``` python {linenums="1"}
+``` python {linenums="1" hl_lines="7"}
 def mayusLicencias(registro):
     registro["license_type"] = registro["license_type"].upper()
     return registro
@@ -473,7 +473,7 @@ El primer paso debería ser barajar los datos para *desordenarlos* y coger una m
 
 > 📌 A partir de aquí, `squad` es el dataset cargado en la Parte 1 del ejercicio, `split` la división de la Parte 2, y `train = split["train"]`.
 
-``` python {linenums="1" hl_lines="1"}
+```Python {linenums="1" hl_lines="4"}
 train = split["train"]
 print(train[0]["title"]) # Beyoncé Knowles
 
@@ -505,14 +505,14 @@ print(train_shuffled[0]["title"]) # Carnaval
 
 Para recuperar filas, usaremos el método `Dataset.select()` pasándole un iterador con las posiciones a seleccionar:
 
-``` python {linenums="1"}
+```Python {linenums="1"}
 tres_filas = train_shuffled.select([5,10,15])
 seis_filas = train_shuffled.select(range(6))
 ```
 
 Si queremos seleccionar las filas por algún criterio específico, debemos emplear `Dataset.filter()` y funciones *lambda*:
 
-``` python {linenums="1"}
+```Python {linenums="1"}
 empieza_por_b_filas = train_shuffled.filter(lambda x: x["title"].startswith("B"))
 for i in range(empieza_por_b_filas.num_rows):
     print(empieza_por_b_filas[i]["title"])
@@ -524,7 +524,7 @@ for i in range(empieza_por_b_filas.num_rows):
 
 Al trabajar con columnas, podemos añadir una nueva mediante `Dataset.add_column()`, cambiarles el nombre con `Dataset.rename_columns()` o quedarnos solo con algunas con `Dataset.select_columns()`:
 
-``` python {linenums="1" hl_lines="2 7 10"}
+``` python {linenums="1" hl_lines="2 7 12"}
 nueva_columna = ["nueva"] * train_shuffled.num_rows
 train_shuffled = train_shuffled.add_column(name="inicial", column=nueva_columna)
 # Dataset({
@@ -723,7 +723,7 @@ filtrado.to_parquet("squad-es.parquet")
 
 ![Dataset squad-es de Aitor Medrano](../assets/images/39/04-hf-dataset-squad-es-aitor.png)
 
-Ejemplo de [Dataset](https://huggingface.co/datasets/aitor-medrano/midatasetpushed) de Aitor Medrano publicado en el hub de Hugging Face.
+Ejemplo del [Dataset](https://huggingface.co/datasets/aitor-medrano/midatasetpushed) publicado por Aitor Medrano publicado en el hub de Hugging Face.
 
 Autentícate con un **token de escritura** y publica con [`push_to_hub`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub):
 
