@@ -213,7 +213,7 @@ Si el *dataset* está almacenado en una URL remota, podemos cargarlos directamen
 from datasets import load_dataset
 
 # Parte 1: Descargar y explorar
-url = "https://raw.githubusercontent.com/ccasimiro88/TranslateAlignRetrieve/master/SQuAD-es-v2.0/"
+url = "https://raw.githubusercontent.com/ccasimiro88/TranslateAlignRetrieve/refs/heads/master/SQuAD-es-v2.0/"
 
 ficheros_datos = {
     "train": url + "train-v2.0-es.json",
@@ -223,7 +223,11 @@ squad = load_dataset("json", data_files=ficheros_datos, field="data")
 
 print(squad)
 ```
+> 💡 **Al ejecutarlo no funcionará porque debemos instalar dos librerías relacionadas con acceso remoto como `requests` y `aiohttp`**
 
+```bash
+pip install requests aiohttp
+```
 > 💡 **Ejemplo extra · comprimido en remoto**: si el archivo comprimido (`.gz`/`.zip`/`.tar`) está alojado en **GitHub** o en tu plataforma (Aules, Drive…), `datasets` lo descarga y descomprime automáticamente. Por ejemplo, los mismos JSON comprimidos de este curso (de ~45 MB a ~9 MB):
 
 ```python
