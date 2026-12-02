@@ -443,13 +443,218 @@ DatasetDict({
     })
 })
 ```
+### Parte 3 · Añade la columna `num_paragraphs` al dataset de Entrenamiento
 
+Antes de proceder con la manipulación debemos entender cómo se pueden limpiar los datos, filtrarlos, manipularlos y/o añadir o eliminar columnas.
 
-### Parte 3 · Añade la columna `num_paragraphs`
+De forma similar a *Pandas* o *Spark*, podemos manipular el contenido de los objetos `Dataset`.
+
+#### Limpiando
+
+El primer paso debería ser barajar los datos para *desordenarlos* y coger una muestra. Para ello, emplearemos [`Dataset.shuffle()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.shuffle):
+
+``` python {linenums="1" hl_lines="4"}
+squad_train = squad_dataset_trainval["train"]
+print(squad_train[0]["title"]) # Beyoncé Knowles
+
+squad_train_shuffled = squad_train.shuffle(seed=333)
+print(squad_train_shuffled[0]["title"]) # Carnaval
+```
+##### ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
+```python
+squad_train_shuffled = squad_train.shuffle(seed=333)
+```
+Se usa una semilla fija (seed) en el método shuffle() para garantizar reproducibilidad.
+
+**✅ ¿Qué significa esto?**
+
+- Cuando barajas datos, el orden resultante depende de un generador aleatorio.
+- Si no se fija una semilla, cada ejecución produce un orden distinto.
+- Al establecer `seed=333`:
+    - El generador aleatorio se inicializa siempre igual.
+    - El orden barajado será idéntico en cada ejecución, lo que permite reproducir experimentos.
+
+**✅ ¿Por qué es importante en Machine Learning?**
+
+- **Consistencia**: Si compartes código con otros, obtendrán el mismo resultado.
+- **Depuración**: Puedes repetir pruebas sin que el orden cambie.
+- **Comparación** justa: Cuando evalúas modelos, necesitas que los datos sean los mismos en cada experimento.
+
+#### Seleccionando filas
+
+Para recuperar filas, usaremos el método `Dataset.select()` pasándole un iterador con las posiciones a seleccionar:
+
+``` python {linenums="1"}
+tres_filas = squad_train_shuffled.select([5,10,15])
+seis_filas = squad_train_shuffled.select(range(6))
+```
+
+Si queremos seleccionar las filas por algún criterio específico, debemos emplear `Dataset.filter()` y funciones *lambda*:
+
+``` python {linenums="1"}
+empieza_por_b_filas = squad_train_shuffled.filter(lambda x: x["title"].startswith("B"))
+for i in range(empieza_por_b_filas.num_rows):
+    print(empieza_por_b_filas[i]["title"])
+# Beidou _ Navigation _ Satellite _ System (en inglés)
+# Biodiversidad
+# Boston ...
+```
+#### Trabajando con columnas
+
+Al trabajar con columnas, podemos añadir una nueva mediante `Dataset.add_column()`, cambiarles el nombre con `Dataset.rename_columns()` o quedarnos solo con algunas con `Dataset.select_columns()`:
+
+``` python {linenums="1" hl_lines="2 7-8 14"}
+nueva_columna = ["nueva"] * squad_train_shuffled.num_rows
+squad_train_shuffled = squad_train_shuffled.add_column(name="inicial",column=nueva_columna)
+# Dataset({
+#     features: ['title', 'paragraphs', 'inicial'],
+#     num_rows: 442
+# })
+squad_train_shuffled = squad_train_shuffled.rename_columns({"inicial": "modificada"})
+# Dataset({
+#     features: ['title', 'paragraphs', 'modificada'],
+#     num_rows: 442
+# })
+squad_train_shuffled = squad_train_shuffled.select_columns(["title", "paragraphs"])
+# Dataset({
+#     features: ['title', 'paragraphs'],
+#     num_rows: 442
+# })
+```
+
+#### Trabajando con map
+
+Y la joya de la corona es la función [`Dataset.map()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.map) para aplicar una transformación a medida.
+Por ejemplo, si queremos modificar todos los títulos y pasarlos a minúscula haremos:
+
+```python title="squad-map.py"
+from datasets import load_dataset
+
+ficheros_datos = {"train": "train-v2.0-es.json", "test": "dev-v2.0-es.json"}
+squad_dataset = load_dataset("json", data_files=ficheros_datos, field="data")
+squad_dataset = squad_dataset["train"]
+
+def titulo_minus(registro):
+    return {"title":registro["title"].lower()}
+
+squad_minus = squad_dataset.map(titulo_minus)
+
+# Mostramos 5 elementos
+print(squad_minus.shuffle(seed=987)["title"][:5])
+# ['marshall', 'ascensor', 'kanye', 'bbc televisión', 'florida']
+```
+
+Mediante la función `map` también podemos crear nuevas columnas a partir de los valores de otras. Por ejemplo, añadimos una nueva característica con la cantidad de párrafos y quitamos toda la información existente previamente de los párrafos:
+
+```python {linenums="1"}
+# Añadimos nueva columna
+squad_col_num_parrafos = squad_dataset.map(lambda x: {"num_paragraphs":len(x["paragraphs"])})
+# Borramos la antigua
+squad_col_num_parrafos = squad_col_num_parrafos.select_columns(["title", "num_paragraphs"])
+print(squad_col_num_parrafos.shuffle(seed=987)[:5])
+# {'title': ['Marshall', 'Ascensor', 'Kanye', 'BBC Televisión', 'Florida'], 'num_paragraphs': [51, 52, 79, 31, 35]}
+```
+
+¿Y si queremos ordenar los párrafos por la cantidad de párrafos? Para ello, podemos utilizar `Dataset.sort()`:
+
+```python {linenums="1"}
+squad_num_parrafos_ordenados = squad_col_num_parrafos.sort("num_paragraphs")
+
+print(squad_num_parrafos_ordenados[:3]) # tres primeros
+# {'title': ['Tono _ (música)', 'Uva', 'Letra _ case'], 'num_paragraphs': [10, 10, 12]}
+
+print(squad_num_parrafos_ordenados[-3:]) # tres últimos
+# {'title': ['American Idol (en inglés).', 'Nueva York', 'Budismo'], 'num_paragraphs': [127, 148, 149]}
+```
+
+#### Trabajando con *batches*
+
+El método [`Dataset.map()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.map) admite el argumento `batched` que, si se establece en `True`, hace que envíe un lote de datos a la función `map` a la vez (el tamaño del lote es configurable mediante el parámetro `batch_size`, pero por defecto es de 1000). Al indicar `batched=True`, la función `map` recibe un diccionario con los campos del conjunto de datos, pero cada valor es ahora una lista de valores, y no un único valor, y del mismo modo, devuelve un diccionario con los campos que queremos actualizar o añadir a nuestro conjunto de datos, y una lista de valores.
+
+Por ello, debemos modificar la función que realiza el `map` para que trabaje con un diccionario de listas.
+
+Para el siguiente ejemplo, vamos a coger el *dataset* de *SQuAD_es* desde *Hugging Face* que contiene más datos, y vamos a comparar el tiempo de ejecución, recodificando la función para trabajar con un diccionario que contiene una lista por cada campo:
+
+```python title="squad-map-batch.py" linenums="1" hl_lines="8 11 16-17 20"
+from datasets import load_dataset
+import time
+
+# Cargamos el dataset desde HF
+squad_dataset = load_dataset("squad_es", "v2.0.0", split="train")  # (1) Cargamos los datos desde el dataset de Hugging Face
+
+def titulo_minus(registro):
+    return {"title":registro["title"].lower()}
+
+inicio = time.time()
+squad_minus = squad_dataset.map(titulo_minus) # (2) El mapper normal realiza casi 40.000 registros por segundo
+# Map: 100%|██████| 11858/11858 [00:00<00:00, 37926.07 examples/s]   
+fin = time.time()
+print(fin - inicio) # 3.008699893951416
+
+def titulo_minus_batch(batch):
+    return {"title":[titulo.lower() for titulo in batch["title"]]}
+
+inicio = time.time()
+squad_minus = squad_dataset.map(titulo_minus_batch, batched=True) # (3) Al hacerlo con batches realiza más de 500.000 por segundo
+# Map: 100%|██████| 11858/11858 [00:00<00:00, 535210.67 examples/s]
+fin = time.time()
+print(fin - inicio) # 0.19133710861206055
+```
+
+1. Cargamos los datos desde el dataset de *Hugging Face*
+2. El mapper normal realiza casi 40.000 registros por segundo
+3. Al hacerlo con batches realiza más de 500.000 por segundo
+
+#### Uso de Pandas
+
+Para facilitar la conversión entre diferentes formados, podemos usar el método [`Dataset.set_format()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.set_format) para modificar el formato de salida (por ejemplo, a `pandas`, `numpy`, `torch`, `tensorflow`, `jax`, ...), sin modificar el formato original del dataset (el cual es *Apache Arrow* - `arrow`).
+
+Así, si por ejemplo queremos pasar los datos a *Pandas* para trabajar con ellos, transformarlos o visualizarlos, podemos hacer:
+
+``` python {linenums="1"}
+print(squad_dataset[0])
+squad_dataset.set_format("pandas")
+df = squad_dataset[:]
+print(df.shape) # (130313, 5)
+
+# Otra forma
+df2 = squad_dataset.to_pandas()
+print(df2.info())
+# <class 'pandas.core.frame.DataFrame'>
+# RangeIndex: 130313 entries, 0 to 130312
+# Data columns (total 5 columns):
+#  #   Column    Non-Null Count   Dtype 
+# ---  ------    --------------   ----- 
+#  0   id        130313 non-null  object
+#  1   title     130313 non-null  object
+#  2   context   130313 non-null  object
+#  3   question  130313 non-null  object
+#  4   answers   130313 non-null  object
+# dtypes: object(5)
+# memory usage: 5.0+ MB
+
+# Y realizar consultas sobre los datos, por ejemplo, la 5 preguntas con más respuestas
+print(df2.groupby("title")["answers"].count().nlargest(5))
+# title
+# Reina                         883
+# Nueva York                    817
+# American Idol (en inglés).    790
+# Beyoncé Knowles               753
+# Universidad                   738
+```
+
+Y para volver a tener un objeto `Dataset`, podemos utilizar el método [`Dataset.from_pandas()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.from_pandas) o resetear el *dataset* que teníamos mediante [`Dataset.reset_format()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/main_classes#datasets.Dataset.reset_format):
+
+``` python {linenums="1"}
+squad_transformed = Dataset.from_pandas(df)
+squad_original = squad_dataset.reset_format()
+```
+#### Solución a la parte 3
 
 La función [`map`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.map) aplica una transformación a cada registro. Para crear una columna, devolvemos un diccionario con la clave nueva:
 
-```python
+```python title="actividad1.py"
+#Parte 3.
 def num_paragraphs(reg):
     return {"num_paragraphs": len(reg["paragraphs"])}
 
