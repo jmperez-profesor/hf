@@ -48,13 +48,14 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, la actividad 1 completa: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
-    1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
-    2. Con los datos de entrenamiento, divídelos en entrenamiento y pruebas.
-    3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
-    4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
-    5. Elimina la columna con la cantidad de párrafos.
-    6. Persiste todo el dataset en formato Parquet.
-    7. Finalmente, publica en *Hugging Face*, editando la tarjeta y poniendo un documento de ejemplo en la documentación.
+
+1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
+2. Con los datos de entrenamiento, divídelos en entrenamiento y pruebas.
+3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
+4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
+5. Elimina la columna con la cantidad de párrafos.
+6. Persiste todo el dataset en formato Parquet.
+7. Finalmente, publica en *Hugging Face*, editando la tarjeta y poniendo un documento de ejemplo en la documentación.
 
 
 | Parte | Tarea |
@@ -479,25 +480,25 @@ print(train[0]["title"]) # Beyoncé Knowles
 train_shuffled = train.shuffle(seed=333)
 print(train_shuffled[0]["title"]) # Carnaval
 ```
-##### ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
-```python
-train_shuffled = train.shuffle(seed=333)
-```
-Se usa una semilla fija (seed) en el método shuffle() para garantizar reproducibilidad.
+???+ ¿Por qué se usa seed (semilla) fija de 333 en el método shuffle()?
+    ```python
+    train_shuffled = train.shuffle(seed=333)
+    ```
+    Se usa una semilla fija (seed) en el método shuffle() para garantizar reproducibilidad.
 
-**✅ ¿Qué significa esto?**
+    **✅ ¿Qué significa esto?**
 
-- Cuando barajas datos, el orden resultante depende de un generador aleatorio.
-- Si no se fija una semilla, cada ejecución produce un orden distinto.
-- Al establecer `seed=333`:
-    - El generador aleatorio se inicializa siempre igual.
-    - El orden barajado será idéntico en cada ejecución, lo que permite reproducir experimentos.
+    - Cuando barajas datos, el orden resultante depende de un generador aleatorio.
+    - Si no se fija una semilla, cada ejecución produce un orden distinto.
+    - Al establecer `seed=333`:
+        - El generador aleatorio se inicializa siempre igual.
+        - El orden barajado será idéntico en cada ejecución, lo que permite reproducir experimentos.
 
-**✅ ¿Por qué es importante en Machine Learning?**
+    **✅ ¿Por qué es importante en Machine Learning?**
 
-- **Consistencia**: Si compartes código con otros, obtendrán el mismo resultado.
-- **Depuración**: Puedes repetir pruebas sin que el orden cambie.
-- **Comparación** justa: Cuando evalúas modelos, necesitas que los datos sean los mismos en cada experimento.
+    - **Consistencia**: Si compartes código con otros, obtendrán el mismo resultado.
+    - **Depuración**: Puedes repetir pruebas sin que el orden cambie.
+    - **Comparación** justa: Cuando evalúas modelos, necesitas que los datos sean los mismos en cada experimento.
 
 #### Seleccionando filas
 
