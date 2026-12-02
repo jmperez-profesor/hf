@@ -676,12 +676,12 @@ Y para volver a tener un objeto `Dataset`, podemos utilizar el método [`Dataset
 squad_transformed = Dataset.from_pandas(df)
 squad_original = squad_flat.reset_format()
 ```
-#### Parte 3 del ejercicio
+#### Parte 3 del ejercicio: Añade la columna `num_paragraphs` al dataset de entrenamiento
 
 La función [`map`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.map) aplica una transformación a cada registro. Para crear una columna, devolvemos un diccionario con la clave nueva:
 
 ```python title="actividad1.py"
-#Parte 3.
+#Parte 3. Añade la columna `num_paragraphs` al dataset de Entrenamiento
 def num_paragraphs(reg):
     return {"num_paragraphs": len(reg["paragraphs"])}
 
@@ -747,6 +747,48 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 
 ---
 
+## Creando un dataset desde cero
+
+Si en vez de cargar un *dataset*, tenemos que crear uno, el primer paso será obtener los datos.
+
+Ya sea mediante peticiones a URL externas con la librería `request`, accediendo a bases de datos relacionales, por ejemplo, mediante *SQLAlchemy* o a *MongoDB* mediante `PyMongo`, lo más normal es crear una estructura de datos mediante una lista o un diccionario y luego crear el *dataset* a partir del mismo.
+
+Así pues, si en vez de cargar un *dataset* queremos crear uno desde cero, podemos hacer uso de `Dataset.from_dict()` o `Dataset.from_list()` dependiendo de donde tengamos los datos. Por ejemplo, vamos a conectarnos a *MongoDB* y creamos una lista con todos los datos. A partir de la lista, generamos un *Dataset*:
+
+```python title="dataset-mongodb.py" 
+from datasets import Dataset
+from pymongo import MongoClient
+
+cliente = MongoClient('mongodb+srv://iabd:iabdiabd@cluster0.dfaz5er.mongodb.net')
+
+# Vamos a trabajar con la colección grades de sample_training
+iabd_db = cliente.sample_training
+grades_coll = iabd_db.grades
+
+# Creamos un dataset vacío mediante una lista
+documentos = []
+
+# Recuperamos todas las calificaciones
+cursor = grades_coll.find({})
+for document in cursor:
+  del document["_id"]  # Quitamos el ObjectId
+  documentos.append(document)
+
+mongo_dataset = Dataset.from_list(documentos)
+print(mongo_dataset)
+# Dataset({
+#     features: ['student_id', 'scores', 'class_id'],
+#     num_rows: 100000
+# })
+```
+
+O si queremos almacenar los datos de forma temporal, por ejemplo, podemos hacer uso de *Pandas*:
+
+``` python {linenums="1"}
+df = pd.DataFrame.from_records(documentos)
+df.to_json("grades-docs.jsonl", orient="records", lines=True)
+jsonl_dataset = load_dataset("json", data_files="grades-docs.jsonl", split="train")
+```
 ## Actividad 2 · Streaming de ImageNet
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0.5p). Carga en *streaming* el dataset [imagenet-1k](https://huggingface.co/datasets/ILSVRC/imagenet-1k) y muestra la **etiqueta** de los primeros 5 elementos.
