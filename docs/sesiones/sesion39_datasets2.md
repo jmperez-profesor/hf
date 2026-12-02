@@ -348,7 +348,7 @@ def mayusLicencias(registro):
 
 mapped_dataset = streaming_dataset.map(mayusLicencias)
 
-print(next(iter(streaming_dataset)))
+print(next(iter(mapped_dataset)))
 # ... 'detected_licenses': ['MIT', ...], 'license_type': 'PERMISSIVE', 'repo_name': 'devblack/OpenMU' ...
 ```
 
