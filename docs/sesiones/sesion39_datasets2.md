@@ -470,10 +470,10 @@ De forma similar a *Pandas* o *Spark*, podemos manipular el contenido de los obj
 
 El primer paso debería ser barajar los datos para *desordenarlos* y coger una muestra. Para ello, emplearemos [`Dataset.shuffle()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.shuffle):
 
-> 📌 A partir de aquí, `squad` es el dataset cargado en la Parte 1 del ejercicio, y `train = squad["train"]`.
+> 📌 A partir de aquí, `squad` es el dataset cargado en la Parte 1 del ejercicio, `split` la división de la Parte 2, y `train = split["train"]`.
 
 ``` python {linenums="1" hl_lines="1"}
-train = squad["train"]
+train = split["train"]
 print(train[0]["title"]) # Beyoncé Knowles
 
 train_shuffled = train.shuffle(seed=333)
@@ -522,22 +522,22 @@ for i in range(empieza_por_b_filas.num_rows):
 
 Al trabajar con columnas, podemos añadir una nueva mediante `Dataset.add_column()`, cambiarles el nombre con `Dataset.rename_columns()` o quedarnos solo con algunas con `Dataset.select_columns()`:
 
-``` python {linenums="1" hl_lines="2 7-8 14"}
+``` python {linenums="1" hl_lines="2 7 10"}
 nueva_columna = ["nueva"] * train_shuffled.num_rows
-train_shuffled = train_shuffled.add_column(name="inicial",column=nueva_columna)
+train_shuffled = train_shuffled.add_column(name="inicial", column=nueva_columna)
 # Dataset({
 #     features: ['title', 'paragraphs', 'inicial'],
-#     num_rows: 442
+#     num_rows: 397
 # })
 train_shuffled = train_shuffled.rename_columns({"inicial": "modificada"})
 # Dataset({
 #     features: ['title', 'paragraphs', 'modificada'],
-#     num_rows: 442
+#     num_rows: 397
 # })
 train_shuffled = train_shuffled.select_columns(["title", "paragraphs"])
 # Dataset({
 #     features: ['title', 'paragraphs'],
-#     num_rows: 442
+#     num_rows: 397
 # })
 ```
 
@@ -599,7 +599,7 @@ URL_BASE = "https://raw.githubusercontent.com/jmperez-profesor/hf/main/docs/asse
 URL_TRAIN = URL_BASE + "train-v2.0-es.json.gz"
 URL_VAL = URL_BASE + "dev-v2.0-es.json.gz"
 
-# Cargamos los mismos JSON de la actividad (equivale a train = squad["train"])
+# Cargamos los mismos JSON de la actividad (equivale a train = split["train"])
 train = load_dataset(
     "json",
     data_files={"train": URL_TRAIN, "val": URL_VAL},
@@ -612,7 +612,7 @@ def titulo_minus(registro):
 
 inicio = time.time()
 train_minus = train.map(titulo_minus)          # normal
-# Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
+# Map: 100%|...| 397/397 [00:00<00:00, ... examples/s]
 fin = time.time()
 print(f"map normal: {fin - inicio:.3f} s")
 
@@ -621,7 +621,7 @@ def titulo_minus_batch(batch):
 
 inicio = time.time()
 train_minus = train.map(titulo_minus_batch, batched=True)   # con batches (más rápido)
-# Map: 100%|...| 442/442 [00:00<00:00, ... examples/s]
+# Map: 100%|...| 397/397 [00:00<00:00, ... examples/s]
 fin = time.time()
 print(f"map con batches: {fin - inicio:.3f} s")
 ```
@@ -674,7 +674,7 @@ Y para volver a tener un objeto `Dataset`, podemos utilizar el método [`Dataset
 squad_transformed = Dataset.from_pandas(df)
 squad_original = squad_flat.reset_format()
 ```
-#### Solución a la parte 3
+#### Parte 3 del ejercicio
 
 La función [`map`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.map) aplica una transformación a cada registro. Para crear una columna, devolvemos un diccionario con la clave nueva:
 
