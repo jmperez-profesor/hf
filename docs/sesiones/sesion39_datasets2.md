@@ -337,6 +337,8 @@ Como sugiere el nombre, para acceder a los elementos del `IterableDataset` neces
 print(next(iter(streaming_dataset)))
 ```
 
+> ⏳ **La primera vez tarda**: `next(iter(...))` es el primer acceso real al dataset, que **descarga el primer *shard***. Con `bigcode/the-stack-v2` (976 shards) puede tardar unos segundos o un par de minutos; las siguientes veces son casi instantáneas (queda cacheado). Si se queda colgado mucho rato, revisa el login del *gated dataset* (`hf auth login`).
+
 Los elementos de un *dataset* en *streaming*  se pueden procesar al vuelo mediante la función `map` o `filter`. Por ejemplo, para pasar a mayúsculas el campo `license_type` haríamos:
 
 ``` python {linenums="1"}
