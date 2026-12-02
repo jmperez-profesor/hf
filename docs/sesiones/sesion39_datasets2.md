@@ -21,7 +21,7 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
     Apache Arrow define un formato de memoria columnar independiente del lenguaje para datos planos y anidados, organizado para operaciones analíticas eficientes en hardware moderno como CPU y GPU. El formato de memoria Arrow también admite lecturas sin copia para un acceso a datos ultrarrápido sin sobrecarga de serialización.
     
     El proyecto del formato Apache Arrow comenzó en febrero de 2016, centrándose en cargas de trabajo de análisis columnar en memoria. A diferencia de formatos de archivo como Parquet o CSV, que especifican cómo se organizan los datos en el disco, Arrow se centra en cómo se organizan los datos en la memoria.
-    ![](../assets/images/39/02_hf_datasets_arrow_vs_partquet_format.png)
+    ![](../assets/images/39/02_hf_datasets_arrow_vs_parquet_format.png)
     
     Los creadores buscan consolidar Arrow como un formato estándar en memoria para el análisis de cargas de trabajo. Estos fundamentos atraen a numerosos colaboradores de proyectos como Pandas, Spark, Cassandra, Apache Calcite, Dremio e Ibis.
 
@@ -47,7 +47,7 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolver, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada nivel introduce un poco de teoría y a continuación lo aplicamos.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada nivel introduce un poco de teoría y a continuación lo aplicamos.
 
 | Nivel | Tarea |
 |---|---|
