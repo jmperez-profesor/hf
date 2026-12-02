@@ -254,8 +254,7 @@ Para este apartado, vamos a utilizar parte de un dataset con código encontrado 
 
 En nuestro caso, nos vamos a centrar en archivos `DockerFile` para que el dataset sea asumible (alrededor de 1Gb). Así pues, cargamos los datos:
 
-**cargando_en_streaming.py**
-``` python {linenums="1"}
+``` python 
 from datasets import load_dataset
 
 bigcode_dataset = load_dataset("bigcode/the-stack-v2", "Dockerfile", split="train")
@@ -265,6 +264,8 @@ print(bigcode_dataset)
 #     num_rows: 4155925
 # })
 ```
+
+> 💡 **Sin `streaming`**: `load_dataset(...)` devuelve un **`Dataset`** (estilo mapa). Descarga e indexa **todo** el dataset (~4M de filas) y permite acceder a cualquier fila directamente (`bigcode_dataset[0]`).
 
 Y el contenido de un documento:
 
@@ -301,10 +302,9 @@ Y el contenido de un documento:
    "extension":""
 }
 ```
-
 Si ahora cargamos el *dataset* mediante *streaming*, pasándole el parámetro `streaming=True`, en vez de recuperar un Dataset, obtendremos un `IterableDataset`:
 
-``` python {linenums="1"}
+``` python title="cargando_en_streaming.py"
 from datasets import load_dataset
 
 streaming_dataset = load_dataset("bigcode/the-stack-v2", "Dockerfile", split="train", streaming=True)
@@ -315,6 +315,8 @@ print(streaming_dataset)
 #     n_shards: 1
 # })
 ```
+
+> 💡 **Con `streaming=True`**: devuelve un **`IterableDataset`**. No carga el dataset completo: lo recorre **al vuelo**. No puedes acceder por índice (`streaming_dataset[0]` ❌), solo **iterar** (`next(iter(...))`, `take()`, `map()`…).
 
 Como sugiere el nombre, para acceder a los elementos del `IterableDataset` necesitamos iterar sobre él:
 
