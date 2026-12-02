@@ -243,7 +243,7 @@ print(dataset)
 Si el *dataset* ocupa varios gigas, con modelos como BERT o GPT, puede que no quepan en memoria RAM. Para ello, la librería *datasets* gestiona los datos como ficheros mapeados en memoria realizando un [*streaming*](https://huggingface.co/docs/datasets/stream) de los datos.
 
 <figure style="align: center;">
-    <img src="https://aitor-medrano.github.io/iabd/hf/images/03hf-streaming.gif" alt="Streaming de un dataset" width="800px">
+    <img src="../assets/images/39/03hf-streaming.gif" alt="Streaming de un dataset" width="800px">
     <figcaption>Streaming de un dataset - https://huggingface.co/docs/datasets/stream</figcaption>
 </figure>
 
@@ -302,7 +302,7 @@ Y el contenido de un documento:
 }
 ```
 
-Si ahora cargamos el *dataset* mediante *streaming*, pasándole el parámetros `streaming=True`, en vez de recuperar un Dataset, obtendremos un `IterableDataset`:
+Si ahora cargamos el *dataset* mediante *streaming*, pasándole el parámetro `streaming=True`, en vez de recuperar un Dataset, obtendremos un `IterableDataset`:
 
 ``` python {linenums="1"}
 from datasets import load_dataset
@@ -338,7 +338,7 @@ print(next(iter(streaming_dataset)))
 !!! danger "Al vuelo"
     Debemos tener en cuenta que la transformación se realizará al recorrer el *dataset*, no al invocar a los métodos `map` o `filter`.
 
-Otras opciones son utilizar las operaciones [`take()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset.take), [`shuffle()`](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.IterableDataset.shuffle) o [`skip()`](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.IterableDataset.shuffle) dentro del `IterableDataset` para trabajar con muestras pequeñas de los datos cargados:
+Otras opciones son utilizar las operaciones [`take()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset.take), [`shuffle()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset.shuffle) o [`skip()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset.skip) dentro del `IterableDataset` para trabajar con muestras pequeñas de los datos cargados:
 
 ``` python {linenums="1"}
 muestra = streaming_dataset.take(100)
