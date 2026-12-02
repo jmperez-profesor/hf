@@ -817,6 +817,21 @@ jsonl_dataset = load_dataset("json", data_files="grades-docs.jsonl", split="trai
 
 ---
 
+## Actividad 4 · Une zips y estados de MongoDB (opcional)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / opcional). Sobre la base de datos **MongoDB** de `sample_training` (disponible en los datos de muestra de *MongoAtlas*):
+>
+> **a)** Carga los datos de los estados de `states.js`.
+> **b)** Realiza una *join* entre las colecciones `zips` y `states`.
+> **c)** Persiste los datos (**sin elementos repetidos**) en un dataset en formato **JSON**.
+> **d)** Publícalo en **Hugging Face**.
+
+> 💡 **Pistas**: conéctate a `sample_training` con `pymongo` (como en el ejemplo de "Creando un dataset desde cero"). Para unir `zips` con `states`, el `zips` ya contiene el campo `state` (la abreviatura del estado); `states` relaciona cada abreviatura con el nombre completo. Carga ambas en *Pandas* y haz `merge` por el campo del estado, o resuelve la unión en Python con un diccionario. Después: elimina duplicados (`drop_duplicates` / `set`) → `Dataset.from_pandas` → `to_json` (formato JSON) → `push_to_hub`.
+
+**Entregable:** en el mismo PDF, una **captura** con el código de la unión y la **URL** del dataset publicado.
+
+---
+
 ## Ampliación
 
 ### Streaming · datasets que no caben en RAM
