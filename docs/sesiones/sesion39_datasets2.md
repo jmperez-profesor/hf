@@ -47,9 +47,9 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada nivel introduce un poco de teoría y a continuación lo aplicamos.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
 
-| Nivel | Tarea |
+| Parte | Tarea |
 |---|---|
 | 🟢 1 | Descarga y explora SQuAD-es |
 | 🟢 2 | Divide *train* en train/test |
@@ -72,45 +72,161 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
     - **Dataset en Hugging Face**: disponible en [`ccasimiro/squad_es`](https://huggingface.co/datasets/ccasimiro/squad_es).
     - **Modelos ajustados**: se usa habitualmente para hacer *fine-tuning* de modelos en español (BERT/BETO o multilingües), por ejemplo [`mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es`](https://huggingface.co/mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es).
 
-### Nivel 1 · Descarga y explora SQuAD-es
-
-SQuAD (*Stanford Question Answering Dataset*) son artículos de Wikipedia con preguntas y respuestas. Usamos su versión en español, que tienes **comprimida en el repositorio** (`assets/resources/`). La función [`load_dataset`](https://huggingface.co/docs/datasets/main/en/package_reference/loading_methods) carga archivos indicando el **formato** y los **datos**:
-
-```python
+## 📂 Plantilla del ejercicio
+```python title="actividad1.py"
 from datasets import load_dataset
 
-# Los datos están comprimidos en el repositorio (assets/resources/)
-ficheros = {
-    "train": "../assets/resources/train-v2.0-es.json.gz",
-    "val": "../assets/resources/dev-v2.0-es.json.gz",
-}
+# Parte 1: Descargar y explorar
 
-# field="data" desenvuelve el array anidado del JSON
-squad = load_dataset("json", data_files=ficheros, field="data")
-print(squad)
+
+# Parte 2: Dividir en train/test
+
+
+# Parte 3: Añadir columna con cantidad de párrafos
+
+
+# Parte 4: Filtrar y persistir
+
+# Parte 5: Publicar en Hugging Face
+
 ```
 
-Salida:
 
+### Parte 1 · Descarga y explora SQuAD-es
+
+#### Cargando datos
+
+Para cargar datos, haremos uso de la función [`load_dataset()`](https://huggingface.co/docs/datasets/v2.18.0/en/package_reference/loading_methods#datasets.load_dataset) de la librería [*Datasets*](https://huggingface.co/docs/datasets/index). Si fuera necesaria instalarla, mediante `pip` haríamos:
+
+``` bash
+pip install datasets
 ```
-DatasetDict({
-    train: Dataset({ features: ['title', 'paragraphs'], num_rows: 442 })
-    val:   Dataset({ features: ['title', 'paragraphs'], num_rows: 35 })
-})
+
+Podemos cargar archivos con diferentes formatos indicando el formato y los datos:
+
+``` python 
+# CSV & TSV
+load_dataset("csv", data_files="mis_datos.csv")
+# Texto
+load_dataset("text", data_files="mis_datos.txt")
+# JSON & JSONL
+load_dataset("json", data_files="mis_datos.jsonl")
 ```
+Si descargamos los archivos y los colocamos en la misma carpeta que el siguiente *script*, podemos realizar una carga local de los datos:
 
-Cada registro tiene un `title` y una lista de `paragraphs`; dentro de cada párrafo hay `context` y `qas` (preguntas y respuestas):
+``` python title="squad-es-local.py" linenums="1" hl_lines="3"
+from datasets import load_dataset
 
-```python
-print(squad["train"][0]["title"])          # Beyoncé Knowles
-print(squad["train"][0]["paragraphs"][0])  # {'context': ..., 'qas': [...]}
+squad_dataset = load_dataset("json", data_files="train-v2.0-es.json", field="data")
+
+print(squad_dataset)
 ```
 
 > 💡 **¿Por qué `field="data"`?** El JSON guarda todo bajo una clave `"data"`; ese parámetro le dice a `datasets` que desenvuelva ese nivel y trate sus elementos como filas.
 >
+
+Tras ejecutarlo, nos muestra que al cargar el *dataset* ha creado un *split* para *train*, con la cantidad de filas y las columnas contenidas dentro de un [`DatasetDict`](https://huggingface.co/docs/datasets/package_reference/main_classes#datasets.DatasetDict):
+
+``` bash linenums="1"
+Generating train split: 442 examples [00:00, 1211.02 examples/s]
+DatasetDict({
+    train: Dataset({
+        features: ['title', 'paragraphs'],
+        num_rows: 442
+    })
+})
+```
+
+Si queremos obtener más información, podemos mostrar las características:
+
+``` python linenums="1" hl_lines="1"
+print(squad_dataset["train"].features)
+# {'title': Value(dtype='string', id=None),
+#  'paragraphs': [
+#     {'context': Value(dtype='string', id=None),
+#      'qas': [
+#         {'answers': [{'answer_start': Value(dtype='int64', id=None), 'text': Value(dtype='string', id=None)}],
+#          'id': Value(dtype='string', id=None),
+#          'is_impossible': Value(dtype='bool', id=None),
+#          'plausible_answers': [{'answer_start': Value(dtype='int64', id=None), 'text': Value(dtype='string', id=None)}],
+#          'question': Value(dtype='string', id=None)}]
+#     }
+#  ]
+# }
+```
+
+Y al tratarse de un diccionario, podemos navegar mediante los corchetes para, por ejemplo, recuperar parte de los datos:
+
+``` python linenums="1" hl_lines="1 3"
+print(squad_dataset["train"][0]["title"])
+# Beyoncé Knowles
+print(squad_dataset["train"][0]["paragraphs"][0])
+# {'context': 'Beyoncé Giselle Knowles-Carter (nacida el 4 de septiembre de 1981)..',
+ # 'qas': [
+    # {'answers': [{'answer_start': 246, 'text': 'a finales de 1990'}],
+    #  'id': '56be85543aeaaa14008c9063', 'is_impossible': False, 'plausible_answers': None, 'question': '¿Cuándo Beyonce comenzó a ser popular?'},
+    # {'answers': ...
+```
+
+Cuando cargamos un *dataset*, realmente queremos cargar los datos de entrenamiento y los de validación. Para ello, le pasaremos un diccionario con los diferentes archivos para `train` y para `val`:
+
+``` python linenums="1"
+ficheros_datos = {"train": "train-v2.0-es.json", "val": "dev-v2.0-es.json"}
+squad_dataset_train = load_dataset("json", data_files=ficheros_datos, field="data")
+```
+
+Obteniendo:
+
+``` python
+DatasetDict({
+    train: Dataset({
+        features: ['title', 'paragraphs'],
+        num_rows: 442
+    })
+    val: Dataset({
+        features: ['title', 'paragraphs'],
+        num_rows: 35
+    })
+})
+```
+Si queremos cargar únicamente una de las partes, le pasaremos el parámetro `split` con el valor deseado:
+
+``` python linenums="1" hl_lines="1"
+ficheros_datos = {"train": "train-v2.0-es.json", "val": "dev-v2.0-es.json"}
+squad_dataset_train = load_dataset("json", data_files=ficheros_datos, field="data", split="train")
+print(squad_dataset_train)
+```
+
+Si el *dataset* está en un archivo comprimido en *gzip*, *zip* o *tar*, la librería descomprimirá los datos automáticamente:
+
+``` python linenums="1" hl_lines="1"
+ficheros_datos = {"train": "train-v2.0-es.json.zip", "val": "dev-v2.0-es.json.zip"}
+squad_dataset_trainval = load_dataset("json", data_files=ficheros_datos, field="data")
+print(squad_dataset_trainval)
+```
+
+### Parte 1 del ejercicio - Carga remota
+
+Si el *dataset* está almacenado en una URL remota, podemos cargarlos directamente:
+
+```python  title="actividad1.py" linenums="1"
+from datasets import load_dataset
+
+# Parte 1: Descargar y explorar
+url = "https://raw.githubusercontent.com/ccasimiro88/TranslateAlignRetrieve/master/SQuAD-es-v2.0/"
+
+ficheros_datos = {
+    "train": url + "train-v2.0-es.json",
+    "val": url + "dev-v2.0-es.json",
+}
+squad = load_dataset("json", data_files=ficheros_datos, field="data")
+
+print(squad)
+```
+
 > 💡 **Archivos comprimidos**: `datasets` descomprime automáticamente `.gz`/`.zip`/`.tar`. Comprimimos los JSON para que pesen menos en el repo (de ~45 MB a ~9 MB).
 
-### Nivel 2 · Divide train en train/test
+### Parte 2 · Divide train en train/test
 
 El dataset ya trae `train` y `val`. Para obtener también un `test`, dividimos `train` con [`train_test_split`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.train_test_split):
 
@@ -122,7 +238,7 @@ print(split)
 
 > 💡 **`test_size`** puede ser `float` (proporción 0–1) o `int` (número absoluto). Si lo omites, se usa `0.25`.
 
-### Nivel 3 · Añade la columna `num_paragraphs`
+### Parte 3 · Añade la columna `num_paragraphs`
 
 La función [`map`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.map) aplica una transformación a cada registro. Para crear una columna, devolvemos un diccionario con la clave nueva:
 
@@ -136,7 +252,7 @@ print(train[0]["num_paragraphs"])   # p. ej. 12
 
 > 💡 `map` admite `batched=True` para procesar por lotes (más rápido), y convive con `add_column`, `rename_columns` y `select_columns` para gestionar columnas.
 
-### Nivel 4 · Filtra y persiste
+### Parte 4 · Filtra y persiste
 
 [`filter`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.filter) se queda con los registros que cumplen una condición:
 
@@ -154,7 +270,7 @@ filtrado.to_parquet("squad-es.parquet")
 >
 > ⚠️ En `datasets` 3.x se deprecó `remove_columns` en favor de `select_columns` (indicas las columnas que **conservas**), y `rename_column` (singular) en favor de `rename_columns`.
 
-### Nivel 5 · Publica en el Hub
+### Parte 5 · Publica en el Hub
 
 Autentícate con un **token de escritura** y publica con [`push_to_hub`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub):
 
@@ -168,9 +284,9 @@ filtrado.push_to_hub("tu-usuario/squad-es")                 # público
 
 Completa la **dataset card** (README) con metadatos: `size_categories`, `license`, `task_categories` y la descripción de los campos.
 
-**Entregable:** un **PDF** con capturas del proceso (una por cada nivel) y la **URL** del dataset publicado en el Hub.
+**Entregable:** un **PDF** con capturas del proceso (una por cada parte) y la **URL** del dataset publicado en el Hub.
 
-| Nivel | Qué debe verse en las capturas | Puntos |
+| Parte | Qué debe verse en las capturas | Puntos |
 |---|---|---|
 | 🟢 1 | El `DatasetDict` cargado (`print(squad)`) | 0,5 |
 | 🟢 2 | La división train/test (`print(split)`) | 0,25 |
