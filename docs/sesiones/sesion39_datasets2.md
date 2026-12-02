@@ -723,7 +723,7 @@ filtrado.to_parquet("squad-es.parquet")
 
 ![Dataset squad-es de Aitor Medrano](../assets/images/39/04-hf-dataset-squad-es-aitor.png)
 
-Ejemplo del [Dataset](https://huggingface.co/datasets/aitor-medrano/midatasetpushed) publicado por Aitor Medrano publicado en el hub de Hugging Face.
+Ejemplo del [Dataset](https://huggingface.co/datasets/aitor-medrano/midatasetpushed) publicado por Aitor Medrano en el hub de Hugging Face.
 
 Autentícate con un **token de escritura** y publica con [`push_to_hub`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub):
 
