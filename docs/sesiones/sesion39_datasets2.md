@@ -204,8 +204,7 @@ ficheros_datos = {"train": "train-v2.0-es.json.zip", "val": "dev-v2.0-es.json.zi
 squad_dataset_trainval = load_dataset("json", data_files=ficheros_datos, field="data")
 print(squad_dataset_trainval)
 ```
-
-### Parte 1 del ejercicio - Carga remota
+#### Parte 1 del ejercicio - Carga remota
 
 Si el *dataset* está almacenado en una URL remota, podemos cargarlos directamente:
 
@@ -247,7 +246,42 @@ print(split)
 # DatasetDict({ train: 397, test: 45 })
 ```
 
-> 💡 **`test_size`** puede ser `float` (proporción 0–1) o `int` (número absoluto). Si lo omites, se usa `0.25`.
+> 💡 **`test_size`** es la proporción del **test** (no del train): puede ser `float` (proporción 0–1) o `int` (número absoluto). Si lo omites, se usa `0.25`.
+>
+> Aquí: `test_size=0.1` → **45 filas de test** (10 %) y **397 de train** (90 %). `split["train"]` = **entrenamiento** · `split["test"]` = **pruebas**.
+
+Si en vez de cargar por separado los datos de entrenamiento y los de test, tenemos un único conjunto de datos, podemos dividirlo mediante el método [`Dataset.train_test_split()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.train_test_split) indicando el tamaño, por ejemplo, de los datos de test:
+
+```python title="squad-es-split.py" 
+from datasets import load_dataset
+
+squad_dataset = load_dataset("json", data_files="train-v2.0-es.json", field="data", split="train")
+
+squad_split_dataset = squad_dataset.train_test_split(test_size=0.1)
+
+print(squad_split_dataset)
+```
+#### Tamaño de la división de prueba: ```test_size (numpy.random.Generator, opcional)``` 
+- Si es `float`, debe estar entre 0.0 y 1.0 y representar la proporción del conjunto de datos que se incluirá en la división de prueba. 
+- Si es `int`, representa el número absoluto de muestras de prueba. 
+- Si es `None`, el valor se establece en el complemento del tamaño de entrenamiento. 
+- Si `train_size` también es `None`, se establecerá en 0.25.
+
+De manera que pasamos de un dataset de 442 filas a uno dividido en 397 para entrenamiento y 45 para test:
+
+``` python {linenums="1"}
+DatasetDict({
+    train: Dataset({
+        features: ['title', 'paragraphs'],
+        num_rows: 397
+    })
+    test: Dataset({
+        features: ['title', 'paragraphs'],
+        num_rows: 45
+    })
+})
+```
+
 
 ### Parte 3 · Añade la columna `num_paragraphs`
 
