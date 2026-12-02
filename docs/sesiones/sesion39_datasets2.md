@@ -7,9 +7,26 @@ duracion: 120 min
 
 # Sesión 39 · Datasets: limpieza, persistencia y publicación (02/12/2026)
 
+![Mapa de los Datasets en HF](../assets/images/39/01_hf_datasets_designer.png)
+
+El paquete **`datasets`** de Hugging Face es una potente herramienta para **acceder, compartir y procesar conjuntos de datos (datasets)** de IA para una amplia gama de tareas, que incluyen:
+
+- Procesamiento del Lenguaje Natural (PLN)
+- Visión por computador
+- Procesamiento de audio
+
+Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente mediante el uso de **mapeo de memoria** y el formato [**Apache Arrow**](https://arrow.apache.org/), lo que permite trabajar con datos que superan la RAM disponible.
+
+!!! info "Apache Arrow" 
+    Apache Arrow define un formato de memoria columnar independiente del lenguaje para datos planos y anidados, organizado para operaciones analíticas eficientes en hardware moderno como CPU y GPU. El formato de memoria Arrow también admite lecturas sin copia para un acceso a datos ultrarrápido sin sobrecarga de serialización.
+    
+    El proyecto del formato Apache Arrow comenzó en febrero de 2016, centrándose en cargas de trabajo de análisis columnar en memoria. A diferencia de formatos de archivo como Parquet o CSV, que especifican cómo se organizan los datos en el disco, Arrow se centra en cómo se organizan los datos en la memoria.
+    ![](../assets/images/39/02_hf_datasets_arrow_vs_partquet_format.png)
+    
+    Los creadores buscan consolidar Arrow como un formato estándar en memoria para el análisis de cargas de trabajo. Estos fundamentos atraen a numerosos colaboradores de proyectos como Pandas, Spark, Cassandra, Apache Calcite, Dremio e Ibis.
+
 > **Objetivo:** profundizar en la librería `datasets`: cargar, limpiar, persistir y publicar un dataset en el Hub, resolviendo una actividad guiada paso a paso.
 >
-> Formato: ~30 min de explicación · ~75 min de notebook guiado · ~15 min de reto.
 
 ## Qué vas a aprender
 
@@ -30,7 +47,7 @@ duracion: 120 min
 
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada nivel introduce un poco de teoría y a continuación lo aplicamos.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolver, **paso a paso**, el reto completo: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada nivel introduce un poco de teoría y a continuación lo aplicamos.
 
 | Nivel | Tarea |
 |---|---|
