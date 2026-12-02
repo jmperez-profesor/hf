@@ -204,6 +204,151 @@ ficheros_datos = {"train": "train-v2.0-es.json.zip", "val": "dev-v2.0-es.json.zi
 squad_dataset_trainval = load_dataset("json", data_files=ficheros_datos, field="data")
 print(squad_dataset_trainval)
 ```
+
+### Cargando en Pandas
+
+Si estamos trabajando con *Pandas* y queremos cargar un archivo que está en un *dataset* de *Hugging Face*, podemos utilizar la librería de `huggingface_hub` para crear, eliminar, actualizar y recuperar información de los repositorios.
+
+Por ejemplo, para cargar un dataset CSV con Pandas podríamos hacer:
+
+``` python title="cargando_en_pandas.py" linenums="1" hl_lines="8"
+from huggingface_hub import hf_hub_download
+import pandas as pd
+
+REPO_ID = "aitor-medrano/iabd"
+FICHERO = "cp_train.csv"
+
+# 1. Descarga UN archivo (cp_train.csv) del repo de datasets "aitor-medrano/iabd"
+#    a la caché local de Hugging Face y devuelve la RUTA LOCAL de ese archivo.
+ruta_local = hf_hub_download(repo_id=REPO_ID, filename=FICHERO, repo_type="dataset")
+
+# 2. Pandas lee ESE archivo local y crea un DataFrame (en RAM).
+dataset = pd.read_csv(ruta_local)
+
+print(dataset)
+# <class 'pandas.core.frame.DataFrame'>
+# RangeIndex: 3214 entries, 0 to 3213
+# Data columns (total 3 columns):
+#  #   Column   Non-Null Count  Dtype  
+# ---  ------   --------------  -----  
+#  0   formula  3214 non-null   object 
+#  1   T        3214 non-null   float64
+#  2   Cp       3214 non-null   float64
+# dtypes: float64(2), object(1)
+# memory usage: 75.5+ KB
+```
+
+### Cargando en streaming
+
+Si el *dataset* ocupa varios gigas, con modelos como BERT o GPT, puede que no quepan en memoria RAM. Para ello, la librería *datasets* gestiona los datos como ficheros mapeados en memoria realizando un [*streaming*](https://huggingface.co/docs/datasets/stream) de los datos.
+
+<figure style="align: center;">
+    <img src="https://aitor-medrano.github.io/iabd/hf/images/03hf-streaming.gif" alt="Streaming de un dataset" width="800px">
+    <figcaption>Streaming de un dataset - https://huggingface.co/docs/datasets/stream</figcaption>
+</figure>
+
+Para este apartado, vamos a utilizar parte de un dataset con código encontrado en *GitHub* de los diferentes lenguajes de programación, conocido como [BigCode](https://huggingface.co/datasets/bigcode/the-stack-v2).
+
+!!! info "Gated dataset"
+    El *dataset* de *BigCode* está configurado para pedir las credenciales de los usuarios que los utilizan. Esto se conoce como un [Gated dataset](https://huggingface.co/docs/hub/datasets-gated). Es por ello que tenemos que hacer login en *Hugging Face* antes de poder descargarlo.
+
+En nuestro caso, nos vamos a centrar en archivos `DockerFile` para que el dataset sea asumible (alrededor de 1Gb). Así pues, cargamos los datos:
+
+**cargando_en_streaming.py**
+``` python {linenums="1"}
+from datasets import load_dataset
+
+bigcode_dataset = load_dataset("bigcode/the-stack-v2", "Dockerfile", split="train")
+print(bigcode_dataset)
+# Dataset({
+#     features: ['blob_id', 'directory_id', 'path', 'content_id', 'detected_licenses', 'license_type', 'repo_name', 'snapshot_id', 'revision_id', 'branch_name', 'visit_date', 'revision_date', 'committer_date', 'github_id', 'star_events_count', 'fork_events_count', 'gha_license_id', 'gha_event_created_at', 'gha_created_at', 'gha_language', 'src_encoding', 'language', 'is_vendor', 'is_generated', 'length_bytes', 'extension'],
+#     num_rows: 4155925
+# })
+```
+
+Y el contenido de un documento:
+
+``` json
+{
+   "blob_id":"a29dd2b33082d2b98541c66ba3620ae054991503",
+   "directory_id":"71568d223947f51cb007a8564e5f808e0987779e",
+   "path":"/src/Dapr/GameServer.Host/Dockerfile",
+   "content_id":"072b3138be512a71cf4e8bbbdb657497e808d2f6",
+   "detected_licenses":[
+      "MIT",
+      "LicenseRef-scancode-unknown-license-reference"
+   ],
+   "license_type":"permissive",
+   "repo_name":"devblack/OpenMU",
+   "snapshot_id":"8cdc521178da47c9c7d2daa502dc71688835fd0a",
+   "revision_id":"1064b0dca1a491bc28f325e42ca6b97d406d6558",
+   "branch_name":"refs/heads/master",
+   "visit_date":Timestamp("2023-04-07 10:56:30.043316"),
+   "revision_date":Timestamp("2023-03-17 20:32:25"),
+   "committer_date":Timestamp("2023-03-17 20:32:25"),
+   "github_id":None,
+   "star_events_count":0,
+   "fork_events_count":0,
+   "gha_license_id":None,
+   "gha_event_created_at":None,
+   "gha_created_at":None,
+   "gha_language":None,
+   "src_encoding":"UTF-8",
+   "language":"Dockerfile",
+   "is_vendor":false,
+   "is_generated":false,
+   "length_bytes":709,
+   "extension":""
+}
+```
+
+Si ahora cargamos el *dataset* mediante *streaming*, pasándole el parámetros `streaming=True`, en vez de recuperar un Dataset, obtendremos un `IterableDataset`:
+
+``` python {linenums="1"}
+from datasets import load_dataset
+
+streaming_dataset = load_dataset("bigcode/the-stack-v2", "Dockerfile", split="train", streaming=True)
+print(streaming_dataset)
+# Resolving data files: 100%|█████████████████████████████████████████████████| 976/976 [00:00<00:00, 1064.36it/s]
+# IterableDataset({
+#     features: ['blob_id', 'directory_id', 'path', 'content_id', 'detected_licenses', 'license_type', 'repo_name', 'snapshot_id', 'revision_id', 'branch_name', 'visit_date', 'revision_date', 'committer_date', 'github_id', 'star_events_count', 'fork_events_count', 'gha_license_id', 'gha_event_created_at', 'gha_created_at', 'gha_language', 'src_encoding', 'language', 'is_vendor', 'is_generated', 'length_bytes', 'extension'],
+#     n_shards: 1
+# })
+```
+
+Como sugiere el nombre, para acceder a los elementos del `IterableDataset` necesitamos iterar sobre él:
+
+``` python
+print(next(iter(streaming_dataset)))
+```
+
+Los elementos de un *dataset* en *streaming*  se pueden procesar al vuelo mediante la función `map` o `filter`. Por ejemplo, para pasar a mayúsculas el campo `license_type` haríamos:
+
+``` python {linenums="1"}
+def mayusLicencias(registro):
+    registro["license_type"] = registro["license_type"].upper()
+    return registro
+
+mapped_dataset = streaming_dataset.map(mayusLicencias)
+
+print(next(iter(streaming_dataset)))
+# ... 'detected_licenses': ['MIT', ...], 'license_type': 'PERMISSIVE', 'repo_name': 'devblack/OpenMU' ...
+```
+
+!!! danger "Al vuelo"
+    Debemos tener en cuenta que la transformación se realizará al recorrer el *dataset*, no al invocar a los métodos `map` o `filter`.
+
+Otras opciones son utilizar las operaciones [`take()`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.IterableDataset.take), [`shuffle()`](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.IterableDataset.shuffle) o [`skip()`](https://huggingface.co/docs/datasets/v4.4.1/en/package_reference/main_classes#datasets.IterableDataset.shuffle) dentro del `IterableDataset` para trabajar con muestras pequeñas de los datos cargados:
+
+``` python {linenums="1"}
+muestra = streaming_dataset.take(100)
+muestra_aleatoria = streaming_dataset.shuffle(seed=42, buffer_size=1000).take(500)
+rango = streaming_dataset.skip(1000).take(100)
+```
+
+Más información en <https://huggingface.co/docs/datasets/stream> y <https://huggingface.co/docs/datasets/about_mapstyle_vs_iterable>.
+
+
 #### Parte 1 del ejercicio - Carga remota
 
 Si el *dataset* está almacenado en una URL remota, podemos cargarlos directamente:
