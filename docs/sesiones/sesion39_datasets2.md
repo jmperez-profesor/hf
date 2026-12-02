@@ -194,39 +194,9 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Tenemos un dataset de [vuelos retrasados](../assets/resources/dataset_flights.csv) y otro de [aeropuertos](../assets/resources/dataset_airports.csv). Se pide: **unir** ambos (para que los vuelos incluyan el nombre y la región del aeropuerto), persistir **sin repetidos** en Arrow y **publicar**.
 
-```python
-import pandas as pd
-from datasets import Dataset
+> 💡 **Pistas**: los CSV usan `;` como separador. Cárgalos con `pandas` y une con `merge` por el código de aeropuerto (salida y llegada). Después: `drop_duplicates` → `Dataset.from_pandas` → `save_to_disk` (Arrow) → `push_to_hub`.
 
-vuelos = pd.read_csv("../assets/resources/dataset_flights.csv", sep=";")
-aeropuertos = pd.read_csv("../assets/resources/dataset_airports.csv", sep=";")
-
-# unir: nombre y región del aeropuerto de salida
-vuelos = vuelos.merge(
-    aeropuertos[["code", "name", "region"]],
-    left_on="dep_airport_code", right_on="code",
-).rename(columns={"name": "dep_name", "region": "dep_region"}).drop(columns="code")
-
-# unir: aeropuerto de llegada
-vuelos = vuelos.merge(
-    aeropuertos[["code", "name", "region"]],
-    left_on="arr_airport_code", right_on="code",
-).rename(columns={"name": "arr_name", "region": "arr_region"}).drop(columns="code")
-
-# sin repetidos y a Dataset
-vuelos = vuelos.drop_duplicates()
-ds = Dataset.from_pandas(vuelos)
-
-# persistir en Arrow
-ds.save_to_disk("vuelos_aeropuertos")
-
-# publicar (token de escritura)
-# from huggingface_hub import login
-# login()
-# ds.push_to_hub("tu-usuario/vuelos-aeropuertos")
-```
-
-**Entregable:** la URL del dataset publicado + el código de la unión.
+**Entregable:** en el mismo PDF, una **captura** con el código de la unión y la **URL** del dataset publicado.
 
 ---
 
