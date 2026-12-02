@@ -48,14 +48,14 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 ## Actividad 1 · Publica un dataset de SQuAD-es
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, la actividad 1 completa: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
-
-1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
-2. Con los datos de entrenamiento, divídelos en entrenamiento y pruebas.
-3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
-4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
-5. Elimina la columna con la cantidad de párrafos.
-6. Persiste todo el dataset en formato Parquet.
-7. Finalmente, publica en *Hugging Face*, editando la tarjeta y poniendo un documento de ejemplo en la documentación.
+>
+> 1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
+> 2. Con los datos de entrenamiento, divídelos en entrenamiento y pruebas.
+> 3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
+> 4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
+> 5. Elimina la columna con la cantidad de párrafos.
+> 6. Persiste todo el dataset en formato Parquet.
+> 7. Finalmente, publica en *Hugging Face*, editando la tarjeta y poniendo un documento de ejemplo en la documentación.
 
 
 | Parte | Tarea |
