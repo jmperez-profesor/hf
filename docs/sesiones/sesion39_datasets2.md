@@ -49,7 +49,7 @@ Está diseñado para manejar **grandes volúmenes de datos** de manera eficiente
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2.5p). Resolvemos, **paso a paso**, la actividad 1 completa: cargar, limpiar, persistir y publicar el dataset **SQuAD-es** (preguntas y respuestas en español). Cada parte introduce un poco de teoría y a continuación lo aplicamos.
     1. Descarga los datos de *SquadES* considerando que los datos remotos son los de entrenamiento y validación.
-    2. Con lo datos de entrenamiento, divídelos en entrenamiento y pruebas.
+    2. Con los datos de entrenamiento, divídelos en entrenamiento y pruebas.
     3. Tras ello, sobre el dataset de entrenamiento, añade una columna a los datos de entrenamiento con la cantidad de párrafos.
     4. Filtra los datos de entrenamiento para que el *dataset* sólo contenga aquellos registros que tienen más de 10 párrafos.
     5. Elimina la columna con la cantidad de párrafos.
@@ -95,10 +95,16 @@ from datasets import load_dataset
 # Parte 3: Añadir columna con cantidad de párrafos
 
 
-# Parte 4: Filtrar y persistir
+# Parte 4: Filtrar (más de 10 párrafos)
 
 
-# Parte 5: Publicar en Hugging Face
+# Parte 5: Eliminar la columna de cantidad de párrafos
+
+
+# Parte 6: Persistir en Parquet
+
+
+# Parte 7: Publicar en Hugging Face
 
 ```
 
@@ -683,25 +689,35 @@ print(train[0]["num_paragraphs"])   # p. ej. 12
 
 > 💡 `map` admite `batched=True` para procesar por lotes (más rápido), y convive con `add_column`, `rename_columns` y `select_columns` para gestionar columnas.
 
-### Parte 4 · Filtra y persiste
+### Parte 4 · Filtra (más de 10 párrafos)
 
 [`filter`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.filter) se queda con los registros que cumplen una condición:
 
 ```python
 filtrado = train.filter(lambda x: x["num_paragraphs"] > 10)
+print(filtrado)
+```
 
-# quitamos la columna auxiliar (select_columns conserva las columnas que indicas)
+### Parte 5 · Elimina la columna `num_paragraphs`
+
+Quitamos la columna auxiliar con [`select_columns`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.select_columns) (conserva las columnas que indicas):
+
+```python
 filtrado = filtrado.select_columns(["title", "paragraphs"])
+print(filtrado.column_names)   # ['title', 'paragraphs']
+```
 
-# persistimos en Parquet
+> ⚠️ En `datasets` 3.x se deprecó `remove_columns` en favor de `select_columns` (indicas las columnas que **conservas**), y `rename_column` (singular) en favor de `rename_columns`.
+
+### Parte 6 · Persiste en Parquet
+
+```python
 filtrado.to_parquet("squad-es.parquet")
 ```
 
 > 💡 **Arrow vs Parquet**: **Arrow** es el formato **en memoria** (columnar, rápido); **Parquet** es el formato **en disco** (comprimido, para almacenar). `to_parquet`/`to_csv`/`to_json` guardan en disco; `save_to_disk` guarda en Arrow.
->
-> ⚠️ En `datasets` 3.x se deprecó `remove_columns` en favor de `select_columns` (indicas las columnas que **conservas**), y `rename_column` (singular) en favor de `rename_columns`.
 
-### Parte 5 · Publica en el Hub
+### Parte 7 · Publica en el Hub
 
 Autentícate con un **token de escritura** y publica con [`push_to_hub`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub):
 
@@ -722,8 +738,10 @@ Completa la **dataset card** (README) con metadatos: `size_categories`, `license
 | 🟢 1 | El `DatasetDict` cargado (`print(squad)`) | 0,5 |
 | 🟢 2 | La división train/test (`print(split)`) | 0,25 |
 | 🟡 3 | La columna `num_paragraphs` añadida | 0,5 |
-| 🟡 4 | El filtrado (>10) y el `.parquet` generado | 0,5 |
-| 🔴 5 | La URL + la *dataset card* publicada | 0,75 |
+| 🟡 4 | El filtrado (>10 párrafos) | 0,25 |
+| 🟡 5 | La columna `num_paragraphs` eliminada | 0,25 |
+| 🔴 6 | El `.parquet` generado | 0,25 |
+| 🔴 7 | La URL + la *dataset card* publicada | 0,5 |
 
 ---
 
