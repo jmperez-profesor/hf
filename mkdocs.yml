@@ -105,12 +105,9 @@ nav:
       - "S39 · Datasets: limpieza, persistencia y publicación":
           - "Guía de clase": sesiones/sesion39_datasets2.md
           - "Notebook": sesiones/sesion39_datasets2.ipynb
-      - "S42 · Fine-tuning, profundización y multimodal":
-          - "Guía de clase": sesiones/sesion42_vision_audio_multimodal.md
-          - "Notebook": sesiones/sesion42_vision_audio_multimodal.ipynb
-          - "Ecosistema y pipelines": sesiones/sesion34_pipelines.ipynb
-          - "Tokenizadores": sesiones/sesion34_tokenizadores.ipynb
-          - "Transformers por dentro": sesiones/sesion34_transformers.ipynb
+      - "S42 · Tasks: visión y Gradio":
+          - "Guía de clase": sesiones/sesion42_tasks.md
+          - "Notebook": sesiones/sesion42_tasks.ipynb
   - "Relación con los RA": relacion_ra.md
   - Recursos:
       - "Entorno de trabajo": recursos/entorno.md
@@ -118,6 +115,10 @@ nav:
       - "Migración transformers v4 → v5": recursos/migracion_v5.md
       - "Cuaderno v4 (pipelines)": recursos/cuaderno_v4_pipelines.ipynb
       - "Cuaderno v5 (Gradio + Hub)": recursos/cuaderno_v5_gradio.ipynb
+      - "Profundización · Ecosistema y pipelines": sesiones/sesion34_pipelines.ipynb
+      - "Profundización · Tokenizadores": sesiones/sesion34_tokenizadores.ipynb
+      - "Profundización · Transformers por dentro": sesiones/sesion34_transformers.ipynb
+      - "Apunte · Fine-tuning con Trainer": recursos/fine_tuning.md
       - "Vídeos educativos": recursos/videos.md
       - "Proyecto integrador · Visión": recursos/proyecto_vision.md
   - Evaluación:

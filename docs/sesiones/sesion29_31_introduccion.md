@@ -558,4 +558,4 @@ Crea una cuenta en Hugging Face, instala el CLI, haz login (`hf auth login`) y a
 
 ## Profundización
 
-Esta sesión introductoria se profundiza en la [**S42 · Fine-tuning, profundización y multimodal**](sesion42_vision_audio_multimodal.md), donde vemos el tokenizador, la atención y las familias del Transformer en detalle.
+Esta sesión introductoria se profundiza en los cuadernos de [**pipelines**](../recursos/cuaderno_v4_pipelines.ipynb), [**tokenizadores**](sesion34_tokenizadores.ipynb) y [**Transformers por dentro**](sesion34_transformers.ipynb) (ver *Recursos*), donde vemos el tokenizador, la atención y las familias del Transformer en detalle.
