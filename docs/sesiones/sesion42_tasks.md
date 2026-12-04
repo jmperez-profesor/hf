@@ -11,6 +11,9 @@ duracion: 120 min
 >
 > Formato: ~30 min de explicación · ~75 min de notebook guiado · ~15 min de reto.
 
+!!! note "Esta sesión usa transformers v5"
+    Las cuatro pipelines de visión que usamos aquí (`image-classification`, `object-detection`, `image-segmentation` y `zero-shot-image-classification`) **siguen disponibles en v5**. En v5 solo se eliminaron las pipelines *de texto a texto* (traducción, resumen, question-answering) y las de *imagen a texto* (`image-to-text`, `visual-question-answering`). Ver [Migración v4 → v5](../recursos/migracion_v5.md).
+
 ## Qué vas a aprender
 
 | # | Al terminar la sesión serás capaz de… |
@@ -269,7 +272,7 @@ demo.launch()
 
 ## Observaciones
 
-- `%pip install transformers torch gradio timm Pillow` en el Colab (algunos modelos de visión necesitan `timm`).
+- `%pip install transformers torch gradio timm Pillow` en el Colab (instala la **última versión** de `transformers`, es decir, **v5**; algunos modelos de visión necesitan `timm`).
 - Primera descarga de un modelo puede tardar; después se reutiliza desde la caché.
 - Usa imágenes pequeñas para no saturar la RAM; en Colab gratuito activa la GPU T4 en *Runtime*.
 
