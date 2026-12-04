@@ -217,6 +217,30 @@ demo.launch()
 
 > 🔗 Para publicar la demo como **Space** (permanente y público), sigue el mismo flujo que en la sesión 34.
 
+## Ampliación · Describir imágenes (VLM) en v5
+
+En v5 se eliminó la pipeline `image-to-text`. Para **describir imágenes** o **preguntar sobre ellas**, ahora se usa un *vision-language model* (VLM) con la pipeline `image-text-to-text`:
+
+```python
+from transformers import pipeline
+
+# Cualquier VLM sirve; con poca memoria usa uno más pequeño
+descripcion = pipeline("image-text-to-text", model="Qwen/Qwen3-VL-4B-Instruct")
+
+mensaje = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "image", "image": "gato.jpg"},
+            {"type": "text", "text": "Describe esta imagen."},
+        ],
+    }
+]
+print(descripcion(mensaje)[0]["generated_text"][-1]["content"])
+```
+
+> 💡 Necesita **GPU** (son modelos grandes). Cambia el `text` por una pregunta para hacer *visual question answering*. Ver [Migración v4 → v5](../recursos/migracion_v5.md).
+
 ## Práctica (notebook)
 
 1. **Clasifica** una imagen con ViT y muestra las 3 etiquetas más probables.
