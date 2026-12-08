@@ -215,7 +215,7 @@ with gr.Blocks() as demo:
 demo.launch()
 ```
 
-> 🔗 Para publicar la demo como **Space** (permanente y público), sigue el mismo flujo que en la sesión 34.
+> 💡 Sin publicar en un Space, puedes **compartir** tu demo temporalmente con `demo.launch(share=True)` (enlace público de 72 h) o, simplemente, probarla **en local** dentro del propio Colab.
 
 ## Ampliación · Describir imágenes (VLM) en v5
 
@@ -249,13 +249,13 @@ print(descripcion(mensaje)[0]["generated_text"][-1]["content"])
 4. **Clasifica sin entrenar** con CLIP usando categorías propias.
 5. Envuelve el detector (paso 2) en una demo **Gradio** (`Interface` y luego `Blocks`).
 
-## Reto · Publica un detector en un Space
+## Reto · Detector de objetos con Gradio
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p). Crea una demo Gradio que reciba una imagen y muestre los objetos detectados (DETR) o la segmentación (SegFormer), y **publícala en un Space** público.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p). Crea una demo Gradio que reciba una imagen y muestre los objetos detectados (DETR) o la segmentación (SegFormer), y **pruébala en local** (en el propio Colab).
 
-> 💡 **Pistas**: reutiliza el `app.py` del notebook, añade `requirements.txt` con `transformers`, `torch`, `gradio` y `Pillow`, y publica como en la sesión 34. Añade `examples` para que quien entre a tu Space pueda probarlo con una imagen de ejemplo.
+> 💡 **Pistas**: reutiliza el código del bloque 5 (`Interface` o `Blocks`), añade `examples` con una imagen de ejemplo y ejecuta `demo.launch()`. Si quieres compartirla sin Space, usa `demo.launch(share=True)`.
 
-**Entregable:** la **URL del Space** y una captura usándolo.
+**Entregable:** el código (`app.py` o las celdas del notebook) y una **captura** de la demo funcionando.
 
 ### Reto opcional · Zero-shot con CLIP
 
