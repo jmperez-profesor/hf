@@ -297,6 +297,7 @@ print(descripcion(mensaje)[0]["generated_text"][-1]["content"])
 ## Observaciones
 
 - `%pip install transformers torch gradio timm Pillow` en el Colab (instala la **última versión** de `transformers`, es decir, **v5**; algunos modelos de visión necesitan `timm`).
+- Ejecutamos la demo en **Colab** (GPU T4 gratuita) en vez de un Space con ZeroGPU: Hugging Face exige que la cuenta tenga **más de 30 días** para usar ZeroGPU, y en CPU los modelos de visión van lentos.
 - Primera descarga de un modelo puede tardar; después se reutiliza desde la caché.
 - Usa imágenes pequeñas para no saturar la RAM; en Colab gratuito activa la GPU T4 en *Runtime*.
 
