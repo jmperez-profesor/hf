@@ -34,7 +34,7 @@
 
 ## 5. Evaluación
 
-Retos semanales (40 %) + Space final (60 %), según la guía de Manuel Quinto.
+Retos semanales (40 %) + proyecto final (demo Gradio en local, 60 %), según la guía de Manuel Quinto.
 
 ## 6. Estructura de carpetas
 

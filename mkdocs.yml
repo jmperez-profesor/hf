@@ -124,4 +124,4 @@ nav:
   - Evaluación:
       - Índice: evaluacion/index.md
       - "Retos semanales": evaluacion/retos.md
-      - "Proyecto final (Space)": evaluacion/proyecto_final.md
+      - "Proyecto final (demo Gradio)": evaluacion/proyecto_final.md

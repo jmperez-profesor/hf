@@ -20,7 +20,7 @@ Profesor: **José Manuel Pérez Torres** · Centro: **I.E.S. Severo Ochoa (Elche
 
 - Cada sesión: **~30 min** de explicación · **~75 min** de notebook guiado · **~15 min** de reto.
 - Cuadernos de Google Colab con botones **Abrir en Colab** / **Descargar .ipynb**.
-- **Evaluación:** retos semanales (40 %) + Space final (60 %).
+- **Evaluación:** retos semanales (40 %) + proyecto final (demo Gradio en local, 60 %).
 
 ## Enlaces
 

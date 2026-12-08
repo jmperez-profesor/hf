@@ -56,7 +56,7 @@ docs/
 
 - **7 sesiones temáticas** (no 8): se fusiona Datasets + Fine-tuning en una sesión (S4).
 - **Sin agentes (`smolagents`)** por decisión del docente.
-- **Evaluación** según la guía (40 % retos + 60 % Space); pendiente de reconciliar con la Orden 8/2025.
+- **Evaluación** según la guía (40 % retos + 60 % proyecto final, demo Gradio en local); pendiente de reconciliar con la Orden 8/2025.
 - **Nav temático** + página aparte `relacion_ra.md` para la documentación oficial de RA.
 
 ## Pendientes (para la revisión)
