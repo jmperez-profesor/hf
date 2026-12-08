@@ -7,7 +7,7 @@ Un **reto corto** al final de cada sesión. Se entrega en el notebook de la sesi
 | S29_31 · Introducción a HF | Crear entorno virtual, traductor + Stable Diffusion, y cuenta/CLI/caché | Actividades 1 y 2 de la presentación |
 | S34 · Hub: Spaces, Modelos y Datasets | Publicar un Space funcional | Demo accesible y documentada |
 | S36 · Datasets | Subir al Hub un dataset propio con su card completa | Dataset publicado y documentado |
-| S39 · Fine-tuning y profundización | Fine-tuning de NER o clasificación multietiqueta | Entrenamiento correcto + métricas |
-| S42 · Visión/audio | Clasificador CLIP zero-shot con categorías propias | Funciona con categorías nuevas |
+| S39 · Datasets: limpieza, persistencia y publicación | Publicar en el Hub el dataset de SQuAD-es (limpiado y filtrado) | Dataset publicado y documentado |
+| S42 · Tasks: visión y Gradio | Detector de objetos (o segmentación) con Gradio en local | Demo funciona y dibuja los resultados |
 
 **Criterios transversales:** funciona (5 p), explicación del proceso (3 p), limpieza y documentación (2 p).
