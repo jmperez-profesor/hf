@@ -112,11 +112,31 @@ print(clasificador_es("Este taller es aburrido"))
 
 ### 2.2 · Clasificación zero-shot
 
-La clasificación de texto "zero-shot" se podría traducir por *"sin ejemplos previos"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se entrena con un conjunto de ejemplos etiquetados, pero luego es capaz de clasificar nuevos ejemplos de clases no vistas anteriormente.
+La clasificación de texto **"zero-shot"** se podría traducir por *"sin ejemplos previos"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se entrena con un conjunto de ejemplos etiquetados, pero luego es capaz de clasificar nuevos ejemplos de clases no vistas anteriormente.
 
+![Ejemplo de clasificación Zero-Shot en NLP](../assets/images/42/02-hf-task-nlp-zero-shot.png)
 
+La clasificación Zero Shot consiste en predecir **una clase que el modelo no vio durante el entrenamiento**. Este método, que utiliza un modelo de lenguaje preentrenado, puede considerarse un ejemplo de [aprendizaje por transferencia](https://www.youtube.com/watch?v=BqqfQnyjmgg), que generalmente se refiere al uso de un modelo entrenado para una tarea en una aplicación diferente a aquella para la que fue entrenado originalmente. Esto resulta particularmente útil en situaciones donde la cantidad de datos etiquetados es pequeña.
+
+![Aprendizaje por transferencia](../assets/images/42/03-hf-aprendizaje-por-transferencia.png)
+
+En la clasificación de cero ejemplos, proporcionamos al modelo una indicación y una secuencia de texto que describe, en lenguaje natural, lo que queremos que haga. Este método excluye cualquier ejemplo de la tarea deseada. Esto difiere de la clasificación de uno o pocos ejemplos, ya que estas incluyen uno o pocos ejemplos de la tarea seleccionada.
+
+La clasificación con cero, una o pocas muestras parece ser una característica emergente de los modelos de lenguaje de gran tamaño. Esta característica suele manifestarse cuando el tamaño del modelo supera los 100 millones de parámetros. La eficacia de un modelo en tareas de cero, una o pocas muestras parece aumentar con su tamaño, lo que significa que los modelos más grandes (con más parámetros o capas entrenables) generalmente obtienen mejores resultados en esta tarea.
 
 Clasifica en **categorías que tú defines**, sin entrenar. Con un modelo que entienda español (NLI multilingüe):
+
+??? note "Ejemplos reales de aprendizaje por transferencia"
+    El *transfer learning* es reutilizar lo aprendido en una tarea para resolver otra distinta. Ejemplos reales:
+
+    - **De ImageNet → diagnóstico médico**: un modelo entrenado con 1,4 M de imágenes generales se afina con unas pocas radiografías para detectar neumonía (p. ej. *CheXNet*).
+    - **De "leer Wikipedia" → sentimiento/NER/QA**: BERT se preentrena enmascarando palabras y luego se afina para clasificar sentimiento o detectar entidades. Es lo que hacemos con RoBERTuito.
+    - **De predecir la siguiente palabra → escribir/traducir**: GPT-2 aprende el lenguaje leyendo muchísimo texto y luego genera, traduce o resume sin entrenar de cero.
+    - **De emparejar imagen-texto → clasificar categorías nuevas**: CLIP aprende a alinear imágenes con su texto y de ahí sale la zero-shot.
+    - **De transcripción multilingüe → dictado de un dominio**: Whisper se afina para dominios concretos (médico, *call-center*…).
+    - **Productos que usas**: Google Translate (transferencia entre idiomas), el filtro de *spam* del correo, el reconocimiento facial (Face ID) y los coches autónomos.
+
+    La idea común: el modelo aprende primero lo **general** (bordes, gramática, patrones) y luego solo se **ajusta** a tu tarea con pocos datos.
 
 ```python title="zero-shot.py"
 from transformers import pipeline
