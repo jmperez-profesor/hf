@@ -377,17 +377,29 @@ demo.launch()
 4. **Visión**: clasifica, detecta (con *boxes*), segmenta y clasifica zero-shot con CLIP.
 5. **Gradio**: envuelve una de las tareas en una demo (`Interface` y luego `Blocks`).
 
-## Reto · Demo Gradio de una tarea (2p)
+## Reto · Demos Gradio: NLP y Visión (2p en total)
 
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p). Elige **una** tarea de la sesión (sentimiento, zero-shot, generación, detección, segmentación o CLIP) y envuélvela en una demo Gradio que funcione **en local** (en Colab).
+El reto se divide en **dos demos**: una de **NLP** y otra de **visión**, **1 punto cada una**.
 
-> 💡 **Pistas**: reutiliza el código del bloque 4, añade `examples` y ejecuta `demo.launch()`. Si quieres compartirla sin Space, usa `demo.launch(share=True)`.
+### Reto 2A · Demo Gradio de generación de texto (NLP · 1p)
 
-**Entregable:** el código (`app.py` o las celdas del notebook) y una **captura** de la demo funcionando.
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio que genere texto con `datificate/gpt2-small-spanish` y permita **modificar los parámetros desde la interfaz**: `do_sample` (checkbox), `temperature` (slider), `top_k` (slider), `top_p` (slider) y `num_return_sequences` (slider).
+
+> 💡 **Pistas**: usa `gr.Blocks` con un `gr.Textbox` para el *prompt*, un `gr.Checkbox` para `do_sample`, varios `gr.Slider` para el resto y un botón "Generar". La función recibe esos valores y llama a `generador(...)` con ellos.
+
+**Entregable:** el código y una **captura** de la demo con los controles visibles.
+
+### Reto 2B · Demo Gradio de visión (1p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio de **una** tarea de visión: **detección** (DETR, dibujando los *bounding boxes*), **segmentación** (SegFormer) o **zero-shot** (CLIP).
+
+> 💡 **Pistas**: para detección, dibuja los *boxes* con `PIL`; para CLIP, añade un `gr.Textbox` con las categorías separadas por comas.
+
+**Entregable:** el código y una **captura** de la demo funcionando.
 
 ## Ejercicios para casa (2p en total)
 
-La sesión suma **4 puntos**: el reto anterior (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
+La sesión suma **4 puntos**: los dos retos (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
 
 ### Ejercicio 1 · Detector de emociones (0,5p)
 
