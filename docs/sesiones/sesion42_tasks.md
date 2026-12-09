@@ -83,7 +83,7 @@ El nombre de cada tarea indica **qué entra y qué sale** (`entrada-a-salida`): 
 
 ### 2.1 · Análisis de sentimiento (y el "truco" del idioma)
 
-```python
+```python title="sentimiento.py" 
 from transformers import pipeline
 
 clasificador = pipeline("sentiment-analysis")
@@ -93,7 +93,7 @@ print(clasificador("Este taller es aburrido"))
 
 La pipeline sin `model` carga un modelo **en inglés**: [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) — DistilBERT (la versión ligera de BERT) afinado para sentimiento sobre el dataset SST-2. Para texto en español hay que elegir un modelo entrenado en ese idioma:
 
-```python
+```python 
 clasificador_es = pipeline(
     "sentiment-analysis",
     model="pysentimiento/robertuito-sentiment-analysis",  # español
@@ -112,15 +112,21 @@ print(clasificador_es("Este taller es aburrido"))
 
 ### 2.2 · Clasificación zero-shot
 
+La clasificación de texto "zero-shot" se podría traducir por *"sin ejemplos previos"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se entrena con un conjunto de ejemplos etiquetados, pero luego es capaz de clasificar nuevos ejemplos de clases no vistas anteriormente.
+
+
+
 Clasifica en **categorías que tú defines**, sin entrenar. Con un modelo que entienda español (NLI multilingüe):
 
-```python
+```python title="zero-shot.py"
+from transformers import pipeline
+
 clasificador = pipeline(
     "zero-shot-classification",
     model="MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
 )
-texto = "El Real Madrid ganó 3-1 al Barcelona en el Clásico"
-resultado = clasificador(texto, ["deportes", "política", "tecnología", "economía"])
+texto = "Dune es la mejor película de la historia."
+resultado = clasificador(texto, ["cine", "arte", "música", "economía"])
 
 print(resultado["labels"][0], round(resultado["scores"][0], 2))
 # deportes 0.61
@@ -132,7 +138,9 @@ print(resultado["labels"][0], round(resultado["scores"][0], 2))
 
 Genera texto nuevo a partir de un *prompt*. Controlas la longitud con `max_new_tokens` (tokens **nuevos**):
 
-```python
+```python title="generador.py"
+from transformers import pipeline
+
 generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
 
 print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
@@ -349,6 +357,85 @@ La sesión suma **4 puntos**: el reto anterior (**2 p**) más estos **4 ejercici
 
 ??? tip "Solución"
     Crea una demo web enlazando una función Python (`fn`) con componentes de entrada (`inputs`) y de salida (`outputs`), sin escribir HTML/JS.
+
+## FAQs de la sesión
+
+**¿El `score` es una probabilidad real o solo un número de confianza?**
+
+??? note "Respuesta"
+    No es una probabilidad calibrada. Sale de un *softmax* sobre los *logits* del modelo (suma 1), así que se lee como **confianza relativa**, pero un `0.9` **no** significa "90 % seguro de acertar". Sirve para ordenar y comparar, no como probabilidad absoluta.
+
+**¿Cómo "decide" realmente el modelo en clasificación zero-shot?**
+
+??? note "Respuesta"
+    Son modelos NLI (*natural language inference*). Para cada etiqueta construye una hipótesis ("El texto trata de *deportes*", "El texto trata de *política*"…) y evalúa si el texto **implica** (*entailment*) o **contradice** cada hipótesis. Gana la etiqueta con mayor *entailment*. No "entiende" la etiqueta: compara texto e hipótesis en un espacio entrenado.
+
+**¿Por qué el modelo por defecto falla en español y qué cambia al elegir otro?**
+
+??? note "Respuesta"
+    Sin `model=` se carga un modelo afinado en **inglés** (distilbert + SST-2), entrenado con frases y etiquetas en inglés. Con texto en español acierta por casualidad. Elegir un modelo multilingüe o entrenado en español (RoBERTuito, mDeBERTa) lo arregla.
+
+**¿Qué es exactamente la `temperature` y por qué cambia la creatividad?**
+
+??? note "Respuesta"
+    Antes del *softmax*, la `temperature` escala los *logits*. Baja (<1) → los agranda → el *softmax* se hace muy "pico" → casi siempre elige el token más probable (determinista). Alta (>1) → los aplana → distribución más uniforme → más variedad (pero más riesgo de incoherencias).
+
+**¿Qué diferencia hay entre *greedy*, *sampling* y *beam search*?**
+
+??? note "Respuesta"
+    - **Greedy**: elige siempre el token más probable en cada paso (determinista, a veces repetitivo).
+    - **Sampling** (`do_sample=True`): sortea el siguiente token según la distribución (se controla con `temperature`, `top_k`, `top_p`); da variedad.
+    - **Beam search**: mantiene varias secuencias candidatas en paralelo y se queda con la mejor global; más coherente pero más costoso.
+
+**¿Por qué GPT-2 necesita `pad_token_id`?**
+
+??? note "Respuesta"
+    GPT-2 no tiene un token de *padding* definido (solo *eos*). Al generar, sobre todo en *batch*, hay que indicarle qué token usar de relleno; se suele usar el `eos_token_id`. Es un detalle técnico de GPT-2, no algo que debas tocar siempre.
+
+**¿Por qué los modelos de visión redimensionan a 224×224?**
+
+??? note "Respuesta"
+    Es el tamaño con el que se entrenaron (ImageNet usa 224×224). El **procesador** redimensiona y normaliza tu imagen a ese tamaño antes de pasarla al modelo. No es un límite "físico", es una convención del entrenamiento.
+
+**¿Qué es un *patch* en un Vision Transformer (ViT)?**
+
+??? note "Respuesta"
+    El ViT no ve píxeles sueltos: divide la imagen en cuadrados de 16×16 px (los *patches*), aplana cada uno en un vector y los trata como "tokens" de imagen, igual que BERT trata las palabras. Por eso se llama *Transformer* aplicado a visión.
+
+**¿Cómo puede CLIP clasificar categorías que nunca ha visto?**
+
+??? note "Respuesta"
+    CLIP se entrenó para alinear **imagen** y **texto** en un espacio común: proyecta la imagen y cada etiqueta a vectores (*embeddings*) y mide la **similitud coseno**. Como compara con el texto de las etiquetas (no con clases fijas), clasifica categorías nuevas con solo describirlas.
+
+**¿En qué se diferencia DETR de YOLO?**
+
+??? note "Respuesta"
+    **DETR** plantea la detección como predicción de un conjunto con un *Transformer*: sin *anchors* ni *non-maximum suppression* manual, pero más lento. **YOLO** es una CNN optimizada para velocidad (tiempo real) que usa anclas y NMS. Para una demo sencilla DETR es más fácil; para producción/vídeo, YOLO.
+
+**¿Qué es el IoU y para qué se usa?**
+
+??? note "Respuesta"
+    *Intersection over Union*: el área de solapamiento entre la caja predicha y la real, dividida por el área de su unión. Mide cuánto "encaja" la detección. Se usa en métricas como `AP50` (acierto = IoU > 0,5).
+
+**¿Puedo ejecutar estos modelos sin GPU?**
+
+??? note "Respuesta"
+    Sí, en CPU funcionan, pero los modelos de visión (ViT, DETR, SegFormer) son pesados y tardan. Para clase, activa la GPU T4 en Colab (*Runtime → Change runtime type*). En local sin GPU, usa modelos pequeños y paciencia.
+
+**¿Un modelo multilingüe "entiende" español o solo hace *matching* estadístico?**
+
+??? note "Respuesta"
+    Entiende **estadísticamente**: se entrenó con corpus en varias lenguas, así que sus representaciones captan patrones del español, pero no "comprende" como un humano. Un modelo entrenado solo en español (RoBERTuito) suele ir mejor para esa lengua que uno multilingüe genérico.
+
+**¿Puedo hacer *fine-tuning* de estos modelos con mis propios datos?**
+
+??? note "Respuesta"
+    Sí. Son modelos **preentrenados**; puedes afinarlos con tus datos usando `Trainer` (ver *Recursos → Apunte · Fine-tuning con Trainer*). Parten de conocimiento general y se adaptan a tu dominio con pocos ejemplos.
+
+**¿Qué son los *embeddings* y qué papel juegan en CLIP y en zero-shot?**
+
+??? note "Respuesta"
+    Vectores numéricos que representan texto o imagen en un espacio de alta dimensión; cosas parecidas quedan **cerca** en ese espacio. CLIP y la zero-shot se apoyan en comparar estos vectores (similitud coseno): la etiqueta cuyo vector está más cerca de la imagen gana.
 
 ## 🎬 Vídeos de la sesión
 
