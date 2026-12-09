@@ -21,7 +21,7 @@ Este curso de Hugging Face se imparte en paralelo a **ML** (Manuel Quinto) y **D
 | S34 · Hub: Spaces, Modelos y Datasets | `huggingface_hub`, Gradio, Spaces | **RA1** | **RA2** · **RA3** |
 | S36 · La librería Datasets | `datasets`, transformación, publicación | **RA2** | **RA2** (desarrollo) |
 | S39 · Fine-tuning y profundización | `Trainer`, `evaluate`, pipelines, tokenizadores, Transformers | **RA2** · **RA3** | **RA2** (desarrollo) |
-| S42 · Tasks: visión y Gradio | ViT, CLIP, DETR, SegFormer, Gradio | **RA2** | — |
+| S42 · Tasks: NLP y Visión | sentimiento, zero-shot, generación, ViT, CLIP, DETR, SegFormer, Gradio | **RA2** · **RA3** | — |
 
 ## RA implicados (texto oficial)
 
