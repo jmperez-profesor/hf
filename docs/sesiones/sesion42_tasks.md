@@ -183,6 +183,19 @@ generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
 print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
 ```
 
+??? note "¿Qué es el *load report* y qué significa `UNEXPECTED`?"
+    Al ejecutar, transformers v5 imprime un **LOAD REPORT** con el estado de los pesos al cargar el modelo:
+
+    ```
+    transformer.h.{0...11}.attn.masked_bias | UNEXPECTED
+    ```
+
+    - **No es un error**: el modelo cargó y generó texto correctamente.
+    - `UNEXPECTED` significa que el *checkpoint* (de 2021) trae unos tensores —`masked_bias`, uno por capa de atención— que la implementación **actual** de GPT-2 ya no usa.
+    - `masked_bias` era un *buffer* (no un peso aprendido) que la versión antigua usaba para la **máscara causal** de la atención; las versiones modernas la calculan al vuelo, así que se descarta sin problema.
+
+    > 💡 En transformers v4 este aviso era *"Some weights of the model checkpoint were not used…"*. En v5 se presenta de forma más clara con este *load report*.
+
 > 🔗 Modelo: [`datificate/gpt2-small-spanish`](https://huggingface.co/datificate/gpt2-small-spanish) — GPT-2 (small) entrenado con corpus en español; genera texto en castellano.
 
 > 💡 Parámetros útiles: `temperature` (creatividad: 0.1 conservador → 1.5 muy creativo), `do_sample=True`, `top_k`/`top_p` (cómo elige el siguiente token) y `num_return_sequences` (variaciones).
