@@ -50,6 +50,23 @@ En esta sesión trabajamos tareas de **texto** (NLP) y de **imagen** (visión):
 
 > 💡 El flujo es siempre el mismo: **entrada → tokenizador/procesador → modelo → post-procesado → resultado**. En texto el *tokenizer* convierte palabras en números; en visión el **procesador de imagen** (`AutoImageProcessor`) hace lo propio con los píxeles.
 
+### Las 6 modalidades de la página Tasks
+
+La página [Tasks](https://huggingface.co/tasks) agrupa las tareas en **6 modalidades**:
+
+| Modalidad | Qué es | Ejemplos |
+|---|---|---|
+| 🧩 **Multimodal** | Combina varias modalidades (texto + imagen, vídeo…) | `image-text-to-text`, `visual-question-answering`, `text-to-image` |
+| 📝 **NLP** | Texto | `text-classification`, `text-generation`, `translation`, `summarization` |
+| 👁️ **Visión** | Imagen y vídeo | `image-classification`, `object-detection`, `image-segmentation` |
+| 🔊 **Audio** | Sonido | `automatic-speech-recognition`, `text-to-speech` |
+| 📊 **Tabular** | Datos en tablas (filas/columnas) | `tabular-classification`, `tabular-regression` |
+| 🎮 **Refuerzo** | Aprendizaje por refuerzo (agente por ensayo/error) | `reinforcement-learning` |
+
+El nombre de cada tarea indica **qué entra y qué sale** (`entrada-a-salida`): `text-to-image` = texto → imagen; `image-text-to-text` = imagen + texto → texto.
+
+> 💡 En este curso no vemos **audio** (lo cubrís con el proyecto LARA) ni **tabular**/**refuerzo**. Nos centramos en **NLP** y **visión**, y de *multimodal* solo mencionamos `image-text-to-text` (el VLM de la ampliación).
+
 ## 2 · Tasks de NLP
 
 ### 2.1 · Análisis de sentimiento (y el "truco" del idioma)
