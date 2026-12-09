@@ -91,7 +91,7 @@ print(clasificador("Este taller es aburrido"))
 # ⚠️ El modelo por defecto está entrenado en INGLÉS: falla (o acierta por casualidad) en español.
 ```
 
-La pipeline sin `model` carga un modelo **en inglés** (`distilbert` + SST-2). Para texto en español hay que elegir un modelo entrenado en ese idioma:
+La pipeline sin `model` carga un modelo **en inglés**: [`distilbert-base-uncased-finetuned-sst-2-english`](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) — DistilBERT (la versión ligera de BERT) afinado para sentimiento sobre el dataset SST-2. Para texto en español hay que elegir un modelo entrenado en ese idioma:
 
 ```python
 clasificador_es = pipeline(
@@ -102,11 +102,11 @@ print(clasificador_es("Este taller es aburrido"))
 # [{'label': 'NEG', 'score': 0.95}]
 ```
 
-| Modelo | Idioma |
-|---|---|
-| `pysentimiento/robertuito-sentiment-analysis` | Español |
-| `cardiffnlp/twitter-roberta-base-sentiment-latest` | Inglés (X) |
-| `nlptown/bert-base-multilingual-uncased-sentiment` | Multilingüe |
+| Modelo | Idioma | Qué es |
+|---|---|---|
+| [`pysentimiento/robertuito-sentiment-analysis`](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis) | Español | RoBERTuito: RoBERTa para tweets en español (POS/NEG/NEU) |
+| [`cardiffnlp/twitter-roberta-base-sentiment-latest`](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest) | Inglés (X) | RoBERTa afinado en tweets (POS/NEG/NEU) |
+| [`nlptown/bert-base-multilingual-uncased-sentiment`](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment) | Multilingüe | BERT multilingüe con 5 niveles (1–5 estrellas) |
 
 > 💡 **Lección:** leer la *model card* (idioma, dataset, tarea) es la mitad del trabajo antes de usar un modelo.
 
@@ -126,6 +126,8 @@ print(resultado["labels"][0], round(resultado["scores"][0], 2))
 # deportes 0.61
 ```
 
+> 🔗 Modelo: [`MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli) — mDeBERTa (DeBERTa multilingüe) afinado para *entailment* (NLI); entiende etiquetas en español.
+
 ### 2.3 · Generación de texto
 
 Genera texto nuevo a partir de un *prompt*. Controlas la longitud con `max_new_tokens` (tokens **nuevos**):
@@ -135,6 +137,8 @@ generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
 
 print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
 ```
+
+> 🔗 Modelo: [`datificate/gpt2-small-spanish`](https://huggingface.co/datificate/gpt2-small-spanish) — GPT-2 (small) entrenado con corpus en español; genera texto en castellano.
 
 > 💡 Parámetros útiles: `temperature` (creatividad: 0.1 conservador → 1.5 muy creativo), `do_sample=True`, `top_k`/`top_p` (cómo elige el siguiente token) y `num_return_sequences` (variaciones).
 
@@ -148,11 +152,11 @@ print(clasificador("gato.jpg")[:3])
 # [{'label': 'tabby, tabby cat', 'score': 0.97...}, ...]
 ```
 
-| Modelo | Arquitectura | Dataset |
-|---|---|---|
-| `google/vit-base-patch16-224` | Vision Transformer (ViT) | ImageNet |
-| `microsoft/resnet-50` | ResNet-50 (CNN) | ImageNet |
-| `facebook/deit-base-patch16-224` | DeiT | ImageNet |
+| Modelo | Arquitectura | Dataset | Qué es |
+|---|---|---|---|
+| [`google/vit-base-patch16-224`](https://huggingface.co/google/vit-base-patch16-224) | Vision Transformer (ViT) | ImageNet | Transformer aplicado a imágenes (por *patches*) |
+| [`microsoft/resnet-50`](https://huggingface.co/microsoft/resnet-50) | ResNet-50 (CNN) | ImageNet | Red convolucional clásica |
+| [`facebook/deit-base-patch16-224`](https://huggingface.co/facebook/deit-base-patch16-224) | DeiT | ImageNet | ViT entrenado con menos datos |
 
 ### 3.2 · Detección de objetos
 
@@ -166,6 +170,8 @@ for obj in resultado:
     print(obj["label"], round(obj["score"], 2), obj["box"])
 # person 0.98 {'xmin': 395, 'ymin': 152, 'xmax': 446, 'ymax': 216}
 ```
+
+> 🔗 Modelo: [`facebook/detr-resnet-50`](https://huggingface.co/facebook/detr-resnet-50) — DETR (*DEtection TRansformer*) con *backbone* ResNet-50, entrenado en COCO.
 
 Para dibujar los *boxes* sobre la imagen:
 
@@ -198,6 +204,8 @@ for seg in resultado:
     print(seg["label"])      # wall, building, sky, person, airplane
 ```
 
+> 🔗 Modelo: [`nvidia/segformer-b0-finetuned-ade-512-512`](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512) — SegFormer (variante b0, la más ligera) afinado en ADE20k para segmentación semántica.
+
 Para aislar un objeto se **invierte** la máscara y se aplica sobre la imagen:
 
 ```python
@@ -225,6 +233,8 @@ for r in resultado:
     print(r["label"], round(r["score"], 2))
 # gato 0.95, perro 0.03, coche 0.01, avión 0.01
 ```
+
+> 🔗 Modelo: [`openai/clip-vit-base-patch32`](https://huggingface.co/openai/clip-vit-base-patch32) — CLIP: alinea imagen y texto en un espacio común para clasificar sin entrenar.
 
 > 💡 El *zero-shot learning* reconoce categorías **no vistas** durante el entrenamiento apoyándose en conocimiento auxiliar (descripciones, *embeddings*). Es una variante del *transfer learning*, igual en texto que en imagen.
 
