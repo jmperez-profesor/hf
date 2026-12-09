@@ -69,6 +69,18 @@ El nombre de cada tarea indica **qué entra y qué sale** (`entrada-a-salida`): 
 
 ## 2 · Tasks de NLP
 
+> ⚙️ **Antes de empezar:** esta sesión usa **transformers v5**. Si al importar te salta un `ImportError` de `huggingface-hub` (conflicto de versiones entre transformers v4 y `huggingface-hub` 2.x), actualiza transformers:
+>
+> ```bash
+> pip install -U transformers
+> ```
+>
+> Y comprueba que quedan alineadas:
+>
+> ```bash
+> pip show transformers huggingface-hub | grep -E "Name|Version"
+> ```
+
 ### 2.1 · Análisis de sentimiento (y el "truco" del idioma)
 
 ```python
