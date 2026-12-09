@@ -181,6 +181,18 @@ from transformers import pipeline
 generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
 
 print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
+'''
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 149/149 [00:00<00:00, 44263.14it/s]
+[transformers] GPT2LMHeadModel LOAD REPORT from: datificate/gpt2-small-spanish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Había una vez más a la banda, el grupo se disolvió, se lanzó la marca "Alien" y en el año 2000 el grupo se disolvió. La canción "Light It Up" fue elegida como lado
+'''
+
 ```
 
 ??? note "¿Qué es el *load report* y qué significa `UNEXPECTED`?"
@@ -199,6 +211,34 @@ print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
 > 🔗 Modelo: [`datificate/gpt2-small-spanish`](https://huggingface.co/datificate/gpt2-small-spanish) — GPT-2 (small) entrenado con corpus en español; genera texto en castellano.
 
 > 💡 Parámetros útiles: `temperature` (creatividad: 0.1 conservador → 1.5 muy creativo), `do_sample=True`, `top_k`/`top_p` (cómo elige el siguiente token) y `num_return_sequences` (variaciones).
+
+Estos parámetros controlan **cómo elige el modelo la siguiente palabra**. Por defecto, un modelo de generación siempre escoge el token *más probable* (*greedy*), lo que produce texto correcto pero **aburrido y repetitivo**. Estos parámetros te dejan "soltar las riendas" para que haya variedad:
+
+| Parámetro | Qué hace | Para qué sirve |
+|---|---|---|
+| `do_sample=True` | Activa el **muestreo** (elegir el siguiente token al azar según su probabilidad) | Sin él, `temperature`/`top_k`/`top_p` no tienen efecto. Es el interruptor que "enciende" la creatividad |
+| `temperature` | Escala la distribución: **baja** = muy pico (determinista), **alta** = más plana (aleatoria) | Ajustar la creatividad: `0.1` para texto factual, `1.5` para ideas locas |
+| `top_k` | Solo deja elegir entre los **k** tokens más probables | Evitar que salga un token absurdamente improbable |
+| `top_p` (nucleus) | Deja elegir entre el conjunto mínimo de tokens que suman **p** de probabilidad | Igual que `top_k` pero **adaptativo** (mejor opción en general) |
+| `num_return_sequences` | Cuántas **variantes** genera de una vez | Pedir 3-4 opciones y elegir la que más te guste |
+
+```python
+generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
+
+# Conservador (siempre casi la misma respuesta)
+generador("El futuro de la IA", temperature=0.2, do_sample=True, max_new_tokens=30)
+
+# Creativo (cada ejecución da algo distinto)
+generador("El futuro de la IA", temperature=1.2, do_sample=True, top_p=0.95, max_new_tokens=30)
+```
+
+**Regla rápida:**
+
+- **`temperature` baja + sin sampling** → salida determinista, ideal para respuestas que deben ser consistentes.
+- **`temperature` media + `top_p=0.9`** → equilibrio creatividad/coherencia (lo más habitual).
+- **`temperature` alta** → mucha variedad, pero riesgo de sinsentidos.
+
+> 💡 `temperature`, `top_k` y `top_p` solo actúan si `do_sample=True`. Sin él, el modelo hace *greedy* y los ignora.
 
 ## 3 · Tasks de Visión
 
