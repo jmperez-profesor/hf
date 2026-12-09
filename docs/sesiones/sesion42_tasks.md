@@ -148,8 +148,11 @@ clasificador = pipeline(
 texto = "Dune es la mejor película de la historia."
 resultado = clasificador(texto, ["cine", "arte", "música", "economía"])
 
-print(resultado["labels"][0], round(resultado["scores"][0], 2))
-# deportes 0.61
+print(resultado)
+print(resultado["labels"][0], round(resultado["scores"][0], 2)) # cine 0.93
+print(resultado["labels"][1], round(resultado["scores"][1], 2)) # arte 0.05
+print(resultado["labels"][2], round(resultado["scores"][2], 2)) # música 0.01
+print(resultado["labels"][3], round(resultado["scores"][3], 2)) # economía 0.01
 ```
 
 > 🔗 Modelo: [`MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli) — mDeBERTa (DeBERTa multilingüe) afinado para *entailment* (NLI); entiende etiquetas en español.
