@@ -155,6 +155,20 @@ print(resultado["labels"][2], round(resultado["scores"][2], 2)) # música 0.01
 print(resultado["labels"][3], round(resultado["scores"][3], 2)) # economía 0.01
 ```
 
+??? note "¿Qué ficheros se descargan al usar un modelo?"
+    La primera vez que usas un modelo, Hugging Face descarga varios ficheros (luego quedan en **caché** y ya no se repiten):
+
+    | Fichero | Qué es |
+    |---|---|
+    | `config.json` | La "ficha técnica": arquitectura, nº de capas, tamaño oculto… (sin pesos) |
+    | `model.safetensors` | **Los pesos** aprendidos (el fichero grande) |
+    | `tokenizer_config.json` | Configuración del tokenizador |
+    | `spm.model` | Vocabulario SentencePiece (divide el texto en subpalabras) |
+    | `tokenizer.json` | Tokenizador rápido (Rust) con todo el vocabulario |
+    | `added_tokens.json` / `special_tokens_map.json` | Tokens especiales y su "mapa" (`[CLS]`, `[SEP]`, `[PAD]`…) |
+
+    Los mensajes `downloading bytes` / `reconstructing file` son del backend **Xet** de HF (descarga por trozos, reanudable), y `Loading weights` es la carga de los pesos en memoria, tensor a tensor.
+
 > 🔗 Modelo: [`MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli) — mDeBERTa (DeBERTa multilingüe) afinado para *entailment* (NLI); entiende etiquetas en español.
 
 ### 2.3 · Generación de texto
