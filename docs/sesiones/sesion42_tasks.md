@@ -34,7 +34,7 @@ duracion: 120 min
 
 Un ***task*** (tarea) en Hugging Face define el tipo de problema que un modelo está diseñado para resolver. La página [Tasks](https://huggingface.co/tasks) agrupa todos los modelos del Hub por su utilidad, lo que facilita buscar, probar y reutilizar modelos.
 
-![Tareas de NLP en Hugging Face](../assets/images/42/tasks_nlp_hf.png)
+![Tareas de NLP y visión en Hugging Face](../assets/images/42/01-hf-tasks-nlp-vision.png)
 
 En esta sesión trabajamos tareas de **texto** (NLP) y de **imagen** (visión):
 
