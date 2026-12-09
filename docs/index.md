@@ -14,7 +14,7 @@ Profesor: **José Manuel Pérez Torres** · Centro: **I.E.S. Severo Ochoa (Elche
 | [S34](sesiones/sesion34_hub_gradio_spaces.md) | Hub: Spaces y Modelos | 25/11 |
 | [S36](sesiones/sesion36_datasets.md) | La librería Datasets | 30/11 |
 | [S39](sesiones/sesion39_datasets2.md) | Datasets: limpieza, persistencia y publicación | 02/12 |
-| [S42](sesiones/sesion42_tasks.md) | Tasks: NLP y Visión | 14/12 |
+| [S44](sesiones/sesion44_tasks.md) | Tasks: NLP y Visión | 14/12 |
 
 ## Cómo funciona
 

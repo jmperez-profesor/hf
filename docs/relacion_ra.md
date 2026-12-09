@@ -21,14 +21,14 @@ Este curso de Hugging Face se imparte en paralelo a **ML** (Manuel Quinto) y **D
 | S34 · Hub: Spaces, Modelos y Datasets | `huggingface_hub`, Gradio, Spaces | **RA1** | **RA2** · **RA3** |
 | S36 · La librería Datasets | `datasets`, transformación, publicación | **RA2** | **RA2** (desarrollo) |
 | S39 · Fine-tuning y profundización | `Trainer`, `evaluate`, pipelines, tokenizadores, Transformers | **RA2** · **RA3** | **RA2** (desarrollo) |
-| S42 · Tasks: NLP y Visión | sentimiento, zero-shot, generación, ViT, CLIP, DETR, SegFormer, Gradio | **RA2** · **RA3** | — |
+| S44 · Tasks: NLP y Visión | sentimiento, zero-shot, generación, ViT, CLIP, DETR, SegFormer, Gradio | **RA2** · **RA3** | — |
 
 ## RA implicados (texto oficial)
 
 ### MIA (5071) · Modelos de Inteligencia Artificial
 
 - **RA1** — Caracteriza sistemas de IA relacionándolos con la mejora de la eficiencia operativa. → **S29_31, S34**
-- **RA2** — Utiliza modelos de sistemas de IA implementando sistemas de resolución de problemas. → **S29_31–S42** (hilo central)
+- **RA2** — Utiliza modelos de sistemas de IA implementando sistemas de resolución de problemas. → **S29_31–S44** (hilo central)
 - **RA3** — Relaciona el PLN con sus aplicaciones determinando su potencial y sus limitaciones. → **S29_31, S39**
 - **RA5** — Aplica sistemas expertos. → **Fuera de alcance** de este curso (se imparte en el módulo MIA; ver el proyecto `mia`).
 

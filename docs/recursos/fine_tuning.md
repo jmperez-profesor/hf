@@ -1,6 +1,6 @@
 # Apunte · Fine-tuning con `Trainer` y `evaluate`
 
-> 📌 Contenido retirado de la sesión 42 (antes "Fine-tuning, profundización y multimodal"). Se conserva aquí por si se retoma en el bloque futuro de LLMs / fine-tuning.
+> 📌 Contenido retirado de la sesión 44 (antes "Fine-tuning, profundización y multimodal"). Se conserva aquí por si se retoma en el bloque futuro de LLMs / fine-tuning.
 
 ## Transfer learning aplicado
 

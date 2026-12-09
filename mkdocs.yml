@@ -105,9 +105,9 @@ nav:
       - "S39 · Datasets: limpieza, persistencia y publicación":
           - "Guía de clase": sesiones/sesion39_datasets2.md
           - "Notebook": sesiones/sesion39_datasets2.ipynb
-      - "S42 · Tasks: NLP y Visión":
-          - "Guía de clase": sesiones/sesion42_tasks.md
-          - "Notebook": sesiones/sesion42_tasks.ipynb
+      - "S44 · Tasks: NLP y Visión":
+          - "Guía de clase": sesiones/sesion44_tasks.md
+          - "Notebook": sesiones/sesion44_tasks.ipynb
   - "Relación con los RA": relacion_ra.md
   - Recursos:
       - "Entorno de trabajo": recursos/entorno.md

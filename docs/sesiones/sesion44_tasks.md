@@ -1,11 +1,11 @@
 ---
-sesion: "42"
+sesion: "44"
 titulo: "Tasks: NLP y Visión"
 fecha: 2026-12-14
 duracion: 120 min
 ---
 
-# Sesión 42 · Tasks: NLP y Visión (14/12/2026)
+# Sesión 44 · Tasks: NLP y Visión (14/12/2026)
 
 > **Objetivo:** resolver tareas de **NLP** (sentimiento, zero-shot, generación) y de **visión** (clasificación, detección, segmentación, zero-shot) con `pipeline` de Hugging Face, y envolverlas en demos interactivas con Gradio.
 >
@@ -28,13 +28,13 @@ duracion: 120 min
 
 ## Cuaderno de la sesión
 
-[Abrir en Colab](https://colab.research.google.com/github/jmperez-profesor/hf/blob/main/docs/sesiones/sesion42_tasks.ipynb){ .md-button } · [ver en el sitio](sesion42_tasks.ipynb)
+[Abrir en Colab](https://colab.research.google.com/github/jmperez-profesor/hf/blob/main/docs/sesiones/sesion44_tasks.ipynb){ .md-button } · [ver en el sitio](sesion44_tasks.ipynb)
 
 ## 1 · ¿Qué es un *task*?
 
 Un ***task*** (tarea) en Hugging Face define el tipo de problema que un modelo está diseñado para resolver. La página [Tasks](https://huggingface.co/tasks) agrupa todos los modelos del Hub por su utilidad, lo que facilita buscar, probar y reutilizar modelos.
 
-![Tareas de NLP y visión en Hugging Face](../assets/images/42/01-hf-tasks-nlp-vision.png)
+![Tareas de NLP y visión en Hugging Face](../assets/images/44/01-hf-tasks-nlp-vision.png)
 
 En esta sesión trabajamos tareas de **texto** (NLP) y de **imagen** (visión):
 
@@ -114,11 +114,11 @@ print(clasificador_es("Este taller es aburrido"))
 
 La clasificación de texto **"zero-shot"** se podría traducir por *"sin ejemplos previos"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se entrena con un conjunto de ejemplos etiquetados, pero luego es capaz de clasificar nuevos ejemplos de clases no vistas anteriormente.
 
-![Ejemplo de clasificación Zero-Shot en NLP](../assets/images/42/02-hf-task-nlp-zero-shot.png)
+![Ejemplo de clasificación Zero-Shot en NLP](../assets/images/44/02-hf-task-nlp-zero-shot.png)
 
 La clasificación Zero Shot consiste en predecir **una clase que el modelo no vio durante el entrenamiento**. Este método, que utiliza un modelo de lenguaje preentrenado, puede considerarse un ejemplo de [aprendizaje por transferencia](https://www.youtube.com/watch?v=BqqfQnyjmgg), que generalmente se refiere al uso de un modelo entrenado para una tarea en una aplicación diferente a aquella para la que fue entrenado originalmente. Esto resulta particularmente útil en situaciones donde la cantidad de datos etiquetados es pequeña.
 
-![Aprendizaje por transferencia](../assets/images/42/03-hf-aprendizaje-por-transferencia.png)
+![Aprendizaje por transferencia](../assets/images/44/03-hf-aprendizaje-por-transferencia.png)
 
 En la clasificación de cero ejemplos, proporcionamos al modelo una indicación y una secuencia de texto que describe, en lenguaje natural, lo que queremos que haga. Este método excluye cualquier ejemplo de la tarea deseada. Esto difiere de la clasificación de uno o pocos ejemplos, ya que estas incluyen uno o pocos ejemplos de la tarea seleccionada.
 

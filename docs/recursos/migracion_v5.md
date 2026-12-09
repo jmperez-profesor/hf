@@ -12,8 +12,8 @@ La v5 elimina estas tareas de `pipeline()`:
 | `summarization` | S29_31 |
 | `question-answering` | S34 |
 | `text2text-generation` | — |
-| `image-to-text` | (antigua S42, ya retirada) |
-| `visual-question-answering` | (antigua S42, ya retirada) |
+| `image-to-text` | (antigua S44, ya retirada) |
+| `visual-question-answering` | (antigua S44, ya retirada) |
 | `image-to-image` | — |
 
 **Motivo oficial:** Hugging Face recomienda usar un **chat model** con `text-generation` (mayor calidad) en lugar de pipelines especializadas. Las pipelines "básicas" (`sentiment-analysis`, `ner`, `zero-shot-classification`, `text-generation`, `automatic-speech-recognition`…) **siguen funcionando** en v5.
@@ -105,7 +105,7 @@ print(pipe(mensaje)[0]["generated_text"])
 | **1 · Fijar v4** | `course-requirements.txt` fija `transformers<5`; los notebooks funcionan tal cual | ✅ **activa** |
 | **2 · Migrar a v5** | adaptar los ejemplos con la tabla de arriba (o un chat model) | 📚 documentada aquí |
 
-> 📌 **Excepción:** la **S42 · Tasks: visión y Gradio** usa **v5 directamente**, porque sus pipelines (`image-classification`, `object-detection`, `image-segmentation`, `zero-shot-image-classification`) **no** están entre las eliminadas en v5.
+> 📌 **Excepción:** la **S44 · Tasks: NLP y Visión** usa **v5 directamente**, porque sus pipelines (`image-classification`, `object-detection`, `image-segmentation`, `zero-shot-image-classification`) **no** están entre las eliminadas en v5.
 
 > 🎨 ¿Quieres usar **v5 de forma sencilla para el alumnado**? Envuelve los modelos en **Gradio**: así no importa qué cambie la API. Ver [Demos con Gradio (v5)](gradio_demos.md).
 
