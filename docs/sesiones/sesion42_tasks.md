@@ -269,7 +269,7 @@ demo.launch()
 4. **Visión**: clasifica, detecta (con *boxes*), segmenta y clasifica zero-shot con CLIP.
 5. **Gradio**: envuelve una de las tareas en una demo (`Interface` y luego `Blocks`).
 
-## Reto · Demo Gradio de una tarea
+## Reto · Demo Gradio de una tarea (2p)
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 2p). Elige **una** tarea de la sesión (sentimiento, zero-shot, generación, detección, segmentación o CLIP) y envuélvela en una demo Gradio que funcione **en local** (en Colab).
 
@@ -277,12 +277,41 @@ demo.launch()
 
 **Entregable:** el código (`app.py` o las celdas del notebook) y una **captura** de la demo funcionando.
 
-## Ejercicios para casa
+## Ejercicios para casa (2p en total)
 
-1. **Detector de emociones** (Reto 1 del curso pasado) — análisis de sentimiento con modelo en español sobre tweets, comparando varios modelos (`return_all_scores=True`).
-2. **Clasificador de noticias zero-shot** (Reto 2) — con `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`, jerarquía de categorías.
-3. **Asistente de escritura creativa** (Reto 3) — GPT-2 español controlando `temperature` y `max_new_tokens`.
-4. **Visión** — CLIP zero-shot con categorías propias, o detección/segmentación con Gradio.
+La sesión suma **4 puntos**: el reto anterior (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
+
+### Ejercicio 1 · Detector de emociones (0,5p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Analiza el sentimiento de **10 frases en español** (tweets o reseñas) con `pysentimiento/robertuito-sentiment-analysis` y compáralo con el modelo genérico en inglés.
+
+> 💡 **Pistas**: usa `return_all_scores=True` para ver todas las probabilidades y compara qué modelo acierta en español.
+
+**Entregable:** captura con las 10 frases y el resultado de ambos modelos + un comentario sobre cuál funciona mejor.
+
+### Ejercicio 2 · Clasificador de noticias zero-shot (0,5p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Clasifica **5 noticias** (o titulares) en categorías propias con `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`.
+
+> 💡 **Pistas**: define 4-5 categorías y muestra, para cada noticia, la etiqueta predicha y su confianza.
+
+**Entregable:** captura con las 5 noticias y su categoría + confianza.
+
+### Ejercicio 3 · Asistente de escritura creativa (0,5p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Genera texto con `datificate/gpt2-small-spanish` a partir de un *prompt*, probando **al menos dos** valores de `temperature`.
+
+> 💡 **Pistas**: compara `temperature=0.2` (conservador) con `temperature=1.2` (creativo) y comenta la diferencia. Controla la longitud con `max_new_tokens`.
+
+**Entregable:** captura con las generaciones a distintas `temperature` + tu comentario.
+
+### Ejercicio 4 · Visión: zero-shot con CLIP (0,5p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Clasifica una imagen con `zero-shot-image-classification` (CLIP) usando **categorías propias**.
+
+> 💡 **Pistas**: elige una imagen (producto, animal…) y define 5 categorías; muestra las etiquetas ordenadas por confianza.
+
+**Entregable:** captura con la imagen y el resultado ordenado por confianza.
 
 ## Ejercicios de autoevaluación
 

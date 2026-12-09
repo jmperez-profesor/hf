@@ -8,6 +8,6 @@ Un **reto corto** al final de cada sesión. Se entrega en el notebook de la sesi
 | S34 · Hub: Spaces, Modelos y Datasets | Publicar un Space funcional | Demo accesible y documentada |
 | S36 · Datasets | Subir al Hub un dataset propio con su card completa | Dataset publicado y documentado |
 | S39 · Datasets: limpieza, persistencia y publicación | Publicar en el Hub el dataset de SQuAD-es (limpiado y filtrado) | Dataset publicado y documentado |
-| S42 · Tasks: NLP y Visión | Demo Gradio en local de una tarea (sentimiento, zero-shot, generación o visión) | Demo funciona en local |
+| S42 · Tasks: NLP y Visión | Demo Gradio de una tarea (2p) + 4 ejercicios de casa (0,5p c/u = 2p) | Demo y ejercicios funcionan |
 
 **Criterios transversales:** funciona (5 p), explicación del proceso (3 p), limpieza y documentación (2 p).
