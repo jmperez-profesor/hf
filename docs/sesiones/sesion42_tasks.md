@@ -102,7 +102,7 @@ print(resultado["labels"][0], round(resultado["scores"][0], 2))
 Genera texto nuevo a partir de un *prompt*. Controlas la longitud con `max_new_tokens` (tokens **nuevos**):
 
 ```python
-generador = pipeline("text-generation", model="DeepESP/gpt2-spanish")
+generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
 
 print(generador("Había una vez", max_new_tokens=40)[0]["generated_text"])
 ```
