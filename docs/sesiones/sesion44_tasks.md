@@ -277,7 +277,104 @@ demo.launch()
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio que genere texto con `datificate/gpt2-small-spanish` y permita **modificar los parámetros desde la interfaz**: `do_sample` (checkbox), `temperature` (slider), `top_k` (slider), `top_p` (slider) y `num_return_sequences` (slider).
 
-> 💡 **Pistas**: usa `gr.Blocks` con un `gr.Textbox` para el *prompt*, un `gr.Checkbox` para `do_sample`, varios `gr.Slider` para el resto y un botón "Generar". La función recibe esos valores y llama a `generador(...)` con ellos.
+Vamos a construirla **paso a paso** en clase.
+
+### Paso 1 · Hola Gradio
+
+Empezamos con lo más sencillo: una interfaz que recibe un texto y devuelve otro, sin modelo todavía. Así comprobamos que Gradio funciona.
+
+```python
+import gradio as gr
+
+def generar(prompt):
+    return "Esto es un texto de ejemplo"
+
+demo = gr.Interface(fn=generar, inputs="text", outputs="text")
+demo.launch()
+```
+
+### Paso 2 · Añadimos el modelo
+
+Sustituimos la función por una que use la pipeline de **generación de texto** con el modelo en español `datificate/gpt2-small-spanish`.
+
+```python
+import gradio as gr
+from transformers import pipeline
+
+generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
+
+def generar(prompt):
+    return generador(prompt, max_new_tokens=40)[0]["generated_text"]
+
+demo = gr.Interface(fn=generar, inputs="text", outputs="text")
+demo.launch()
+```
+
+### Paso 3 · Instalamos las librerías
+
+```bash
+pip install transformers torch gradio
+```
+
+### Paso 4 · Añadimos un parámetro: `temperature`
+
+Para que el usuario controle la creatividad, añadimos un `gr.Slider`. **Ojo:** `temperature` solo hace efecto si `do_sample=True`, así que lo activamos en la llamada.
+
+```python
+import gradio as gr
+from transformers import pipeline
+
+generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
+
+def generar(prompt, temperature):
+    return generador(prompt, max_new_tokens=40, do_sample=True, temperature=temperature)[0]["generated_text"]
+
+demo = gr.Interface(
+    fn=generar,
+    inputs=["text", gr.Slider(0.1, 1.5, value=0.8, step=0.1, label="temperature")],
+    outputs="text",
+)
+demo.launch()
+```
+
+### Paso 5 · Añadimos el resto de parámetros con `Blocks`
+
+Con `gr.Blocks` organizamos todos los controles: un `gr.Checkbox` (`do_sample`) y los `gr.Slider` (`top_k`, `top_p`, `num_return_sequences`). Cuando `do_sample=False` usamos *beam search* para poder pedir varias secuencias.
+
+```python
+import gradio as gr
+from transformers import pipeline
+
+generador = pipeline("text-generation", model="datificate/gpt2-small-spanish")
+
+def generar(prompt, do_sample, temperature, top_k, top_p, num_return_sequences):
+    n = int(num_return_sequences)
+    if do_sample:
+        resultados = generador(prompt, max_new_tokens=50, do_sample=True,
+                                temperature=temperature, top_k=int(top_k), top_p=top_p,
+                                num_return_sequences=n)
+    else:
+        # sin muestreo (greedy/beam): temperature/top_k/top_p no aplican
+        resultados = generador(prompt, max_new_tokens=50, do_sample=False,
+                                num_beams=n, num_return_sequences=n)
+    return "\n\n".join(str(i + 1) + ". " + t["generated_text"] for i, t in enumerate(resultados))
+
+with gr.Blocks() as demo:
+    gr.Markdown("## Generador de texto (GPT-2 español)")
+    prompt = gr.Textbox(label="Prompt", value="Había una vez", lines=2)
+    do_sample = gr.Checkbox(label="do_sample (muestreo)", value=True)
+    with gr.Row():
+        temperature = gr.Slider(0.1, 1.5, value=0.8, step=0.1, label="temperature")
+        top_k = gr.Slider(1, 100, value=50, step=1, label="top_k")
+    with gr.Row():
+        top_p = gr.Slider(0.0, 1.0, value=0.95, step=0.05, label="top_p")
+        num_return_sequences = gr.Slider(1, 5, value=1, step=1, label="num_return_sequences")
+    btn = gr.Button("Generar")
+    salida = gr.Textbox(label="Resultado", lines=8)
+    btn.click(generar, inputs=[prompt, do_sample, temperature, top_k, top_p, num_return_sequences], outputs=salida)
+
+demo.launch()
+```
 
 **Entregable:** el código y una **captura** de la demo con los controles visibles.
 
