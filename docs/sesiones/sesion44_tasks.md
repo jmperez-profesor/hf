@@ -240,9 +240,50 @@ generador("El futuro de la IA", temperature=1.2, do_sample=True, top_p=0.95, max
 
 > 💡 `temperature`, `top_k` y `top_p` solo actúan si `do_sample=True`. Sin él, el modelo hace *greedy* y los ignora.
 
-## 3 · Tasks de Visión
+## 3 · Gradio: envuelve tu modelo en una demo
 
-### 3.1 · Clasificación de imágenes
+Gradio convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
+
+```python
+import gradio as gr
+
+clasificador = pipeline("sentiment-analysis", model="pysentimiento/robertuito-sentiment-analysis")
+
+def analizar(texto):
+    r = clasificador(texto)[0]
+    return f"{r['label']} ({r['score']:.2f})"
+
+demo = gr.Interface(fn=analizar, inputs="text", outputs="text")
+demo.launch()
+```
+
+Con [`Blocks`](https://www.gradio.app/docs/gradio/blocks) controlas flujo y disposición (`Row`, `Column`, `Tab`, `Accordion`) y los eventos (`click`, `change`):
+
+```python
+with gr.Blocks() as demo:
+    gr.Markdown("## Detector de objetos")
+    with gr.Row():
+        entrada = gr.Image(type="pil", label="Imagen")
+        salida = gr.Image(label="Detección")
+    btn = gr.Button("Detectar")
+    btn.click(fn=detecta, inputs=entrada, outputs=salida)
+
+demo.launch()
+```
+
+> 💡 Sin publicar en un Space, puedes **compartir** tu demo temporalmente con `demo.launch(share=True)` (enlace público de 72 h) o, simplemente, probarla **en local** dentro del propio Colab.
+
+## Actividad 1 - Demo Gradio de generación de texto (NLP · 1p)
+
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio que genere texto con `datificate/gpt2-small-spanish` y permita **modificar los parámetros desde la interfaz**: `do_sample` (checkbox), `temperature` (slider), `top_k` (slider), `top_p` (slider) y `num_return_sequences` (slider).
+
+> 💡 **Pistas**: usa `gr.Blocks` con un `gr.Textbox` para el *prompt*, un `gr.Checkbox` para `do_sample`, varios `gr.Slider` para el resto y un botón "Generar". La función recibe esos valores y llama a `generador(...)` con ellos.
+
+**Entregable:** el código y una **captura** de la demo con los controles visibles.
+
+## 4 · Tasks de Visión
+
+### 4.1 · Clasificación de imágenes
 
 ```python
 clasificador = pipeline("image-classification")   # por defecto: ViT + ImageNet
@@ -256,7 +297,7 @@ print(clasificador("gato.jpg")[:3])
 | [`microsoft/resnet-50`](https://huggingface.co/microsoft/resnet-50) | ResNet-50 (CNN) | ImageNet | Red convolucional clásica |
 | [`facebook/deit-base-patch16-224`](https://huggingface.co/facebook/deit-base-patch16-224) | DeiT | ImageNet | ViT entrenado con menos datos |
 
-### 3.2 · Detección de objetos
+### 4.2 · Detección de objetos
 
 Identifica y **localiza** objetos devolviendo su etiqueta, confianza y **cuadro delimitador**:
 
@@ -290,7 +331,7 @@ imagen.show()
 
 > 📊 Métricas típicas: **AP** (*Average Precision*), **mAP** (promedio por clase) y **AP@IoU** (con umbral de solapamiento).
 
-### 3.3 · Segmentación de imágenes
+### 4.3 · Segmentación de imágenes
 
 Divide la imagen en **regiones**, devolviendo una **máscara** por segmento:
 
@@ -319,7 +360,7 @@ for seg in resultado:
     base.show()
 ```
 
-### 3.4 · Zero-shot con CLIP
+### 4.4 · Zero-shot con CLIP
 
 Clasifica imágenes en **categorías propias** sin entrenar (el espejo de la zero-shot de texto):
 
@@ -336,38 +377,13 @@ for r in resultado:
 
 > 💡 El *zero-shot learning* reconoce categorías **no vistas** durante el entrenamiento apoyándose en conocimiento auxiliar (descripciones, *embeddings*). Es una variante del *transfer learning*, igual en texto que en imagen.
 
-## 4 · Gradio: envuelve tu modelo en una demo
+## Actividad 2 - Demo Gradio de visión (1p)
 
-Gradio convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio de **una** tarea de visión: **detección** (DETR, dibujando los *bounding boxes*), **segmentación** (SegFormer) o **zero-shot** (CLIP).
 
-```python
-import gradio as gr
+> 💡 **Pistas**: para detección, dibuja los *boxes* con `PIL`; para CLIP, añade un `gr.Textbox` con las categorías separadas por comas.
 
-clasificador = pipeline("sentiment-analysis", model="pysentimiento/robertuito-sentiment-analysis")
-
-def analizar(texto):
-    r = clasificador(texto)[0]
-    return f"{r['label']} ({r['score']:.2f})"
-
-demo = gr.Interface(fn=analizar, inputs="text", outputs="text")
-demo.launch()
-```
-
-Con [`Blocks`](https://www.gradio.app/docs/gradio/blocks) controlas flujo y disposición (`Row`, `Column`, `Tab`, `Accordion`) y los eventos (`click`, `change`):
-
-```python
-with gr.Blocks() as demo:
-    gr.Markdown("## Detector de objetos")
-    with gr.Row():
-        entrada = gr.Image(type="pil", label="Imagen")
-        salida = gr.Image(label="Detección")
-    btn = gr.Button("Detectar")
-    btn.click(fn=detecta, inputs=entrada, outputs=salida)
-
-demo.launch()
-```
-
-> 💡 Sin publicar en un Space, puedes **compartir** tu demo temporalmente con `demo.launch(share=True)` (enlace público de 72 h) o, simplemente, probarla **en local** dentro del propio Colab.
+**Entregable:** el código y una **captura** de la demo funcionando.
 
 ## Práctica (notebook)
 
@@ -377,29 +393,9 @@ demo.launch()
 4. **Visión**: clasifica, detecta (con *boxes*), segmenta y clasifica zero-shot con CLIP.
 5. **Gradio**: envuelve una de las tareas en una demo (`Interface` y luego `Blocks`).
 
-## Reto · Demos Gradio: NLP y Visión (2p en total)
-
-El reto se divide en **dos demos**: una de **NLP** y otra de **visión**, **1 punto cada una**.
-
-### Reto 2A · Demo Gradio de generación de texto (NLP · 1p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio que genere texto con `datificate/gpt2-small-spanish` y permita **modificar los parámetros desde la interfaz**: `do_sample` (checkbox), `temperature` (slider), `top_k` (slider), `top_p` (slider) y `num_return_sequences` (slider).
-
-> 💡 **Pistas**: usa `gr.Blocks` con un `gr.Textbox` para el *prompt*, un `gr.Checkbox` para `do_sample`, varios `gr.Slider` para el resto y un botón "Generar". La función recibe esos valores y llama a `generador(...)` con ellos.
-
-**Entregable:** el código y una **captura** de la demo con los controles visibles.
-
-### Reto 2B · Demo Gradio de visión (1p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio de **una** tarea de visión: **detección** (DETR, dibujando los *bounding boxes*), **segmentación** (SegFormer) o **zero-shot** (CLIP).
-
-> 💡 **Pistas**: para detección, dibuja los *boxes* con `PIL`; para CLIP, añade un `gr.Textbox` con las categorías separadas por comas.
-
-**Entregable:** el código y una **captura** de la demo funcionando.
-
 ## Ejercicios para casa (2p en total)
 
-La sesión suma **4 puntos**: los dos retos (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
+La sesión suma **4 puntos**: las dos actividades (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
 
 ### Ejercicio 1 · Detector de emociones (0,5p)
 
