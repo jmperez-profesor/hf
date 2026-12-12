@@ -358,14 +358,19 @@ demo = gr.Interface(
 )
 demo.launch()
 ```
+![Paso 3 del ejercicio1 en Gradio](../assets/images/44/07-hf-tasks-nlp-actividad1-paso3.png)
 
+### Paso 4 · Añadimos el resto de parámetros con `Blocks`
 
+Con [`gr.Blocks`](https://aitor-medrano.github.io/iabd/hf/gradio.html#la-clase-blocks) organizamos todos los controles: un `gr.Checkbox` (`do_sample`) y los `gr.Slider` (`top_k`, `top_p`, `num_return_sequences`). Cuando `do_sample=False` usamos *beam search* para poder pedir varias secuencias.
 
-### Paso 5 · Añadimos el resto de parámetros con `Blocks`
+La clase [`Blocks`](https://www.gradio.app/docs/gradio/blocks) es la API de bajo nivel de *Gradio* que nos permite controlar el flujo de datos, la disposición y agrupación de los componentes y los eventos que disparan la ejecución de las funciones de las aplicaciones *Gradio*, como si fueran bloques.
 
-Con `gr.Blocks` organizamos todos los controles: un `gr.Checkbox` (`do_sample`) y los `gr.Slider` (`top_k`, `top_p`, `num_return_sequences`). Cuando `do_sample=False` usamos *beam search* para poder pedir varias secuencias.
+El uso básico de `Blocks` es el siguiente: tras crear un objeto `Blocks`, lo usaremos como contexto (mediante la sentencia [`with`](https://realpython.com/python-with-statement/) y definiremos los diseños, componentes o eventos dentro del contexto `Blocks`. Finalmente, llamaremos al método `launch()` para lanzar el gradio.
 
-```python
+Más información: [https://aitor-medrano.github.io/iabd/hf/gradio.html#la-clase-blocks](https://aitor-medrano.github.io/iabd/hf/gradio.html#la-clase-blocks)
+
+```python title="actividad1.py"
 import gradio as gr
 from transformers import pipeline
 
@@ -399,6 +404,7 @@ with gr.Blocks() as demo:
 
 demo.launch()
 ```
+![Solución del ejercicio1 en Gradio](../assets/images/44/04-hf-tasks-nlp-actividad1-final.png)
 
 **Entregable:** el código y una **captura** de la demo con los controles visibles.
 
@@ -406,7 +412,7 @@ demo.launch()
 
 ### 4.1 · Clasificación de imágenes
 
-```python
+```python title="clasificador"
 clasificador = pipeline("image-classification")   # por defecto: ViT + ImageNet
 print(clasificador("gato.jpg")[:3])
 # [{'label': 'tabby, tabby cat', 'score': 0.97...}, ...]
