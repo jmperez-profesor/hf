@@ -30,6 +30,22 @@ duracion: 120 min
 
 [Abrir en Colab](https://colab.research.google.com/github/jmperez-profesor/hf/blob/main/docs/sesiones/sesion44_tasks.ipynb){ .md-button } · [ver en el sitio](sesion44_tasks.ipynb)
 
+## Casos de uso reales
+
+Los *tasks* de Hugging Face no son teoría: están detrás de aplicaciones que usamos a diario. Ejemplos reales de cada tarea que veremos:
+
+| Task | Caso de uso real |
+|---|---|
+| 📝 `sentiment-analysis` | Monitorizar la percepción de una marca en redes sociales (X, reseñas) y detectar crisis de reputación |
+| 📝 `zero-shot-classification` | Clasificar tickets de soporte o emails por tema **sin** dataset etiquetado |
+| 📝 `text-generation` | Asistentes de escritura, chatbots, borradores de email y posts |
+| 🖼️ `image-classification` | Diagnóstico médico (radiografías), control de calidad en fábrica, moderación de contenido |
+| 🖼️ `object-detection` | Conducción autónoma (peatones, señales), conteo de inventario, videovigilancia |
+| 🖼️ `image-segmentation` | Segmentar tumores en resonancias, quitar el fondo de una foto, mapas para vehículos autónomos |
+| 🖼️ `zero-shot-image-classification` | Clasificar productos de una tienda o moderar imágenes con **categorías propias**, sin entrenar |
+
+> 🎙️ **Nuestro propio caso real — el proyecto LARA:** transcribir audios a texto con Whisper (tarea `automatic-speech-recognition`). Es el mismo patrón (entrada → modelo → resultado), pero con audio en vez de texto o imagen. Esa tarea la trabajáis en el proyecto LARA.
+
 ## 1 · ¿Qué es un *task*?
 
 Un ***task*** (tarea) en Hugging Face define el tipo de problema que un modelo está diseñado para resolver. La página [Tasks](https://huggingface.co/tasks) agrupa todos los modelos del Hub por su utilidad, lo que facilita buscar, probar y reutilizar modelos.
