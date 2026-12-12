@@ -242,7 +242,7 @@ generador("El futuro de la IA", temperature=1.2, do_sample=True, top_p=0.95, max
 
 ## 3 · Gradio: envuelve tu modelo en una demo
 
-Gradio convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
+**Gradio** convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
 
 ```python
 import gradio as gr
@@ -273,11 +273,20 @@ demo.launch()
 
 > 💡 Sin publicar en un Space, puedes **compartir** tu demo temporalmente con `demo.launch(share=True)` (enlace público de 72 h) o, simplemente, probarla **en local** dentro del propio Colab.
 
+Más información: [Apuntes de Aitor Medrano sobre Gradio](https://aitor-medrano.github.io/iabd/hf/gradio.html)
+
 ## Actividad 1 - Demo Gradio de generación de texto (NLP · 1p)
 
 > 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea una demo Gradio que genere texto con `datificate/gpt2-small-spanish` y permita **modificar los parámetros desde la interfaz**: `do_sample` (checkbox), `temperature` (slider), `top_k` (slider), `top_p` (slider) y `num_return_sequences` (slider).
 
+![Solución del ejercicio1 en Gradio](../assets/images/44/04-hf-tasks-nlp-actividad1-final.png)
+
 Vamos a construirla **paso a paso** en clase.
+
+**Instalamos las librerías**:
+```bash
+pip install transformers torch gradio
+```
 
 ### Paso 1 · Hola Gradio
 
@@ -292,6 +301,8 @@ def generar(prompt):
 demo = gr.Interface(fn=generar, inputs="text", outputs="text")
 demo.launch()
 ```
+
+![Paso 1 del ejercicio1 en Gradio](../assets/images/44/05-hf-tasks-nlp-actividad1-paso1.png)
 
 ### Paso 2 · Añadimos el modelo
 
@@ -309,16 +320,11 @@ def generar(prompt):
 demo = gr.Interface(fn=generar, inputs="text", outputs="text")
 demo.launch()
 ```
+![Paso 2 del ejercicio1 en Gradio](../assets/images/44/06-hf-tasks-nlp-actividad1-paso2.png)
 
-### Paso 3 · Instalamos las librerías
+### Paso 3 · Añadimos un parámetro: `temperature`
 
-```bash
-pip install transformers torch gradio
-```
-
-### Paso 4 · Añadimos un parámetro: `temperature`
-
-Para que el usuario controle la creatividad, añadimos un `gr.Slider`. **Ojo:** `temperature` solo hace efecto si `do_sample=True`, así que lo activamos en la llamada.
+Para que el usuario controle la creatividad, añadimos un [`gr.Slider`](https://aitor-medrano.github.io/iabd/hf/gradio.html#slider). **Ojo:** `temperature` solo hace efecto si `do_sample=True`, así que lo activamos en la llamada.
 
 ```python
 import gradio as gr
@@ -331,11 +337,13 @@ def generar(prompt, temperature):
 
 demo = gr.Interface(
     fn=generar,
-    inputs=["text", gr.Slider(0.1, 1.5, value=0.8, step=0.1, label="temperature")],
+    inputs=["text", gr.Slider(0.1, 1.5, value=0.8, step=0.1, label="Temperatura (temperature)")],
     outputs="text",
 )
 demo.launch()
 ```
+
+
 
 ### Paso 5 · Añadimos el resto de parámetros con `Blocks`
 
