@@ -576,7 +576,7 @@ El resultado impreso se vería así:
   'box': {'xmin': 516, 'ymin': 177, 'xmax': 628, 'ymax': 318}}]
 ```
 
-Identifica y **localiza** objetos devolviendo su etiqueta, confianza y **cuadro delimitador**:
+**Identifica** y **localiza** objetos devolviendo su **etiqueta**, **confianza** y un **cuadro delimitador**:
 
 ```python title="actividad2.py"
 detector = pipeline("object-detection", model="facebook/detr-resnet-50")
@@ -817,7 +817,7 @@ La figura siguiente muestra las máscaras detectadas para *person* (persona) y *
 La parte blanca de la máscara representa la parte de la imagen que contiene el segmento de interés. Podemos aplicar la máscara sobre la imagen original mediante el siguiente fragmento de código: 
 
 ```python {hl_lines="8 10" linenums="1"} 
-image = Image.open(requests.get(url, stream=True).raw) 
+image = Image.open("photo-1487553333251-6c8e26d3dc2c.avif") 
   
 for result in results: 
     base_image = image.copy() 
@@ -878,8 +878,7 @@ Pasos:
 
 Realiza algunas pruebas con imágenes diferentes y adjunta en este documento los resultados. 
 
-Entrega el fichero py y las imágenes que hayas utilizado. 
-
+Entrega el fichero py y algunas capturas de la aplicación funcionando. 
 
 ### 4.4 · Modelo de clasificación de imágenes sin entrenamiento previo (Zero-shot Image Classification)
 
@@ -901,24 +900,27 @@ En el aprendizaje supervisado clásico (y en few-shot/one-shot) el modelo ve eje
 - **Few-shot** / **one-shot**: el modelo recibe unos pocos ejemplos etiquetados (p. ej. 1, 5 o 10) de las nuevas clases para adaptarse.​
 - **Zero-shot**: no hay ejemplos etiquetados de las nuevas clases; solo información auxiliar.​
 
-En muchos escenarios reales, el modelo debe clasificar datos que pueden pertenecer tanto a clases ya vistas como a clases nuevas: esto se llama aprendizaje generalizado zero-shot (GZSL). En GZSL hay un problema adicional: el modelo tiende a sesgarse hacia las clases vistas, así que se necesitan técnicas específicas para reducir ese sesgo.​
+En muchos escenarios reales, el modelo debe clasificar datos que pueden pertenecer tanto a clases ya vistas como a clases nuevas: **esto se llama aprendizaje generalizado zero-shot (GZSL)**. En **GZSL** hay un problema adicional: el modelo tiende a sesgarse hacia las clases vistas, así que se necesitan técnicas específicas para reducir ese sesgo.​
 
 #### Papel de la información auxiliar y las incrustaciones (embeddings)
 
-Como no hay ejemplos etiquetados de las clases nuevas, los métodos ZSL suelen usar información auxiliar como:​
+Como no hay ejemplos etiquetados de las clases nuevas, los métodos **ZSL** suelen usar información auxiliar como:​
 
 - **Descripciones de texto de las clases** (por ejemplo, “oso polar: parecido a un oso pardo pero con pelaje blanco”).​
 - **Atributos semánticos** (color, forma, “insecto volador amarillo a rayas”, etc.).​
 - **Embeddings vectoriales (representaciones numéricas) de palabras, imágenes u otras modalidades**.​
 
-Una estrategia común es representar tanto las muestras como las clases como vectores en un espacio de incrustación conjunta y luego clasificar midiendo la similitud (coseno, distancia euclídea, etc.) entre la muestra y cada clase. Si la incrustación de una muestra está más cerca de la incrustación de la clase **“abeja”** que de otras, se clasifica como **“abeja”**, aunque nunca se hayan visto ejemplos etiquetados de abejas.​ 
+Una estrategia común es **representar tanto las muestras como las clases como vectores en un espacio de incrustación conjunta y luego clasificar midiendo la similitud (coseno, distancia euclídea, etc.) entre la muestra y cada clase**. Si la incrustación de una muestra está más cerca de la incrustación de la clase **“abeja”** que de otras, se clasifica como **“abeja”**, aunque nunca se hayan visto ejemplos etiquetados de abejas.​ 
 
 La palabra **rey** está más cerca de **reina** que la de **manzana**. Pero también debemos pensar que mantequilla y tostada suelen estar "cerca" semánticamente ya que aparecen juntas en muchos textos.
 
-#### Relación con modelos preentrenados y aprendizaje por transferencia
-ZSL suele apoyarse en aprendizaje por transferencia: se reutilizan modelos ya entrenados (por ejemplo, **BERT** para texto, **ResNet** o **ViT** para imágenes) para obtener buenas representaciones sin empezar desde cero. Estos modelos preentrenados generan *embeddings* útiles que luego se pueden combinar con información auxiliar para hacer clasificación zero-shot.​
+![](../assets/images/44/18-hf-zsl-abeja-manzana.jpg)
 
-Los grandes modelos de lenguaje (LLM) son especialmente interesantes para ZSL porque, al estar entrenados en enormes *corpus* de texto, capturan el significado de las palabras y las etiquetas, y pueden razonar sobre clases que no han visto etiquetadas explícitamente.​
+#### Relación con modelos preentrenados y aprendizaje por transferencia
+
+**ZSL** suele apoyarse en aprendizaje por transferencia: se reutilizan modelos ya entrenados (por ejemplo, **BERT** para texto, **ResNet** o **ViT** para imágenes) para obtener buenas representaciones sin empezar desde cero. Estos modelos preentrenados generan *embeddings* útiles que luego se pueden combinar con información auxiliar para hacer clasificación zero-shot.​
+
+Los **grandes modelos de lenguaje (LLM)** son especialmente interesantes para ZSL porque, al estar entrenados en enormes *corpus* de texto, capturan el significado de las palabras y las etiquetas, y pueden razonar sobre clases que no han visto etiquetadas explícitamente.​
 
 #### Variantes y métodos generativos
 Además de los métodos basados en incrustaciones, existen enfoques generativos que usan modelos como **VAE**, **GAN** o modelos de IA generativa para sintetizar ejemplos de las clases no vistas a partir de sus descripciones. Una vez generados y etiquetados esos ejemplos sintéticos, el problema se convierte en un aprendizaje supervisado clásico.​
@@ -932,85 +934,72 @@ En resumen, **el aprendizaje zero-shot permite que un modelo generalice a catego
 Volviendo a la visión por computador, la clasificación de imágenes sin entrenamiento previo funciona transfiriendo el conocimiento aprendido durante el entrenamiento de un modelo para clasificar clases nuevas que no estaban presentes en los datos de entrenamiento. Por lo tanto, se trata de una variante del aprendizaje por transferencia. Por ejemplo, **un modelo entrenado para diferenciar coches de aviones puede utilizarse para clasificar imágenes de barcos**.
 
 #### Aprendizaje con pocos ejemplos
-El aprendizaje con pocos ejemplos es un método en el que los sistemas aprenden a reconocer nuevos objetos utilizando solo un pequeño número de ejemplos. Por ejemplo, si le mostramos a un modelo algunas imágenes de un pingüino, un pelícano y un frailecillo (este pequeño grupo se llama el "conjunto de soporte"), aprende cómo son estos pájaros. 
+El aprendizaje con pocos ejemplos es un método en el que los sistemas aprenden a reconocer nuevos objetos utilizando solo un pequeño número de ejemplos. Por ejemplo, si le mostramos a un modelo algunas imágenes de un **pingüino**, un **pelícano** y un **frailecillo** (este pequeño grupo se llama el "conjunto de soporte"), aprende cómo son estos pájaros. 
 
-Más tarde, si le mostramos al modelo una nueva imagen, como un pingüino, compara esta nueva imagen con las de su conjunto de soporte y elige la coincidencia más cercana. Cuando es difícil reunir una gran cantidad de datos, este método es beneficioso porque el sistema aún puede aprender y adaptarse con solo unos pocos ejemplos.
+Más tarde, si le mostramos al modelo **una nueva imagen**, como un pingüino, compara esta nueva imagen con las de su conjunto de soporte y elige la coincidencia más cercana. Cuando es difícil reunir una gran cantidad de datos, este método es beneficioso porque el sistema aún puede aprender y adaptarse con solo unos pocos ejemplos.
 
 ![](../assets/images/44/aprendizaje_con_pocos_ejemplos.png)
 
 #### Aprendizaje Zero-shot
 Tal y como hemos comentado, el **aprendizaje zero-shot** es una forma de que las máquinas reconozcan cosas que nunca han visto antes sin necesidad de ejemplos de ellas. Utiliza información semántica, como descripciones, para ayudar a establecer conexiones.
 
-Por ejemplo, si una máquina ha aprendido sobre animales como gatos, leones y caballos comprendiendo características como "pequeño y esponjoso", "gran felino salvaje" o "cara larga", puede utilizar este conocimiento para identificar un nuevo animal, como un tigre. Incluso si nunca ha visto un tigre antes, puede utilizar una descripción como "un animal parecido a un león con rayas oscuras" para identificarlo correctamente. Esto facilita que las máquinas aprendan y se adapten sin necesidad de muchos ejemplos.
+Por ejemplo, **si una máquina ha aprendido sobre animales como gatos, leones y caballos comprendiendo características como "pequeño y esponjoso", "gran felino salvaje" o "cara larga", puede utilizar este conocimiento para identificar un nuevo animal, como un tigre. Incluso si nunca ha visto un tigre antes, puede utilizar una descripción como "un animal parecido a un león con rayas oscuras" para identificarlo correctamente. Esto facilita que las máquinas aprendan y se adapten sin necesidad de muchos ejemplos**.
 
 ![](../assets/images/44/aprendizaje_zero_shot.png)
-
-#### Aprendizaje por transferencia (Transfer learning)
-El **aprendizaje por transferencia** es un paradigma de aprendizaje en el que un modelo utiliza lo que ha aprendido de una tarea para ayudar a resolver una tarea nueva similar. Esta técnica es especialmente útil cuando se trata de tareas de visión artificial como la detección de objetos, la clasificación de imágenes y el reconocimiento de patrones. 
-
-Por ejemplo, en visión artificial, un modelo preentrenado puede reconocer objetos generales, como animales, y luego ajustarse mediante el aprendizaje por transferencia para identificar objetos específicos, como diferentes razas de perros. Al reutilizar el conocimiento de tareas anteriores, el aprendizaje por transferencia facilita el entrenamiento de **modelos de visión artificial** en conjuntos de datos más pequeños, lo que ahorra tiempo y esfuerzo.
-
-![](../assets/images/44/aprendizaje_por_transferencia.png)
 
 #### Aplicaciones en el mundo real de varios paradigmas de aprendizaje
 
 #### Diagnóstico de enfermedades raras con aprendizaje de pocos ejemplos
-El aprendizaje con pocos ejemplos ha cambiado las reglas del juego para el sector de la salud, especialmente en imágenes médicas. Puede ayudar a los médicos a diagnosticar enfermedades raras utilizando solo unos pocos ejemplos o incluso descripciones, sin necesidad de grandes cantidades de datos. Esto es especialmente útil cuando los datos son limitados, lo que suele ser el caso porque la recopilación de grandes conjuntos de datos para afecciones raras puede ser un desafío.
+El aprendizaje con pocos ejemplos ha cambiado las reglas del juego para el sector de la salud, especialmente en imágenes médicas. **Puede ayudar a los médicos a diagnosticar enfermedades raras utilizando solo unos pocos ejemplos o incluso descripciones, sin necesidad de grandes cantidades de datos**. Esto es especialmente útil cuando los **datos son limitados**, lo que suele ser el caso porque la recopilación de grandes conjuntos de datos para afecciones raras puede ser un desafío.
 
-Por ejemplo, [SHEPHERD](https://www.medrxiv.org/content/10.1101/2022.12.07.22283238v3.full) utiliza el aprendizaje con pocos ejemplos y grafos de conocimiento biomédico para diagnosticar trastornos genéticos raros. Mapea la información del paciente, como los síntomas y los resultados de las pruebas, en una red de genes y enfermedades conocidos. Esto ayuda a identificar la causa genética probable y a encontrar casos similares, incluso cuando los datos son limitados. 
+Por ejemplo, [SHEPHERD](https://www.medrxiv.org/content/10.1101/2022.12.07.22283238v3.full) utiliza el **aprendizaje con pocos ejemplos y grafos de conocimiento biomédico para diagnosticar trastornos genéticos raros**. Mapea la información del paciente, como los **síntomas y los resultados de las pruebas**, en una **red de genes y enfermedades conocidas**. Esto ayuda a identificar la causa genética probable y a encontrar casos similares, incluso cuando los datos son muy limitados. 
 
 ![](../assets/images/44/zsl_modelo_shepherd.png)
 
 #### Mejora de la detección de enfermedades de plantas con aprendizaje zero-shot
-En agricultura, la identificación rápida de enfermedades en las plantas es esencial porque los retrasos en la detección pueden provocar daños generalizados en los cultivos, la reducción de los rendimientos y pérdidas financieras significativas. Los métodos tradicionales a menudo se basan en grandes conjuntos de datos y conocimientos especializados, que no siempre son accesibles, especialmente en áreas remotas o con recursos limitados. Aquí es donde entran en juego los avances en IA, como el aprendizaje zero-shot.
 
-Supongamos que un agricultor cultiva tomates y patatas y observa síntomas como hojas amarillentas o manchas marrones. El aprendizaje cero puede ayudar a identificar enfermedades como el *tizón tardío* sin necesidad de grandes conjuntos de datos. Utilizando descripciones de los síntomas, el modelo puede clasificar enfermedades que no ha visto antes. **Este método es rápido, escalable y permite a los agricultores detectar diversos problemas de las plantas. Les ayuda a controlar la salud de los cultivos de forma más eficaz, tomar medidas a tiempo y reducir las pérdidas**.
+En agricultura, la identificación rápida de enfermedades en las plantas es esencial porque los **retrasos en la detección pueden provocar daños generalizados en los cultivos, la reducción de los rendimientos y pérdidas financieras significativas**. Los métodos tradicionales a menudo se basan en grandes conjuntos de datos y conocimientos especializados, que no siempre son accesibles, especialmente en áreas remotas o con recursos limitados. Aquí es donde entran en juego los avances en IA, como el aprendizaje zero-shot.
+
+Supongamos que un agricultor cultiva **tomates y patatas** y observa síntomas como **hojas amarillentas o manchas marrones**. El aprendizaje zero-shot puede ayudar a identificar enfermedades como el *tizón tardío* sin necesidad de grandes conjuntos de datos. Utilizando descripciones de los síntomas, el modelo puede **clasificar enfermedades que no ha visto antes**. Este método es **rápido, escalable y permite a los agricultores detectar diversos problemas de las plantas**. Les ayuda a **controlar la salud de los cultivos de forma más eficaz, tomar medidas a tiempo y reducir las pérdidas**.
 
 ![](../assets/images/44/zsl_tomato_potato.png)
 
 #### Vehículos autónomos y aprendizaje por transferencia
+
 Los vehículos autónomos a menudo necesitan adaptarse a diferentes entornos para navegar de forma segura. El aprendizaje por transferencia les ayuda a utilizar el conocimiento previo para adaptarse rápidamente a nuevas condiciones sin comenzar su entrenamiento desde cero. Combinadas con la visión artificial, que ayuda a los vehículos a interpretar la información visual, estas tecnologías permiten una navegación más fluida en diferentes terrenos y condiciones climáticas, lo que hace que la conducción autónoma sea más eficiente y fiable.
 
-Un buen ejemplo de ello es un [sistema de gestión de aparcamientos](https://docs.ultralytics.com/es/guides/parking-management/#what-is-parking-management-system) que utiliza [YOLO11 Ultralytics](https://ultralytics.com/) para controlar las plazas de aparcamiento. YOLO11, un modelo de detección de objetos preentrenado, puede ajustarse mediante aprendizaje por transferencia para identificar plazas de aparcamiento vacías y ocupadas en tiempo real. Al entrenar el modelo en un conjunto de datos más pequeño de imágenes de aparcamientos, aprende a detectar con precisión plazas abiertas, plazas llenas e incluso zonas reservadas.
+Un buen ejemplo de ello es un [sistema de gestión de aparcamientos](https://docs.ultralytics.com/es/guides/parking-management/#what-is-parking-management-system) que utiliza [YOLO11 Ultralytics](https://ultralytics.com/) para controlar las plazas de aparcamiento. **YOLO11**, un **modelo de detección de objetos preentrenado**, puede ajustarse mediante **aprendizaje por transferencia** para **identificar plazas de aparcamiento vacías y ocupadas en tiempo real**. Al **entrenar el modelo en un conjunto de datos más pequeño de imágenes de aparcamientos**, aprende a **detectar con precisión plazas abiertas, plazas llenas e incluso zonas reservadas**.
 
 ![](../assets/images/44/zsl_parking_with_yolo.png)
 ‍
-Integrado con otras tecnologías, este sistema puede guiar a los conductores hasta la plaza disponible más cercana, ayudando a reducir el tiempo de búsqueda y la congestión del tráfico. El aprendizaje por transferencia lo hace posible basándose en las capacidades de detección de objetos existentes de YOLO11, lo que le permite adaptarse a las necesidades específicas de la gestión de aparcamientos sin empezar de cero. Este enfoque ahorra tiempo y recursos al tiempo que crea una solución altamente eficiente y escalable que mejora las operaciones de aparcamiento y mejora la experiencia general del usuario.
-
-Los datos en este paradigma de aprendizaje consisten en:
+Integrado con otras tecnologías, este sistema puede guiar a los conductores hasta la plaza disponible más cercana, ayudando a reducir el tiempo de búsqueda y la congestión del tráfico. Los datos en este paradigma de aprendizaje consisten en:
 
 - **Datos vistos**: imágenes y sus etiquetas correspondientes.
 - **Datos no vistos**: solo etiquetas y sin imágenes.
 - **Información auxiliar**: información adicional proporcionada al modelo durante el entrenamiento que conecta los datos vistos y no vistos. Esto puede ser en forma de descripción textual o incrustaciones de palabras.
 
-Tradicionalmente, la clasificación de imágenes ha requierdo entrenar un modelo con un conjunto específico de imágenes etiquetadas, y este modelo aprende a «asignar» ciertas características de las imágenes a las etiquetas. Cuando es necesario utilizar dicho modelo para una tarea de clasificación que introduce un nuevo conjunto de etiquetas, es necesario realizar un fine-tunning (ajuste fino) para «recalibrar» el modelo.
-
-Por el contrario, los modelos de clasificación de imágenes de vocabulario abierto o sin entrenamiento previo suelen ser modelos multimodales que se han entrenado con un gran conjunto de datos de imágenes y descripciones asociadas. Estos modelos aprenden representaciones alineadas de visión y lenguaje que pueden utilizarse para muchas tareas posteriores, incluida la clasificación de imágenes sin entrenamiento previo.
-
-Se trata de un enfoque más flexible de la clasificación de imágenes que permite a los modelos generalizar a categorías nuevas y desconocidas sin necesidad de datos de entrenamiento adicionales y permite a los usuarios consultar imágenes con descripciones de texto de formato libre de sus objetos de destino.
-
-Hugging Face proporciona herramientas y procesos para implementar la clasificación de imágenes sin entrenamiento previo utilizando modelos multimodales preentrenados como **CLIP** (Contrastive Language–Image Pre-training), que se entrenan con grandes conjuntos de datos de imágenes emparejadas con descripciones en lenguaje natural. Estos modelos aprenden a comprender la relación entre el contenido visual y el lenguaje, lo que los hace muy eficaces para tareas sin entrenamiento previo. **Por ejemplo, un modelo entrenado en categorías de objetos comunes puede clasificar una imagen de un barco comparando sus características visuales con la incrustación semántica de la palabra «barco»**.
+**Hugging Face** proporciona herramientas y procesos para implementar la clasificación de imágenes sin entrenamiento previo utilizando modelos multimodales preentrenados como **CLIP** (*Contrastive Language–Image Pre-training*), que se entrenan con grandes conjuntos de datos de imágenes emparejadas con descripciones en lenguaje natural. Estos modelos aprenden a comprender la relación entre el contenido visual y el lenguaje, lo que los hace muy eficaces para tareas sin entrenamiento previo. **Por ejemplo, un modelo entrenado en categorías de objetos comunes puede clasificar una imagen de un barco comparando sus características visuales con la incrustación semántica de la palabra «barco»**.
 
 ### Cómo usar la tarea en Python
 
-Hugging Face proporciona la tarea mediante `pipeline`. Para poder ejecuarlo necesitamos instalar previamente las librerías `transformers`, `torch` y `PIL` (CLIPImageProcessor require la librería PIL):
+Hugging Face proporciona la tarea mediante `pipeline`. Para poder ejecutarlo necesitamos instalar previamente las librerías `transformers`, `torch` y `pillow` (el `CLIPImageProcessor` requiere la librería `pillow`, que en Python se importa como `PIL`):
 
 ```bash
 pip install transformers torch pillow
 ```
-A continuación probamos un ejemplo sencillo en el que pasamos una imagen al pipeline y mostramos el resulado por la consola.
+A continuación probamos un ejemplo sencillo en el que pasamos una imagen al pipeline y mostramos el resultado por la consola.
 
 ![](../assets/images/44/jevgeni.jpg)
 
-> La imagen la podéis descargar desde esta url [https://unsplash.com/photos/g8oS8-82DxI/download?ixid=MnwxMjA3fDB8MXx0b3BpY3x8SnBnNktpZGwtSGt8fHx8fDJ8fDE2NzgxMDYwODc&force=true&w=640](https://unsplash.com/photos/g8oS8-82DxI/download?ixid=MnwxMjA3fDB8MXx0b3BpY3x8SnBnNktpZGwtSGt8fHx8fDJ8fDE2NzgxMDYwODc&force=true&w=640)
+> La imagen la podéis descargar desde [Unsplash](https://unsplash.com/photos/g8oS8-82DxI/download?ixid=MnwxMjA3fDB8MXx0b3BpY3x8SnBnNktpZGwtSGt8fHx8fDJ8fDE2NzgxMDYwODc&force=true&w=640) y guardarla como `jevgeni.jpg`.
 
 ```python
 from transformers import pipeline
 
 classifier = pipeline("zero-shot-image-classification", model="openai/clip-vit-base-patch32")
 
-image_path = "jevgeni-fil-g8oS8-82DxI-unsplash.jpg"
-candidate_labels = ["fox", "bear", "seagull", "owl"] #["zorro", "oso", "gaviota", "búho"]
+image_path = "jevgeni.jpg"
+candidate_labels = ["fox", "bear", "seagull", "owl"]  # zorro, oso, gaviota, búho
 
 results = classifier(image_path, candidate_labels)
 print(results)
@@ -1025,7 +1014,10 @@ Predicciones:
 ]
 ```
 
+> 💡 **Etiquetas en inglés:** CLIP se entrenó con texto en inglés, así que funciona mejor con etiquetas en ese idioma (por eso usamos `fox`, `owl`… en vez de `zorro`, `búho`…).
+
 > 💡 En **transformers v5** la pipeline usa el *backend* rápido (torchvision) por defecto, así que no hace falta configurar nada. Antes (en v4) aparecía un aviso de "slow image processor" y había que forzar `use_fast=True`; ese parámetro está **deprecado** en v5 (ahora sería `backend="torchvision"`).
+
 ### Actividad 4 · Clasificación Zero-Shot con CLIP usando Gradio (1 punto)
 
 Crea una interfaz interactiva con Gradio que permita subir una imagen, introducir etiquetas personalizadas y mostrar las probabilidades para cada etiqueta.
