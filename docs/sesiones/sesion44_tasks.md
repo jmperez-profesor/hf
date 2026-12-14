@@ -206,7 +206,6 @@ Notes:
 - UNEXPECTED:   can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 Había una vez más a la banda, el grupo se disolvió, se lanzó la marca "Alien" y en el año 2000 el grupo se disolvió. La canción "Light It Up" fue elegida como lado
 '''
-
 ```
 
 ??? note "¿Qué es el *load report* y qué significa `UNEXPECTED`?"
@@ -254,7 +253,7 @@ generador("El futuro de la IA", temperature=1.2, do_sample=True, top_p=0.95, max
 
 > 💡 `temperature`, `top_k` y `top_p` solo actúan si `do_sample=True`. Sin él, el modelo hace *greedy* y los ignora.
 
-## 3 · Gradio: envuelve tu modelo en una demo
+## 3 · Gradio: envolver en el modelo en una aplicación web
 
 **Gradio** convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
 
