@@ -67,7 +67,6 @@ Los *tasks* de Hugging Face no son teoría: están detrás de aplicaciones que u
 
 > 🎙️ **Nuestro propio caso real — el proyecto LARA:** transcribir audios a texto con Whisper (tarea `automatic-speech-recognition`). Es el mismo patrón (entrada → modelo → resultado), pero con audio en vez de texto o imagen. Esa tarea la trabajáis en el proyecto LARA.
 
-
 ## 2 · Tasks de NLP
 
 > ⚙️ **Antes de empezar:** esta sesión usa **transformers v5**. Si al importar te salta un `ImportError` de `huggingface-hub` (conflicto de versiones entre transformers v4 y `huggingface-hub` 2.x), actualiza transformers:
