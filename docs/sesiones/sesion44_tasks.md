@@ -1037,45 +1037,6 @@ Crea una interfaz interactiva con Gradio que permita subir una imagen, introduci
 - Implementar la interfaz con Gradio.
 - Mostrar las etiquetas ordenadas por puntuación (score).
 
-<!-- 
-## Ejercicios para casa (2p en total)
-
-La sesión suma **4 puntos**: las dos actividades (**2 p**) más estos **4 ejercicios de 0,5 p cada uno** (4 × 0,5 = **2 p**). Se hacen en casa y se entregan en el mismo PDF.
-
-### Ejercicio 1 · Detector de emociones (0,5p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Analiza el sentimiento de **10 frases en español** (tweets o reseñas) con `pysentimiento/robertuito-sentiment-analysis` y compáralo con el modelo genérico en inglés.
-
-> 💡 **Pistas**: usa `return_all_scores=True` para ver todas las probabilidades y compara qué modelo acierta en español.
-
-**Entregable:** captura con las 10 frases y el resultado de ambos modelos + un comentario sobre cuál funciona mejor.
-
-### Ejercicio 2 · Clasificador de noticias zero-shot (0,5p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Clasifica **5 noticias** (o titulares) en categorías propias con `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`.
-
-> 💡 **Pistas**: define 4-5 categorías y muestra, para cada noticia, la etiqueta predicha y su confianza.
-
-**Entregable:** captura con las 5 noticias y su categoría + confianza.
-
-### Ejercicio 3 · Asistente de escritura creativa (0,5p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Genera texto con `datificate/gpt2-small-spanish` a partir de un *prompt*, probando **al menos dos** valores de `temperature`.
-
-> 💡 **Pistas**: compara `temperature=0.2` (conservador) con `temperature=1.2` (creativo) y comenta la diferencia. Controla la longitud con `max_new_tokens`.
-
-**Entregable:** captura con las generaciones a distintas `temperature` + tu comentario.
-
-### Ejercicio 4 · Visión: zero-shot con CLIP (0,5p)
-
-> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 0,5p). Clasifica una imagen con `zero-shot-image-classification` (CLIP) usando **categorías propias**.
-
-> 💡 **Pistas**: elige una imagen (producto, animal…) y define 5 categorías; muestra las etiquetas ordenadas por confianza.
-
-**Entregable:** captura con la imagen y el resultado ordenado por confianza.
-
--->
-
 ## Ejercicios de autoevaluación
 
 **1.** ¿Qué es un *task* en Hugging Face?
