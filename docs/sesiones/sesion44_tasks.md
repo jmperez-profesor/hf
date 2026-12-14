@@ -463,7 +463,7 @@ Podemos probar el modelo directamente utilizando la API de inferencia alojada en
 
 Fuente: [https://en.wikipedia.org/wiki/Office#/media/File:Good_Smile_Company_offices_ladies.jpg](https://en.wikipedia.org/wiki/Office#/media/File:Good_Smile_Company_offices_ladies.jpg) 
 
-Antes del hackeo a HF podíamos usar la sección "Inference API" alojada en la página del modelo en Hugging Face arrastrando y soltando cualquier imagen. El resultado era una la lista de objetos detectados, así como sus probabilidades correspondientes:
+En el curso pasado (antes del hackeo a HF) podíamos usar la sección "Inference API" alojada en la página del modelo en Hugging Face (de forma gratuita) arrastrando y soltando cualquier imagen. El resultado era una lista de objetos detectados, así como sus probabilidades correspondientes:
 ![Resultado de usar el "Inference API"](../assets/images/44/13-good-smile-company-offices-ladies-object-detection.png)
 
 Al pasar el ratón por encima del nombre de un objeto detectado, la imagen resalta el cuadro delimitador del objeto seleccionado.
@@ -698,34 +698,6 @@ Lo único que quedaría por hacer es que aparezcan cada una de las etiquetas con
 
 ### 4.3 · Segmentación de imágenes (Image segmentation)
 
-#### CONTENIDO NUEVO 
-Divide la imagen en **regiones**, devolviendo una **máscara** por segmento:
-
-```python
-segmentador = pipeline("image-segmentation", model="nvidia/segformer-b0-finetuned-ade-512-512")
-resultado = segmentador("https://bit.ly/46iDeJQ")
-
-for seg in resultado:
-    print(seg["label"])      # wall, building, sky, person, airplane
-```
-
-> 🔗 Modelo: [`nvidia/segformer-b0-finetuned-ade-512-512`](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512) — SegFormer (variante b0, la más ligera) afinado en ADE20k para segmentación semántica.
-
-Para aislar un objeto se **invierte** la máscara y se aplica sobre la imagen:
-
-```python
-from PIL import Image, ImageOps
-import requests
-
-imagen = Image.open(requests.get("https://bit.ly/46iDeJQ", stream=True).raw)
-
-for seg in resultado:
-    base = imagen.copy()
-    mascara = ImageOps.invert(seg["mask"])   # el objeto queda visible
-    base.paste(mascara, mask=mascara)
-    base.show()
-```
-
 La segmentación de imágenes es una técnica de visión por computador que divide una imagen en segmentos o regiones, cada una correspondiente a un objeto de interés. Con la segmentación de imágenes, podemos analizar una imagen y extraer información valiosa de ella. 
 
 ![Explicación de la segmentación de imágenes](../assets/images/44/16-hf-image-segmentation-explication.png)
@@ -746,9 +718,11 @@ El curso pasado probamos el modelo de segmentación con una imagen del Taj Mahal
 
 Imagen del **Taj Mahal**:
 ![](../assets/images/44/Taj_Mahal_Agra,_India_edit3.jpg)
+
 Fuente: [https://mng.bz/5vzD](https://mng.bz/5vzD)
 
 La arrastramos y la soltamos en la sección de "**Hosted inference API**" alojada en la página de Hugging Face:
+
 ![](../assets/images/44/tasks_image_segmentation_taj_mahal_result.png)
 
 
@@ -878,12 +852,13 @@ La figura siguiente muestra las máscaras invertidas para *person* (persona) y *
 
 ![](../assets/images/44/imagenes_mascaras_invertidas.jpg)
 
-### Actividad 3 · Gradio para segmentación de imágenes
+### Actividad 3 · Gradio para segmentación de imágenes (1 punto)
 
-Crea un prototipo mediante Gradio haciendo uso de la clase Interface que te permita probar el modelo de segmentación basándote en el siguiente prototipo: 
+> 🎯 (RAPIA.3 / CEPIA.3b, CEPIA.3c / 1p). Crea un prototipo mediante Gradio haciendo uso de la clase Interface que te permita probar el modelo de segmentación basándote en el siguiente prototipo: 
+
 ![](../assets/images/44/act2_prototipo_gradio.png)
 
-Pasamos una foto y en el campo Label especificamos el objeto a buscar, por ejemplo, person: 
+Pasamos una foto y en el campo `Label` especificamos el objeto a buscar, por ejemplo, `person`: 
 ![](../assets/images/44/act2_imagen_con_etiqueta.png)
 
 Resultados: 
@@ -922,6 +897,7 @@ En el aprendizaje supervisado clásico (y en few-shot/one-shot) el modelo ve eje
 **Un ejemplo intuitivo**: un niño puede aprender qué es un “pájaro” leyendo una descripción (tiene plumas, pico, alas…) y luego reconocer un pájaro sin haber visto antes fotos etiquetadas como “pájaro”.​
 
 #### Zero-shot vs. few-shot y generalizado zero-shot
+
 - **Few-shot** / **one-shot**: el modelo recibe unos pocos ejemplos etiquetados (p. ej. 1, 5 o 10) de las nuevas clases para adaptarse.​
 - **Zero-shot**: no hay ejemplos etiquetados de las nuevas clases; solo información auxiliar.​
 
@@ -930,11 +906,14 @@ En muchos escenarios reales, el modelo debe clasificar datos que pueden pertenec
 #### Papel de la información auxiliar y las incrustaciones (embeddings)
 
 Como no hay ejemplos etiquetados de las clases nuevas, los métodos ZSL suelen usar información auxiliar como:​
-- Descripciones de texto de las clases (por ejemplo, “oso polar: parecido a un oso pardo pero con pelaje blanco”).​
-- Atributos semánticos (color, forma, “insecto volador amarillo a rayas”, etc.).​
-- Embeddings vectoriales (representaciones numéricas) de palabras, imágenes u otras modalidades.​
 
-Una estrategia común es representar tanto las muestras como las clases como vectores en un espacio de incrustación conjunta y luego clasificar midiendo la similitud (coseno, distancia euclídea, etc.) entre la muestra y cada clase. Si la incrustación de una muestra está más cerca de la incrustación de la clase “abeja” que de otras, se clasifica como “abeja”, aunque nunca se hayan visto ejemplos etiquetados de abejas.​ La palabra rei está más cerca de reina que la de manzana. Pero también debemos pensar que mantequilla y tostada suelen estar "cerca" semánticamente ya que aparecen juntas en muchos textos.
+- **Descripciones de texto de las clases** (por ejemplo, “oso polar: parecido a un oso pardo pero con pelaje blanco”).​
+- **Atributos semánticos** (color, forma, “insecto volador amarillo a rayas”, etc.).​
+- **Embeddings vectoriales (representaciones numéricas) de palabras, imágenes u otras modalidades**.​
+
+Una estrategia común es representar tanto las muestras como las clases como vectores en un espacio de incrustación conjunta y luego clasificar midiendo la similitud (coseno, distancia euclídea, etc.) entre la muestra y cada clase. Si la incrustación de una muestra está más cerca de la incrustación de la clase **“abeja”** que de otras, se clasifica como **“abeja”**, aunque nunca se hayan visto ejemplos etiquetados de abejas.​ 
+
+La palabra **rey** está más cerca de **reina** que la de **manzana**. Pero también debemos pensar que mantequilla y tostada suelen estar "cerca" semánticamente ya que aparecen juntas en muchos textos.
 
 #### Relación con modelos preentrenados y aprendizaje por transferencia
 ZSL suele apoyarse en aprendizaje por transferencia: se reutilizan modelos ya entrenados (por ejemplo, **BERT** para texto, **ResNet** o **ViT** para imágenes) para obtener buenas representaciones sin empezar desde cero. Estos modelos preentrenados generan *embeddings* útiles que luego se pueden combinar con información auxiliar para hacer clasificación zero-shot.​
@@ -960,7 +939,7 @@ Más tarde, si le mostramos al modelo una nueva imagen, como un pingüino, compa
 ![](../assets/images/44/aprendizaje_con_pocos_ejemplos.png)
 
 #### Aprendizaje Zero-shot
-Tal y como hemos comentado, el aprendizaje zero-shot es una forma de que las máquinas reconozcan cosas que nunca han visto antes sin necesidad de ejemplos de ellas. Utiliza información semántica, como descripciones, para ayudar a establecer conexiones.
+Tal y como hemos comentado, el **aprendizaje zero-shot** es una forma de que las máquinas reconozcan cosas que nunca han visto antes sin necesidad de ejemplos de ellas. Utiliza información semántica, como descripciones, para ayudar a establecer conexiones.
 
 Por ejemplo, si una máquina ha aprendido sobre animales como gatos, leones y caballos comprendiendo características como "pequeño y esponjoso", "gran felino salvaje" o "cara larga", puede utilizar este conocimiento para identificar un nuevo animal, como un tigre. Incluso si nunca ha visto un tigre antes, puede utilizar una descripción como "un animal parecido a un león con rayas oscuras" para identificarlo correctamente. Esto facilita que las máquinas aprendan y se adapten sin necesidad de muchos ejemplos.
 
@@ -985,7 +964,7 @@ Por ejemplo, [SHEPHERD](https://www.medrxiv.org/content/10.1101/2022.12.07.22283
 #### Mejora de la detección de enfermedades de plantas con aprendizaje zero-shot
 En agricultura, la identificación rápida de enfermedades en las plantas es esencial porque los retrasos en la detección pueden provocar daños generalizados en los cultivos, la reducción de los rendimientos y pérdidas financieras significativas. Los métodos tradicionales a menudo se basan en grandes conjuntos de datos y conocimientos especializados, que no siempre son accesibles, especialmente en áreas remotas o con recursos limitados. Aquí es donde entran en juego los avances en IA, como el aprendizaje zero-shot.
 
-Supongamos que un agricultor cultiva tomates y patatas y observa síntomas como hojas amarillentas o manchas marrones. El aprendizaje cero puede ayudar a identificar enfermedades como el tizón tardío sin necesidad de grandes conjuntos de datos. Utilizando descripciones de los síntomas, el modelo puede classify enfermedades que no ha visto antes. Este método es rápido, escalable y permite a los agricultores detectar diversos problemas de las plantas. Les ayuda a controlar la salud de los cultivos de forma más eficaz, tomar medidas a tiempo y reducir las pérdidas.
+Supongamos que un agricultor cultiva tomates y patatas y observa síntomas como hojas amarillentas o manchas marrones. El aprendizaje cero puede ayudar a identificar enfermedades como el *tizón tardío* sin necesidad de grandes conjuntos de datos. Utilizando descripciones de los síntomas, el modelo puede clasificar enfermedades que no ha visto antes. **Este método es rápido, escalable y permite a los agricultores detectar diversos problemas de las plantas. Les ayuda a controlar la salud de los cultivos de forma más eficaz, tomar medidas a tiempo y reducir las pérdidas**.
 
 ![](../assets/images/44/zsl_tomato_potato.png)
 
@@ -1010,24 +989,7 @@ Por el contrario, los modelos de clasificación de imágenes de vocabulario abie
 
 Se trata de un enfoque más flexible de la clasificación de imágenes que permite a los modelos generalizar a categorías nuevas y desconocidas sin necesidad de datos de entrenamiento adicionales y permite a los usuarios consultar imágenes con descripciones de texto de formato libre de sus objetos de destino.
 
-Hugging Face proporciona herramientas y procesos para implementar la clasificación de imágenes sin entrenamiento previo utilizando modelos multimodales preentrenados como **CLIP** (Contrastive Language–Image Pre-training), que se entrenan con grandes conjuntos de datos de imágenes emparejadas con descripciones en lenguaje natural. Estos modelos aprenden a comprender la relación entre el contenido visual y el lenguaje, lo que los hace muy eficaces para tareas sin entrenamiento previo. **Por ejemplo**, un modelo entrenado en categorías de objetos comunes puede clasificar una imagen de un barco comparando sus características visuales con la incrustación semántica de la palabra «barco».
-
-#### CONTENIDO NUEVO
-
-Clasifica imágenes en **categorías propias** sin entrenar (el espejo de la zero-shot de texto):
-
-```python
-clip = pipeline("zero-shot-image-classification")
-resultado = clip("gato.jpg", candidate_labels=["gato", "perro", "coche", "avión"])
-
-for r in resultado:
-    print(r["label"], round(r["score"], 2))
-# gato 0.95, perro 0.03, coche 0.01, avión 0.01
-```
-
-> 🔗 Modelo: [`openai/clip-vit-base-patch32`](https://huggingface.co/openai/clip-vit-base-patch32) — CLIP: alinea imagen y texto en un espacio común para clasificar sin entrenar.
-
-> 💡 El *zero-shot learning* reconoce categorías **no vistas** durante el entrenamiento apoyándose en conocimiento auxiliar (descripciones, *embeddings*). Es una variante del *transfer learning*, igual en texto que en imagen.
+Hugging Face proporciona herramientas y procesos para implementar la clasificación de imágenes sin entrenamiento previo utilizando modelos multimodales preentrenados como **CLIP** (Contrastive Language–Image Pre-training), que se entrenan con grandes conjuntos de datos de imágenes emparejadas con descripciones en lenguaje natural. Estos modelos aprenden a comprender la relación entre el contenido visual y el lenguaje, lo que los hace muy eficaces para tareas sin entrenamiento previo. **Por ejemplo, un modelo entrenado en categorías de objetos comunes puede clasificar una imagen de un barco comparando sus características visuales con la incrustación semántica de la palabra «barco»**.
 
 ### Cómo usar la tarea en Python
 
@@ -1055,56 +1017,16 @@ print(results)
 ```
 Predicciones:
 ```bash
-Using a slow image processor as "use_fast" is unset and a slow processor was saved with this model. 
-"use_fast=True" will be the default behavior in v4.52, even if the model was saved with a slow processor. 
-This will result in minor differences in outputs. You'll still be able to use a slow processor with "use_fast=False".
-Device set to use cpu
 [
- {'score': 0.9991915822029114, 'label': 'owl'}, 
- {'score': 0.00041212819633074105, 'label': 'seagull'}, 
- {'score': 0.00024944543838500977, 'label': 'bear'}, 
+ {'score': 0.9991915822029114, 'label': 'owl'},
+ {'score': 0.00041212819633074105, 'label': 'seagull'},
+ {'score': 0.00024944543838500977, 'label': 'bear'},
  {'score': 0.00014685299538541585, 'label': 'fox'}
 ]
 ```
-> Es posible que veamos una advertencia del `transformers` indicando que el `image processor`se guardó con el modelo más lento (“slow”), y que en una versión futura (v4.52) el valor por defecto será `use_fast=True`.
 
-Para eliminar la advertencia instalamos las librerías `accelerate` y `torchvision`:
-```bash
-pip install accelerate torchvision
-```
-Y retocamos el código anterior realizando los siguientes ajustes:
-```python
-from transformers import pipeline, AutoImageProcessor
-
-model_name = "openai/clip-vit-base-patch32"
-
-# Forzamos el uso del procesador "fast"
-image_processor = AutoImageProcessor.from_pretrained(model_name, use_fast=True)
-
-classifier = pipeline(
-    task="zero-shot-image-classification",
-    model=model_name,
-    image_processor=image_processor,  # usamos el procesador rápido
-    device_map="auto"  # si tenemos GPU configurada, la usa. Si no, usa la CPU normal
-)
-
-image_path = "jevgeni-fil-g8oS8-82DxI-unsplash.jpg"
-candidate_labels = ["fox", "bear", "seagull", "owl"]
-
-results = classifier(image_path, candidate_labels)
-print(results)
-```
-Resultado (ya no se muestra la advertencia):
-```bash
-Device set to use cpu
-[
-    {'score': 0.9991913437843323, 'label': 'owl'}, 
-    {'score': 0.0004113616014365107, 'label': 'seagull'}, 
-    {'score': 0.00025038630701601505, 'label': 'bear'}, 
-    {'score': 0.00014685996575281024, 'label': 'fox'}
-]
-```
-### Actividad 4 · Clasificación Zero-Shot con CLIP usando Gradio
+> 💡 En **transformers v5** la pipeline usa el *backend* rápido (torchvision) por defecto, así que no hace falta configurar nada. Antes (en v4) aparecía un aviso de "slow image processor" y había que forzar `use_fast=True`; ese parámetro está **deprecado** en v5 (ahora sería `backend="torchvision"`).
+### Actividad 4 · Clasificación Zero-Shot con CLIP usando Gradio (1 punto)
 
 Crea una interfaz interactiva con Gradio que permita subir una imagen, introducir etiquetas personalizadas y mostrar las probabilidades para cada etiqueta.
 
