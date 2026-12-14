@@ -112,11 +112,11 @@ print(clasificador_es("Este taller es aburrido"))
 
 ### 2.2 · Clasificación zero-shot
 
-La clasificación de texto **"zero-shot"** se podría traducir por *"sin ejemplos previos de esa etiqueta/clase"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se **entrena con un conjunto de ejemplos etiquetados**, pero luego es **capaz de clasificar nuevos ejemplos de clases no vistas anteriormente**.
+La clasificación de texto **"zero-shot"** se podría traducir por *"clasificación de textos sin ejemplos previos de esa etiqueta/clase"*. Es una tarea del procesamiento del lenguaje natural en la que un modelo se **entrena con un conjunto de ejemplos etiquetados**, pero luego es **capaz de clasificar nuevos ejemplos de clases no vistas anteriormente**.
 
 ![Ejemplo de clasificación Zero-Shot en NLP](../assets/images/44/02-hf-task-nlp-zero-shot.png)
 
-La **clasificación Zero-Shot** consiste en predecir **una clase que el modelo no vio durante el entrenamiento**. Este método, que utiliza un modelo de lenguaje preentrenado, puede considerarse un ejemplo de [aprendizaje por transferencia](https://www.youtube.com/watch?v=BqqfQnyjmgg), que generalmente se refiere al **uso de un modelo entrenado para una tarea en una aplicación diferente a aquella para la que fue entrenado originalmente**. Esto resulta particularmente útil en **situaciones donde la cantidad de datos etiquetados es pequeña, por ejemplo para etiquetar una enfermedad rara**.
+La **clasificación Zero-Shot** consiste en predecir **una clase que el modelo no vio durante el entrenamiento**. Este método, que utiliza un modelo de lenguaje preentrenado, puede considerarse un ejemplo de [aprendizaje por transferencia](https://www.youtube.com/watch?v=BqqfQnyjmgg), que generalmente se refiere al **uso de un modelo entrenado para una tarea en una aplicación diferente a aquella para la que fue entrenado originalmente**. Esto resulta particularmente útil en **situaciones donde la cantidad de datos etiquetados es pequeña, por ejemplo, para etiquetar enfermedades raras**.
 
 ![Aprendizaje por transferencia](../assets/images/44/03-hf-aprendizaje-por-transferencia.png)
 
