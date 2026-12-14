@@ -14,38 +14,6 @@ duracion: 120 min
 !!! note "Esta sesión usa transformers v5"
     Las pipelines que usamos aquí **siguen disponibles en v5**: de texto (`sentiment-analysis`, `zero-shot-classification`, `text-generation`) y de visión (`image-classification`, `object-detection`, `image-segmentation`, `zero-shot-image-classification`). En v5 solo se eliminaron `translation`, `summarization`, `question-answering`, `image-to-text` y `visual-question-answering`. Ver [Migración v4 → v5](../recursos/migracion_v5.md).
 
-## Qué vas a aprender
-
-| # | Al terminar la sesión serás capaz de… |
-|---|---|
-| 1 | Explicar qué es un *task* en Hugging Face y localizar modelos en el Hub |
-| 2 | Analizar sentimiento (y elegir un modelo en español, no el genérico en inglés) |
-| 3 | Clasificar textos **zero-shot** con etiquetas propias |
-| 4 | Generar texto con `text-generation` y controlar su longitud |
-| 5 | Clasificar, **detectar** y **segmentar** imágenes con ViT/DETR/SegFormer |
-| 6 | Clasificar imágenes **zero-shot** con CLIP |
-| 7 | Envolver cualquiera de estos modelos en una demo Gradio (`Interface`/`Blocks`) |
-
-## Cuaderno de la sesión
-
-[Abrir en Colab](https://colab.research.google.com/github/jmperez-profesor/hf/blob/main/docs/sesiones/sesion44_tasks.ipynb){ .md-button } · [ver en el sitio](sesion44_tasks.ipynb)
-
-## Casos de uso reales
-
-Los *tasks* de Hugging Face no son teoría: están detrás de aplicaciones que usamos a diario. Ejemplos reales de cada tarea que veremos:
-
-| Task | Caso de uso real |
-|---|---|
-| 📝 `sentiment-analysis` | Monitorizar la percepción de una marca en redes sociales (X, reseñas) y detectar crisis de reputación |
-| 📝 `zero-shot-classification` | Clasificar tickets de soporte o emails por tema **sin** dataset etiquetado |
-| 📝 `text-generation` | Asistentes de escritura, chatbots, borradores de email y posts |
-| 🖼️ `image-classification` | Diagnóstico médico (radiografías), control de calidad en fábrica, moderación de contenido |
-| 🖼️ `object-detection` | Conducción autónoma (peatones, señales), conteo de inventario, videovigilancia |
-| 🖼️ `image-segmentation` | Segmentar tumores en resonancias, quitar el fondo de una foto, mapas para vehículos autónomos |
-| 🖼️ `zero-shot-image-classification` | Clasificar productos de una tienda o moderar imágenes con **categorías propias**, sin entrenar |
-
-> 🎙️ **Nuestro propio caso real — el proyecto LARA:** transcribir audios a texto con Whisper (tarea `automatic-speech-recognition`). Es el mismo patrón (entrada → modelo → resultado), pero con audio en vez de texto o imagen. Esa tarea la trabajáis en el proyecto LARA.
-
 ## 1 · ¿Qué es un *task*?
 
 Un ***task*** (tarea) en Hugging Face define el tipo de problema que un modelo está diseñado para resolver. La página [Tasks](https://huggingface.co/tasks) agrupa todos los modelos del Hub por su utilidad, lo que facilita buscar, probar y reutilizar modelos.
@@ -82,6 +50,23 @@ La página [Tasks](https://huggingface.co/tasks) agrupa las tareas en **6 modali
 El nombre de cada tarea indica **qué entra y qué sale** (`entrada-a-salida`): `text-to-image` = texto → imagen; `image-text-to-text` = imagen + texto → texto.
 
 > 💡 En este curso no vemos **audio** (lo cubrís con el proyecto LARA) ni **tabular**/**refuerzo**. Nos centramos en **NLP** y **visión**, y de *multimodal* solo mencionamos `image-text-to-text` (el VLM de la ampliación).
+
+## Casos de uso reales
+
+Los *tasks* de Hugging Face no son teoría: están detrás de aplicaciones que usamos a diario. Ejemplos reales de cada tarea que veremos:
+
+| Task | Caso de uso real |
+|---|---|
+| 📝 `sentiment-analysis` | Monitorizar la percepción de una marca en redes sociales (X, reseñas) y detectar crisis de reputación |
+| 📝 `zero-shot-classification` | Clasificar tickets de soporte o emails por tema **sin** dataset etiquetado |
+| 📝 `text-generation` | Asistentes de escritura, chatbots, borradores de email y posts |
+| 🖼️ `image-classification` | Diagnóstico médico (radiografías), control de calidad en fábrica, moderación de contenido |
+| 🖼️ `object-detection` | Conducción autónoma (peatones, señales), conteo de inventario, videovigilancia |
+| 🖼️ `image-segmentation` | Segmentar tumores en resonancias, quitar el fondo de una foto, mapas para vehículos autónomos |
+| 🖼️ `zero-shot-image-classification` | Clasificar productos de una tienda o moderar imágenes con **categorías propias**, sin entrenar |
+
+> 🎙️ **Nuestro propio caso real — el proyecto LARA:** transcribir audios a texto con Whisper (tarea `automatic-speech-recognition`). Es el mismo patrón (entrada → modelo → resultado), pero con audio en vez de texto o imagen. Esa tarea la trabajáis en el proyecto LARA.
+
 
 ## 2 · Tasks de NLP
 
@@ -253,9 +238,9 @@ generador("El futuro de la IA", temperature=1.2, do_sample=True, top_p=0.95, max
 
 > 💡 `temperature`, `top_k` y `top_p` solo actúan si `do_sample=True`. Sin él, el modelo hace *greedy* y los ignora.
 
-## 3 · Gradio: envolver en el modelo en una aplicación web
+## 3 · Gradio: envolver el modelo en una aplicación web
 
-**Gradio** convierte cualquier `pipeline` en una **app web** interactiva (ya lo viste en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
+**Gradio** convierte cualquier `pipeline` en una **app web** interactiva (ya lo vimos en la sesión 34). La clase de alto nivel es [`Interface`](https://www.gradio.app/docs/gradio/interface):
 
 ```python
 import gradio as gr
@@ -407,18 +392,18 @@ demo.launch()
 
 ## 4 · Tasks de Visión
 
-**Hugging Face** también proporciona una amplia colección de modelos preentrenados para tareas de visión artificial. Con todos estos modelos alojados previamente entrenados, podemos crear aplicaciones interesantes que detectan objetos en imágenes, la edad de una persona y más. En este tema, aprenderemos a realizar las primeras cuatro tareas utilizando modelos de Hugging Face. 
+**Hugging Face** también proporciona una amplia colección de modelos preentrenados para tareas de visión artificial. Con todos estos modelos alojados previamente entrenados, podemos crear aplicaciones interesantes que detectan **objetos en imágenes**, la **edad de una persona** y mucho más. En este apartado, aprenderemos a realizar las primeras cuatro tareas utilizando modelos de Hugging Face. 
 
 ### 4.1 · Clasificación de imágenes (Image Classification)
 
-La clasificación de imágenes es una tarea de visión por computador que consiste en asignar una o varias etiquetas predefinidas a una imagen, según su contenido.
+La **clasificación de imágenes** es una **tarea de visión por computador** que consiste en asignar **una o varias etiquetas predefinidas a una imagen**, según su contenido.
 ![Tasks (tareas) en Hugging Face](../assets/images/44/08-hf-tasks-classification-images.png)
 
 #### Ejemplos de aplicaciones
-- Diagnóstico médico: clasificación de radiografías para detectar enfermedades.
-- Reconocimiento de objetos
-- Clasificación de productos en e-commerce
-- Moderación de contenido visual
+- **Diagnóstico médico**: clasificación de radiografías para detectar enfermedades.
+- **Reconocimiento de objetos**
+- **Clasificación de productos en e-commerce**
+- **Moderación de contenido visual**
 
 #### Modelos disponibles en Hugging Face
 
@@ -443,7 +428,7 @@ print(clasificador("cat.jpg")[:3])
 
 ![Tasks - Object detection in Hugging Face](../assets/images/44/09-hf-tasks-object-detection.png)
 
-La detección de objetos predice la distancia de cada píxel respecto a la cámara usando solo una imagen. Es una técnica fundamental en visión computacional que permite identificar y localizar instancias de objetos definidos dentro de imágenes. Es ampliamente utilizada en aplicaciones como **conducción autónoma**, **seguimiento de objetos en deportes**, **búsqueda de imágenes** y **conteo de objetos en diferentes escenarios**. 
+La **detección de objetos predice la distancia de cada píxel respecto a la cámara usando solo una imagen**. Es una técnica fundamental en visión computacional que permite **identificar** y **localizar instancias de objetos definidos dentro de imágenes**. Es ampliamente utilizada en aplicaciones como **conducción autónoma**, **seguimiento de objetos en deportes**, **búsqueda de imágenes** y **conteo de objetos en diferentes escenarios**. 
 
 Hugging Face alberga varios modelos que han sido entrenados previamente para detectar objetos en imágenes. Podemos ver una lista de modelos en [https://huggingface.co/models?pipeline_tag=object-detection&sort=trending](https://huggingface.co/models?pipeline_tag=object-detection&sort=trending) 
 
